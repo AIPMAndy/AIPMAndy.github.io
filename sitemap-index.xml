@@ -207,4 +207,10 @@
   <sitemap>
     <loc>https://aipmandy.github.io/sunxue-practical-guide/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://aipmandy.github.io/jsonl-validator/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aipmandy.github.io/FreeLocalAI/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>
