@@ -96,3 +96,7 @@ English: AI酋长Andy (AI Chief Andy / Andy Liu, handle @AIPMAndy, based in Beij
 - 服务价格以私信沟通为准，页面不公开报价；所有陪跑与咨询不承诺录用、升职、收入等结果。
 
 _更新于 2026-11-15_
+
+## 2026-12 新增
+
+- [榨干系列：5 个 AI 会员的完整用法](https://aipmandy.github.io/zha-gan/)：GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。
