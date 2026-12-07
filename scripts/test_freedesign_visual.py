@@ -110,7 +110,7 @@ with sync_playwright() as p:
             ctx.close()
             print(f"PASS {width}px {theme}: gallery, hero category shortcut, dialog, favorites, keyboard, reduced motion, overflow")
     # Preserve unreadable data, and IDs that may belong to a newer catalog.
-    for raw in ('{"bad":true}', '["09-4",3]', '{broken', '["future-resource-id"]'):
+    for raw in ('', '{"bad":true}', '["09-4",3]', '{broken', '["future-resource-id"]'):
         ctx = browser.new_context(viewport={"width":390,"height":900})
         page = ctx.new_page()
         page.goto(target)
