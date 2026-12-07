@@ -21,7 +21,7 @@ if re.fullmatch(r"[a-f0-9]{40}", base):
         assert all(any(x["id"] == y["id"] and x["url"] == y["url"] for y in catalog) for x in old_catalog), "Existing catalog links removed"
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for width in (360, 390, 1280):
+    for width in (320, 360, 390, 1280):
         for theme in ("light", "dark"):
             ctx = browser.new_context(viewport={"width":width,"height":900}, color_scheme=theme, reduced_motion="reduce")
             page = ctx.new_page()
@@ -33,8 +33,9 @@ with sync_playwright() as p:
             page.goto(src.as_uri())
             expect(page.locator("#grid article.card")).to_have_count(total)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, theme)
+            expect(page.locator(".hero-art")).to_have_count(0)
+            expect(page.locator(".hero-primary")).to_have_count(1)
             if width <= 500:
-                expect(page.locator(".hero-art")).not_to_be_visible()
                 assert page.locator("#q").bounding_box()["y"] < 560, "Search pushed too far down"
                 assert page.locator("#grid article.card").first.bounding_box()["y"] < 760, "First resource below discovery fold"
             page.screenshot(path=str(OUT / f"after-{width}-{theme}.png"), animations="disabled")
@@ -62,6 +63,13 @@ with sync_playwright() as p:
             expect(page.locator("#q")).to_be_focused()
             expect(page.locator("#grid article.card")).to_have_count(total)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, theme)
+            page.evaluate("() => { Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.__wechat=v}}}); }")
+            page.locator("#copy-wechat").click()
+            expect(page.locator("#wechat-status")).to_have_text("已复制微信号。")
+            assert page.evaluate("window.__wechat") == "AIPMAndy"
+            page.evaluate("() => { navigator.clipboard.writeText=async()=>{throw new Error('denied')}; }")
+            page.locator("#copy-wechat").click()
+            expect(page.locator("#wechat-status")).to_contain_text("手动复制")
             assert not errors, errors
             ctx.close()
             print(f"PASS {width}px {theme}: gallery, hero category shortcut, dialog, favorites, keyboard, reduced motion, overflow")
