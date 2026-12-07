@@ -33,6 +33,10 @@ with sync_playwright() as p:
             page.goto(src.as_uri())
             expect(page.locator("#grid article.card")).to_have_count(total)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, theme)
+            if width <= 500:
+                expect(page.locator(".hero-art")).not_to_be_visible()
+                assert page.locator("#q").bounding_box()["y"] < 560, "Search pushed too far down"
+                assert page.locator("#grid article.card").first.bounding_box()["y"] < 760, "First resource below discovery fold"
             page.screenshot(path=str(OUT / f"after-{width}-{theme}.png"), animations="disabled")
             assert page.locator(".card").first.evaluate("(e)=>getComputedStyle(e).transitionDuration==='0s'")
             page.locator('[data-jump="组件"]').click()
