@@ -89,7 +89,26 @@ with sync_playwright() as p:
                 for frame in range(gif.n_frames):
                     gif.seek(frame)
                     gif.convert("RGBA").load()
+                    assert gif.info.get("duration") == 130
                 assert gif.info.get("loop") == 0
+            if width == 360 and theme == "light":
+                # Edit deterministically after the export handler reaches its first yield.
+                page.evaluate('''() => {
+                    document.querySelector('#export-btn').click();
+                    const caption = document.querySelector('#caption');
+                    caption.value = 'Edited during export';
+                    caption.dispatchEvent(new Event('input', {bubbles:true}));
+                    const fps = document.querySelector('#fps');
+                    fps.value = '15';
+                    fps.dispatchEvent(new Event('change', {bubbles:true}));
+                }''')
+                expect(page.locator('#status')).to_contain_text('按开始生成时的设置', timeout=90000)
+                expect(page.locator('#caption')).to_have_value('Edited during export')
+                expect(page.locator('#fps')).to_have_value('15')
+                with page.expect_download(timeout=15000) as concurrent:
+                    page.locator('#result-link').click()
+                assert Path(concurrent.value.path()).read_bytes() == data, 'Export changed after concurrent edits'
+                print('PASS export snapshot: concurrent caption/FPS edits preserve original GIF bytes')
             assert not errors, errors
             # Simulated clipboard denial must never display success.
             page.evaluate("Object.defineProperty(navigator.clipboard, 'writeText', {value: async () => {throw new Error('denied')}})")
