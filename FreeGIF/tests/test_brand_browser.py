@@ -58,9 +58,13 @@ with sync_playwright() as p:
             for href in ("https://metaver.vip/", "https://www.a6no1.cn/", "https://metaver.vip/services"):
                 expect(contact.locator(f'a[href="{href}"]')).to_be_visible()
             btn = page.locator("#brand-copy")
+            # The preceding preview test uses pointer input. Real Tab navigation
+            # switches modality so :focus-visible is tested as a keyboard user.
             btn.focus()
+            page.keyboard.press("Tab")
+            page.keyboard.press("Shift+Tab")
             expect(btn).to_be_focused()
-            assert btn.evaluate("(e) => getComputedStyle(e).outlineStyle") != "none"
+            assert btn.evaluate("(e) => e.matches(':focus-visible') && getComputedStyle(e).outlineStyle !== 'none'")
             if width < 800:
                 btn.tap()
             else:
