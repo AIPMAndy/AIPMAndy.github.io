@@ -491,6 +491,7 @@ let running = false;
 let originTime = performance.now();
 let raf = 0;
 let lastTick = 0;
+let editRevision = 0;
 
 const aspectSizes = (size, ratio) => {
   if (ratio === '9:16') return [size, Math.round(size * 16 / 9)];
@@ -504,6 +505,7 @@ function setStatus(text, error = false) {
 }
 
 function setOptions(partial) {
+  editRevision += 1;
   Object.assign(state, partial);
   const [w, h] = aspectSizes(state.size, state.ratio);
   ui.canvas.width = w;
@@ -623,8 +625,11 @@ ui.exportBtn.addEventListener('click', async () => {
     ui.flipUpload.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  const [w, h] = aspectSizes(state.size, state.ratio);
-  const n = Math.round(state.duration * state.fps);
+  // Snapshot render inputs before yielding; later edits belong to the next export.
+  const exportState = Object.freeze({ ...state });
+  const exportRevision = editRevision;
+  const [w, h] = aspectSizes(exportState.size, exportState.ratio);
+  const n = Math.round(exportState.duration * exportState.fps);
   if (n > 80 || w * h > 500000 || n * w * h > 12_000_000) { setStatus('参数超出手机安全范围，请降低画幅、时长或帧率。', true); return; }
   state.exporting = true;
   ui.exportBtn.disabled = true;
@@ -638,14 +643,14 @@ ui.exportBtn.addEventListener('click', async () => {
     const ctx = offscreen.getContext('2d', { willReadFrequently: true });
     const frames = [];
     for (let i = 0; i < n; i++) {
-      drawFrame(offscreen, state, i / n);
+      drawFrame(offscreen, exportState, i / n);
       frames.push(ctx.getImageData(0, 0, w, h).data);
       ui.progressBar.style.width = `${Math.round((i + 1) / n * 26)}%`;
       if (i % 3 === 0) await yieldToBrowser();
     }
     setStatus(`共 ${n} 帧，正在压缩编码…`);
     await yieldToBrowser();
-    const output = encodeGif(frames, w, h, 1000 / state.fps, progress => {
+    const output = encodeGif(frames, w, h, 1000 / exportState.fps, progress => {
       ui.progressBar.style.width = `${Math.round(26 + progress * 74)}%`;
     });
     const blob = new Blob([output], { type: 'image/gif' });
@@ -654,10 +659,10 @@ ui.exportBtn.addEventListener('click', async () => {
     state.lastBlob = blob;
     ui.resultGif.src = state.resultUrl;
     ui.resultLink.href = state.resultUrl;
-    ui.resultLink.download = `FreeGIF-${state.mode}-${w}x${h}.gif`;
+    ui.resultLink.download = `FreeGIF-${exportState.mode}-${w}x${h}.gif`;
     ui.result.hidden = false;
     ui.shareBtn.hidden = !(navigator.share && navigator.canShare);
-    setStatus(`完成！${n} 帧 · ${w}×${h} · ${(blob.size / 1024).toFixed(0)} KB`);
+    setStatus(`完成！${n} 帧 · ${w}×${h} · ${(blob.size / 1024).toFixed(0)} KB${editRevision !== exportRevision ? '（按开始生成时的设置；当前编辑已更新）' : ''}`);
     ui.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) {
     console.error('GIF export failed', e);
