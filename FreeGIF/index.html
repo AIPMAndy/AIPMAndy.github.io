@@ -31,6 +31,9 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
+.preview-motion{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:8px 16px;color:#e5e5ea;font-size:12px}
+.motion-button{min-height:44px;padding:8px 14px;border:1px solid #b8b9cb;border-radius:8px;background:transparent;color:#f5f5f7;font-weight:650}
+.motion-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* FreeGIF contact: scoped, neutral, accessible in both system themes. */
 .about{background:#f5f5f7;color:#1d1d1f}
 .about .about-kicker{color:#505057}
@@ -87,7 +90,7 @@
           <div class="control-section"><div class="control-title"><span class="num">03</span><div><h3>写上你想说的</h3><p>文字与画面一起动起来</p></div></div><label class="field-label" for="caption">主标题 / 表情包文案</label><input class="text-input" type="text" id="caption" maxlength="80" value="今天也要闪闪发光 ✨" placeholder="输入一句话…" /><div class="inline-fields"><div><label class="field-label" for="bg">背景颜色</label><div class="color-field"><input type="color" id="bg" value="#edeef8" /><span>自定义背景</span></div></div><div><label class="field-label" for="watermark">署名（可选）</label><input class="text-input" type="text" id="watermark" maxlength="32" placeholder="默认无水印" /></div></div></div>
           <div class="control-section"><div class="control-title"><span class="num">04</span><div><h3>导出设置</h3><p>轻量预设，适合社交平台</p></div></div><div class="select-grid"><label>画幅<select id="ratio"><option value="1:1">1:1 · 正方形</option><option value="9:16">9:16 · 竖屏</option><option value="16:9">16:9 · 横屏</option></select></label><label>宽度<select id="size"><option value="240">240 px · 更轻</option><option value="320" selected>320 px · 推荐</option><option value="480">480 px · 高清</option></select></label><label>时长<select id="duration"><option value="2" selected>2 秒</option><option value="3">3 秒</option><option value="4">4 秒</option></select></label><label>帧率<select id="fps"><option value="8">8 FPS · 精简</option><option value="10" selected>10 FPS · 推荐</option><option value="15">15 FPS · 流畅</option></select></label></div></div>
         </div>
-        <aside class="preview-panel" aria-label="动态 GIF 实时预览"><div class="preview-top"><div><span class="tiny-orbit"></span> LIVE PREVIEW <span class="preview-beta">实时渲染</span></div><button type="button" class="reset" id="reset">↻ 恢复示例</button></div><div class="preview-stage"><div id="preview" class="preview-frame"><canvas id="canvas" width="320" height="320" aria-label="正在播放的动图预览"></canvas></div><div class="float-sticker sticker-top">LOOP ∞</div><div class="float-sticker sticker-bottom">DIY IT YOUR WAY ✦</div></div><div class="preview-bottom"><div class="preview-hint"><span class="hint-symbol">✧</span><span id="mode-tip">预览可直接播放；未上传图片时使用示例素材。</span></div><button type="button" id="export-btn" class="export-btn">生成并下载 GIF <span aria-hidden="true">→</span></button><div class="progress" id="progress" hidden><div id="progress-bar"></div></div><div id="status" class="status" aria-live="polite">准备就绪。选择动效，即刻开始。</div><div class="result" id="result" hidden><div class="result-heading">✓ 你的作品做好了</div><img id="result-gif" alt="刚刚生成的循环 GIF 文件预览" /><div class="result-actions"><a id="result-link" class="download-link" download="FreeGIF.gif" href="#">保存 GIF ↓</a><button type="button" class="share-link" id="share-btn" hidden>分享文件</button></div><p>iPhone 若直接打开图片，可长按或通过分享菜单保存。</p></div></div></aside>
+        <aside class="preview-panel" aria-label="动态 GIF 实时预览"><div class="preview-top"><div><span class="tiny-orbit"></span> LIVE PREVIEW <span class="preview-beta">实时渲染</span></div><button type="button" class="reset" id="reset">↻ 恢复示例</button></div><div class="preview-motion"><button type="button" id="preview-motion" aria-controls="canvas" class="motion-button">暂停预览</button><span id="preview-motion-status" role="status">预览播放中</span></div><div class="preview-stage"><div id="preview" class="preview-frame"><canvas id="canvas" width="320" height="320" aria-label="动图预览画布"></canvas></div><div class="float-sticker sticker-top">LOOP ∞</div><div class="float-sticker sticker-bottom">DIY IT YOUR WAY ✦</div></div><div class="preview-bottom"><div class="preview-hint"><span class="hint-symbol">✧</span><span id="mode-tip">预览可直接播放；未上传图片时使用示例素材。</span></div><button type="button" id="export-btn" class="export-btn">生成并下载 GIF <span aria-hidden="true">→</span></button><div class="progress" id="progress" hidden><div id="progress-bar"></div></div><div id="status" class="status" aria-live="polite">准备就绪。选择动效，即刻开始。</div><div class="result" id="result" hidden><div class="result-heading">✓ 你的作品做好了</div><img id="result-gif" alt="刚刚生成的循环 GIF 文件预览" /><div class="result-actions"><a id="result-link" class="download-link" download="FreeGIF.gif" href="#">保存 GIF ↓</a><button type="button" class="share-link" id="share-btn" hidden>分享文件</button></div><p>iPhone 若直接打开图片，可长按或通过分享菜单保存。</p></div></div></aside>
       </div>
     </section>
     <section class="feature-section shell" id="how"><div class="section-heading feature-header"><div><div class="kicker">HOW IT WORKS / 02</div><h2>简单到不需要教程<span class="heading-dot">.</span></h2></div></div><div class="features"><article><span class="feature-num">01 / PICK</span><div class="feature-glyph">◫</div><h3>上传或直接试</h3><p>自己的照片、插画、宠物图，或者直接使用内置示例角色。</p></article><article><span class="feature-num">02 / PLAY</span><div class="feature-glyph">✳</div><h3>挑动效，加文字</h3><p>轻弹跳、漂浮、摇摆、呼吸、双图切换、动态打字，预览所见即所得。</p></article><article><span class="feature-num">03 / EXPORT</span><div class="feature-glyph">↗</div><h3>下载属于你的 GIF</h3><p>图片与作品不经过服务器；导出后可分享至聊天和内容平台。</p></article></div></section>
@@ -482,7 +485,9 @@ const state = {
   lastBlob: null, previewUrls: { imgA: null, imgB: null },
 };
 
-let running = true;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let previewPlaying = !motionPreference.matches;
+let running = false;
 let originTime = performance.now();
 let raf = 0;
 let lastTick = 0;
@@ -673,13 +678,29 @@ ui.shareBtn.addEventListener('click', async () => {
   } else { setStatus('当前浏览器不支持分享 GIF 文件，请使用下载链接。'); }
 });
 
-setOptions({});
-raf = requestAnimationFrame(animate);
-document.addEventListener('visibilitychange', () => {
-  running = !document.hidden;
-  if (running) { originTime = performance.now(); raf = requestAnimationFrame(animate); }
-  else cancelAnimationFrame(raf);
+const motionButton = document.getElementById('preview-motion');
+const motionStatus = document.getElementById('preview-motion-status');
+function syncPreviewMotion() {
+  cancelAnimationFrame(raf);
+  running = previewPlaying && !document.hidden;
+  if (running) {
+    originTime = performance.now();
+    raf = requestAnimationFrame(animate);
+  }
+  motionButton.textContent = previewPlaying ? '暂停预览' : '播放预览';
+  motionStatus.textContent = previewPlaying ? '预览播放中' : '预览已暂停，仍可编辑和导出';
+}
+motionButton.addEventListener('click', () => {
+  previewPlaying = !previewPlaying;
+  syncPreviewMotion();
 });
+motionPreference.addEventListener('change', event => {
+  previewPlaying = !event.matches;
+  syncPreviewMotion();
+});
+document.addEventListener('visibilitychange', syncPreviewMotion);
+setOptions({});
+syncPreviewMotion();
 
 </script>
 
