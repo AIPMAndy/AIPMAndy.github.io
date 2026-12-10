@@ -29,6 +29,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python scripts/test_freedesign_visual.py
+      - name: Verify deployed exact HTML and public browser regression
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        timeout-minutes: 22
+        env:
+          VERIFY_PUBLIC: '1'
+        run: python scripts/test_freedesign_visual.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
