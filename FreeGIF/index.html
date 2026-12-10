@@ -492,6 +492,8 @@ let originTime = performance.now();
 let raf = 0;
 let lastTick = 0;
 let editRevision = 0;
+const uploadRevision = { imgA: 0, imgB: 0 };
+const pendingUploads = new Set();
 
 const aspectSizes = (size, ratio) => {
   if (ratio === '9:16') return [size, Math.round(size * 16 / 9)];
@@ -566,10 +568,17 @@ function makeDropzone(drop, input, preview, status, key) {
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
     if (!file) return;
+    input.value = ''; // Allow retrying the same file, including after a failed decode.
+    const revision = ++uploadRevision[key];
+    editRevision += 1;
+    pendingUploads.add(key);
+    drop.setAttribute('aria-busy', 'true');
+    status.textContent = '正在加载图片…';
+    setStatus('正在本地解码图片，请稍候。');
     try {
       const img = await loadImage(file);
-      // Read for preview only; this image object never leaves the browser.
-      state[key] = img;
+      if (revision !== uploadRevision[key]) return;
+      // Only the latest selection can commit; the image never leaves the browser.
       if (state.previewUrls[key]) URL.revokeObjectURL(state.previewUrls[key]);
       state.previewUrls[key] = URL.createObjectURL(file);
       preview.src = state.previewUrls[key];
@@ -578,7 +587,16 @@ function makeDropzone(drop, input, preview, status, key) {
       drop.classList.add('has-image');
       setStatus('图片已加载，可以预览并导出。');
       setOptions({ [key]: img });
-    } catch (e) { setStatus(e.message || '图片加载失败', true); }
+    } catch (e) {
+      if (revision !== uploadRevision[key]) return;
+      status.textContent = state[key] ? '加载失败，已保留原图' : '加载失败，请重新选择';
+      setStatus(e.message || '图片加载失败', true);
+    } finally {
+      if (revision === uploadRevision[key]) {
+        pendingUploads.delete(key);
+        drop.removeAttribute('aria-busy');
+      }
+    }
   });
   for (const name of ['dragenter', 'dragover']) drop.addEventListener(name, e => { e.preventDefault(); drop.classList.add('dragging'); });
   for (const name of ['dragleave', 'drop']) drop.addEventListener(name, e => { e.preventDefault(); drop.classList.remove('dragging'); });
@@ -605,12 +623,15 @@ ui.reset.addEventListener('click', () => {
   ui.watermark.value = '';
   ui.bg.value = '#edeef8'; ui.fileA.value = ''; ui.fileB.value = '';
   for (const key of ['imgA', 'imgB']) {
+    ++uploadRevision[key];
+    pendingUploads.delete(key);
     if (state.previewUrls[key]) URL.revokeObjectURL(state.previewUrls[key]);
     state.previewUrls[key] = null;
   }
   ui.picA.removeAttribute('src'); ui.picB.removeAttribute('src');
   ui.picA.hidden = true; ui.picB.hidden = true;
   ui.dropA.classList.remove('has-image'); ui.dropB.classList.remove('has-image');
+  ui.dropA.removeAttribute('aria-busy'); ui.dropB.removeAttribute('aria-busy');
   ui.stateA.textContent = '点击上传或拖拽图片'; ui.stateB.textContent = '点击上传第二张图片';
   setOptions({ imgA: null, imgB: null, caption: ui.caption.value, watermark: '', bg: '#edeef8' });
   setStatus('已恢复示例素材。');
@@ -620,9 +641,13 @@ function yieldToBrowser() { return new Promise(resolve => setTimeout(resolve, 0)
 
 ui.exportBtn.addEventListener('click', async () => {
   if (state.exporting) return;
+  if (pendingUploads.size) {
+    setStatus('图片仍在加载，请完成加载后再生成 GIF。', true);
+    return;
+  }
   if (state.mode === 'flip' && (!state.imgA || !state.imgB)) {
     setStatus('双图变画需要上传两张图片。', true);
-    ui.flipUpload.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    ui.flipUpload.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'center' });
     return;
   }
   // Snapshot render inputs before yielding; later edits belong to the next export.
@@ -663,7 +688,7 @@ ui.exportBtn.addEventListener('click', async () => {
     ui.result.hidden = false;
     ui.shareBtn.hidden = !(navigator.share && navigator.canShare);
     setStatus(`完成！${n} 帧 · ${w}×${h} · ${(blob.size / 1024).toFixed(0)} KB${editRevision !== exportRevision ? '（按开始生成时的设置；当前编辑已更新）' : ''}`);
-    ui.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // The result is next to the live status. Do not move the viewport while the user edits.
   } catch (e) {
     console.error('GIF export failed', e);
     setStatus(`导出失败：${e?.message || '未知错误'}`, true);
