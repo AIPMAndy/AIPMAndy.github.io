@@ -30,6 +30,31 @@
 @media(max-width:480px){.shell{width:calc(100% - 28px)}.hero{padding-top:46px}.hero h1{font-size:48px;letter-spacing:-3px}.hero-desc{font-size:13px;line-height:1.8}.eyebrow{font-size:9px;letter-spacing:1.25px}.hero-actions{gap:18px}.primary-cta{padding:16px 19px;font-size:13px}.microcopy{font-size:10px}.hero-numbers{gap:26px}.hero-display{min-height:325px}.hero-display-bottom{font-size:22px}.trust-inner{font-size:10px}.section-heading h2{font-size:33px;letter-spacing:-1.5px}.section-heading p{font-size:11px}.studio{padding-top:58px;padding-bottom:72px}.mode-grid{gap:8px}.mode-btn{padding:10px 8px;min-height:68px;gap:8px}.mode-icon{width:30px;height:30px;font-size:18px}.control-section{padding:20px}.mode-info small{font-size:9px}.mode-info strong{font-size:11px}.preview-top{padding:19px 16px;font-size:9px}.reset{font-size:9px}.preview-stage{padding:45px 25px;min-height:335px}.preview-frame{width:81%}.float-sticker{font-size:8px;padding:8px 10px}.sticker-top{top:31px;right:14px}.sticker-bottom{bottom:32px;left:9px}.preview-bottom{padding:20px}.inline-fields{grid-template-columns:1fr}.about h2{font-size:35px}.about-links{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+.preview-motion{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:8px 16px;color:#e5e5ea;font-size:12px}
+.motion-button{min-height:44px;padding:8px 14px;border:1px solid #b8b9cb;border-radius:8px;background:transparent;color:#f5f5f7;font-weight:650}
+.motion-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* FreeGIF contact: scoped, neutral, accessible in both system themes. */
+.about{background:#f5f5f7;color:#1d1d1f}
+.about .about-kicker{color:#505057}
+.about .about-copy p{color:#505057}
+.about .about-copy strong{color:inherit}
+.about .about-links{flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.about .about-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.about .about-links a:hover{color:inherit;text-decoration-thickness:2px}
+.brand-contact{border-top:1px solid #d2d2d7;padding-top:16px;margin-top:24px}
+.brand-contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.brand-wechat{user-select:all;overflow-wrap:anywhere;font-weight:700}
+.brand-copy{min-height:44px;max-width:100%;padding:8px 14px;border:1px solid #1d1d1f;border-radius:10px;background:#1d1d1f;color:white;font-size:13px;font-weight:650}
+.about :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#brand-copy-status{min-height:1.5em;margin:8px 0 0;font-size:13px;line-height:1.5}
+@media(prefers-color-scheme:dark){
+  .about{background:#1d1d1f;color:#f5f5f7;color-scheme:dark}
+  .about .about-kicker,.about .about-copy p{color:#c7c7cc}
+  .brand-contact{border-color:#48484a}
+  .brand-copy{border-color:#f5f5f7;background:#f5f5f7;color:#1d1d1f}
+}
+
 </style>
   <title>FreeGIF · 免费开源动图工厂</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeGIF","applicationCategory":"MultimediaApplication","operatingSystem":"Web","url":"https://aipmandy.github.io/FreeGIF/","image":"https://aipmandy.github.io/FreeGIF/assets/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"本地运行的免费开源 GIF 动图制作器，支持图片动效、字幕、双图变画和 GIF 导出。","author":{"@type":"Person","name":"AI酋长Andy","url":"https://metaver.vip/"}}</script>
@@ -65,12 +90,12 @@
           <div class="control-section"><div class="control-title"><span class="num">03</span><div><h3>写上你想说的</h3><p>文字与画面一起动起来</p></div></div><label class="field-label" for="caption">主标题 / 表情包文案</label><input class="text-input" type="text" id="caption" maxlength="80" value="今天也要闪闪发光 ✨" placeholder="输入一句话…" /><div class="inline-fields"><div><label class="field-label" for="bg">背景颜色</label><div class="color-field"><input type="color" id="bg" value="#edeef8" /><span>自定义背景</span></div></div><div><label class="field-label" for="watermark">署名（可选）</label><input class="text-input" type="text" id="watermark" maxlength="32" placeholder="默认无水印" /></div></div></div>
           <div class="control-section"><div class="control-title"><span class="num">04</span><div><h3>导出设置</h3><p>轻量预设，适合社交平台</p></div></div><div class="select-grid"><label>画幅<select id="ratio"><option value="1:1">1:1 · 正方形</option><option value="9:16">9:16 · 竖屏</option><option value="16:9">16:9 · 横屏</option></select></label><label>宽度<select id="size"><option value="240">240 px · 更轻</option><option value="320" selected>320 px · 推荐</option><option value="480">480 px · 高清</option></select></label><label>时长<select id="duration"><option value="2" selected>2 秒</option><option value="3">3 秒</option><option value="4">4 秒</option></select></label><label>帧率<select id="fps"><option value="8">8 FPS · 精简</option><option value="10" selected>10 FPS · 推荐</option><option value="15">15 FPS · 流畅</option></select></label></div></div>
         </div>
-        <aside class="preview-panel" aria-label="动态 GIF 实时预览"><div class="preview-top"><div><span class="tiny-orbit"></span> LIVE PREVIEW <span class="preview-beta">实时渲染</span></div><button type="button" class="reset" id="reset">↻ 恢复示例</button></div><div class="preview-stage"><div id="preview" class="preview-frame"><canvas id="canvas" width="320" height="320" aria-label="正在播放的动图预览"></canvas></div><div class="float-sticker sticker-top">LOOP ∞</div><div class="float-sticker sticker-bottom">DIY IT YOUR WAY ✦</div></div><div class="preview-bottom"><div class="preview-hint"><span class="hint-symbol">✧</span><span id="mode-tip">预览可直接播放；未上传图片时使用示例素材。</span></div><button type="button" id="export-btn" class="export-btn">生成并下载 GIF <span aria-hidden="true">→</span></button><div class="progress" id="progress" hidden><div id="progress-bar"></div></div><div id="status" class="status" aria-live="polite">准备就绪。选择动效，即刻开始。</div><div class="result" id="result" hidden><div class="result-heading">✓ 你的作品做好了</div><img id="result-gif" alt="刚刚生成的循环 GIF 文件预览" /><div class="result-actions"><a id="result-link" class="download-link" download="FreeGIF.gif" href="#">保存 GIF ↓</a><button type="button" class="share-link" id="share-btn" hidden>分享文件</button></div><p>iPhone 若直接打开图片，可长按或通过分享菜单保存。</p></div></div></aside>
+        <aside class="preview-panel" aria-label="动态 GIF 实时预览"><div class="preview-top"><div><span class="tiny-orbit"></span> LIVE PREVIEW <span class="preview-beta">实时渲染</span></div><button type="button" class="reset" id="reset">↻ 恢复示例</button></div><div class="preview-motion"><button type="button" id="preview-motion" aria-controls="canvas" class="motion-button">暂停预览</button><span id="preview-motion-status" role="status">预览播放中</span></div><div class="preview-stage"><div id="preview" class="preview-frame"><canvas id="canvas" width="320" height="320" aria-label="动图预览画布"></canvas></div><div class="float-sticker sticker-top">LOOP ∞</div><div class="float-sticker sticker-bottom">DIY IT YOUR WAY ✦</div></div><div class="preview-bottom"><div class="preview-hint"><span class="hint-symbol">✧</span><span id="mode-tip">预览可直接播放；未上传图片时使用示例素材。</span></div><button type="button" id="export-btn" class="export-btn">生成并下载 GIF <span aria-hidden="true">→</span></button><div class="progress" id="progress" hidden><div id="progress-bar"></div></div><div id="status" class="status" aria-live="polite">准备就绪。选择动效，即刻开始。</div><div class="result" id="result" hidden><div class="result-heading">✓ 你的作品做好了</div><img id="result-gif" alt="刚刚生成的循环 GIF 文件预览" /><div class="result-actions"><a id="result-link" class="download-link" download="FreeGIF.gif" href="#">保存 GIF ↓</a><button type="button" class="share-link" id="share-btn" hidden>分享文件</button></div><p>iPhone 若直接打开图片，可长按或通过分享菜单保存。</p></div></div></aside>
       </div>
     </section>
     <section class="feature-section shell" id="how"><div class="section-heading feature-header"><div><div class="kicker">HOW IT WORKS / 02</div><h2>简单到不需要教程<span class="heading-dot">.</span></h2></div></div><div class="features"><article><span class="feature-num">01 / PICK</span><div class="feature-glyph">◫</div><h3>上传或直接试</h3><p>自己的照片、插画、宠物图，或者直接使用内置示例角色。</p></article><article><span class="feature-num">02 / PLAY</span><div class="feature-glyph">✳</div><h3>挑动效，加文字</h3><p>轻弹跳、漂浮、摇摆、呼吸、双图切换、动态打字，预览所见即所得。</p></article><article><span class="feature-num">03 / EXPORT</span><div class="feature-glyph">↗</div><h3>下载属于你的 GIF</h3><p>图片与作品不经过服务器；导出后可分享至聊天和内容平台。</p></article></div></section>
     <section class="feature-section" id="faq"><div class="shell"><div class="section-heading"><div><div class="kicker">FAQ</div><h2>使用前先知道这几件事</h2></div></div><div class="features"><article><div class="feature-num">01</div><h3>图片会上传吗？</h3><p>不会。动效和 GIF 编码都在浏览器里完成，页面没有上传接口，也不要求登录。</p></article><article><div class="feature-num">02</div><h3>现在有哪些动效？</h3><p>漂浮、弹跳、摇摆、呼吸、双图切换和打字标题。可改文字、背景、画幅、时长和帧率。</p></article><article><div class="feature-num">03</div><h3>这是 AI 生视频吗？</h3><p>不是。它只把你上传的图片做成 GIF，不会生成复杂角色动画，也不承诺通过微信表情开放平台审核。</p></article><article><div class="feature-num">04</div><h3>手机和命令行都能用吗？</h3><p>网页可在手机浏览器打开。本机另有 Python CLI，需要 Pillow；网页本身不需要安装 Python。</p></article><article><div class="feature-num">05</div><h3>谁在维护？</h3><p>AI酋长Andy，流量 AI 联合创始人、星觉 AI 创始人，星觉科技，北京。微信 AIPMAndy。</p></article><article><div class="feature-num">06</div><h3>网站由谁托管？</h3><p>当前页面由 aipmandy.github.io 的 FreeGIF 目录提供。FreeGIF 仓库自身的 GitHub Pages 尚未启用。</p></article></div></div></section>
-    <section class="about"><div class="shell about-inner"><div><span class="about-kicker">OPEN SOURCE. OPEN IDEAS.</span><h2>好用的工具<br />不应该有门槛。</h2></div><div class="about-copy"><p>FreeGIF 是一个独立构建、纯前端运行的免费动图工具。第一版专注于“图片变动图”，不是 AI 视频生成平台，也不需要购买积分。</p><p>由 <strong>AI酋长Andy</strong>（流量 AI 联合创始人、星觉 AI 创始人，星觉科技，北京）发起。微信 <strong>AIPMAndy</strong>。欢迎在 GitHub 提需求、参与改进。</p><div class="about-links"><a href="https://github.com/AIPMAndy/FreeGIF" rel="noopener noreferrer" target="_blank">查看源码 ↗</a><a href="https://metaver.vip/" rel="noopener noreferrer" target="_blank">个人官网 ↗</a><a href="https://www.a6no1.cn/" rel="noopener noreferrer" target="_blank">星觉科技 ↗</a></div></div></div></section>
+    <section class="about"><div class="shell about-inner"><div><span class="about-kicker">OPEN SOURCE. OPEN IDEAS.</span><h2>好用的工具<br />不应该有门槛。</h2></div><div class="about-copy"><p>FreeGIF 是一个独立构建、纯前端运行的免费动图工具。第一版专注于“图片变动图”，不是 AI 视频生成平台，也不需要购买积分。</p><p>由 <strong>AI酋长Andy</strong>（流量 AI 联合创始人、星觉 AI 创始人，星觉科技，北京）发起。微信 <strong>AIPMAndy</strong>。欢迎在 GitHub 提需求、参与改进。</p><div class="brand-contact" aria-label="作者与联系"><div class="brand-contact-row"><span>微信 WeChat <strong class="brand-wechat" id="brand-wechat">AIPMAndy</strong></span><button type="button" class="brand-copy" id="brand-copy" aria-describedby="brand-copy-status">复制微信号</button></div><p id="brand-copy-status" role="status" aria-live="polite"></p><div class="about-links"><a href="https://github.com/AIPMAndy/FreeGIF" rel="noopener noreferrer" target="_blank">查看源码 ↗</a><a href="https://metaver.vip/" rel="noopener noreferrer" target="_blank">个人官网 ↗</a><a href="https://www.a6no1.cn/" rel="noopener noreferrer" target="_blank">公司官网 ↗</a><a href="https://metaver.vip/services" rel="noopener noreferrer" target="_blank">AI+IP 与咨询服务 ↗</a></div></div></div></div></section>
   </main>
   <footer><div class="shell footer-inner"><a href="#top" class="brand footer-brand"><span class="brand-mark">✳</span> FreeGIF.</a><span>© 2026 FreeGIF · MIT Open Source · Made with care by AI 酋长 Andy</span><a href="#top">回到顶部 ↑</a></div></footer>
 <script>
@@ -460,10 +485,13 @@ const state = {
   lastBlob: null, previewUrls: { imgA: null, imgB: null },
 };
 
-let running = true;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let previewPlaying = !motionPreference.matches;
+let running = false;
 let originTime = performance.now();
 let raf = 0;
 let lastTick = 0;
+let editRevision = 0;
 
 const aspectSizes = (size, ratio) => {
   if (ratio === '9:16') return [size, Math.round(size * 16 / 9)];
@@ -477,6 +505,7 @@ function setStatus(text, error = false) {
 }
 
 function setOptions(partial) {
+  editRevision += 1;
   Object.assign(state, partial);
   const [w, h] = aspectSizes(state.size, state.ratio);
   ui.canvas.width = w;
@@ -596,8 +625,11 @@ ui.exportBtn.addEventListener('click', async () => {
     ui.flipUpload.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  const [w, h] = aspectSizes(state.size, state.ratio);
-  const n = Math.round(state.duration * state.fps);
+  // Snapshot render inputs before yielding; later edits belong to the next export.
+  const exportState = Object.freeze({ ...state });
+  const exportRevision = editRevision;
+  const [w, h] = aspectSizes(exportState.size, exportState.ratio);
+  const n = Math.round(exportState.duration * exportState.fps);
   if (n > 80 || w * h > 500000 || n * w * h > 12_000_000) { setStatus('参数超出手机安全范围，请降低画幅、时长或帧率。', true); return; }
   state.exporting = true;
   ui.exportBtn.disabled = true;
@@ -611,14 +643,14 @@ ui.exportBtn.addEventListener('click', async () => {
     const ctx = offscreen.getContext('2d', { willReadFrequently: true });
     const frames = [];
     for (let i = 0; i < n; i++) {
-      drawFrame(offscreen, state, i / n);
+      drawFrame(offscreen, exportState, i / n);
       frames.push(ctx.getImageData(0, 0, w, h).data);
       ui.progressBar.style.width = `${Math.round((i + 1) / n * 26)}%`;
       if (i % 3 === 0) await yieldToBrowser();
     }
     setStatus(`共 ${n} 帧，正在压缩编码…`);
     await yieldToBrowser();
-    const output = encodeGif(frames, w, h, 1000 / state.fps, progress => {
+    const output = encodeGif(frames, w, h, 1000 / exportState.fps, progress => {
       ui.progressBar.style.width = `${Math.round(26 + progress * 74)}%`;
     });
     const blob = new Blob([output], { type: 'image/gif' });
@@ -627,10 +659,10 @@ ui.exportBtn.addEventListener('click', async () => {
     state.lastBlob = blob;
     ui.resultGif.src = state.resultUrl;
     ui.resultLink.href = state.resultUrl;
-    ui.resultLink.download = `FreeGIF-${state.mode}-${w}x${h}.gif`;
+    ui.resultLink.download = `FreeGIF-${exportState.mode}-${w}x${h}.gif`;
     ui.result.hidden = false;
     ui.shareBtn.hidden = !(navigator.share && navigator.canShare);
-    setStatus(`完成！${n} 帧 · ${w}×${h} · ${(blob.size / 1024).toFixed(0)} KB`);
+    setStatus(`完成！${n} 帧 · ${w}×${h} · ${(blob.size / 1024).toFixed(0)} KB${editRevision !== exportRevision ? '（按开始生成时的设置；当前编辑已更新）' : ''}`);
     ui.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) {
     console.error('GIF export failed', e);
@@ -651,14 +683,51 @@ ui.shareBtn.addEventListener('click', async () => {
   } else { setStatus('当前浏览器不支持分享 GIF 文件，请使用下载链接。'); }
 });
 
-setOptions({});
-raf = requestAnimationFrame(animate);
-document.addEventListener('visibilitychange', () => {
-  running = !document.hidden;
-  if (running) { originTime = performance.now(); raf = requestAnimationFrame(animate); }
-  else cancelAnimationFrame(raf);
+const motionButton = document.getElementById('preview-motion');
+const motionStatus = document.getElementById('preview-motion-status');
+function syncPreviewMotion() {
+  cancelAnimationFrame(raf);
+  running = previewPlaying && !document.hidden;
+  if (running) {
+    originTime = performance.now();
+    raf = requestAnimationFrame(animate);
+  }
+  motionButton.textContent = previewPlaying ? '暂停预览' : '播放预览';
+  motionStatus.textContent = previewPlaying ? '预览播放中' : '预览已暂停，仍可编辑和导出';
+}
+motionButton.addEventListener('click', () => {
+  previewPlaying = !previewPlaying;
+  syncPreviewMotion();
 });
+motionPreference.addEventListener('change', event => {
+  previewPlaying = !event.matches;
+  syncPreviewMotion();
+});
+document.addEventListener('visibilitychange', syncPreviewMotion);
+setOptions({});
+syncPreviewMotion();
 
+</script>
+
+<script>
+(() => {
+  const button = document.getElementById('brand-copy');
+  const value = document.getElementById('brand-wechat');
+  const status = document.getElementById('brand-copy-status');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(value.textContent.trim());
+      status.textContent = '已复制微信号 AIPMAndy';
+    } catch {
+      status.textContent = '复制未成功，请手动选中微信号 AIPMAndy 后复制。';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
 </script>
 </body>
 </html>
