@@ -94,6 +94,10 @@ with sync_playwright() as p:
             if width == 360 and theme == "light":
                 # Edit deterministically after the export handler reaches its first yield.
                 page.evaluate('''() => {
+                    window.__resultScrolls = 0;
+                    const result = document.querySelector('#result');
+                    const scroll = result.scrollIntoView.bind(result);
+                    result.scrollIntoView = (...args) => { window.__resultScrolls++; return scroll(...args); };
                     document.querySelector('#export-btn').click();
                     const caption = document.querySelector('#caption');
                     caption.value = 'Edited during export';
@@ -105,10 +109,60 @@ with sync_playwright() as p:
                 expect(page.locator('#status')).to_contain_text('按开始生成时的设置', timeout=90000)
                 expect(page.locator('#caption')).to_have_value('Edited during export')
                 expect(page.locator('#fps')).to_have_value('15')
+                assert page.evaluate('window.__resultScrolls') == 0, 'Export completion must not scroll the editor'
                 with page.expect_download(timeout=15000) as concurrent:
                     page.locator('#result-link').click()
                 assert Path(concurrent.value.path()).read_bytes() == data, 'Export changed after concurrent edits'
                 print('PASS export snapshot: concurrent caption/FPS edits preserve original GIF bytes')
+                # Deterministically resolve valid image decodes out of order.
+                page.evaluate("""() => {
+                    const original = Image.prototype.decode;
+                    window.__decodeQueue = [];
+                    Image.prototype.decode = function () {
+                        const native = original.call(this);
+                        native.catch(() => {});
+                        return new Promise((resolve, reject) => {
+                            window.__decodeQueue.push({
+                                release: () => native.then(resolve, reject),
+                                fail: () => reject(new Error('simulated decode failure'))
+                            });
+                        });
+                    };
+                }""")
+                def choose_image(name, color):
+                    buf = BytesIO()
+                    Image.new("RGB", (8, 8), color).save(buf, format="PNG")
+                    page.locator("#file-a").set_input_files({"name": name, "mimeType": "image/png", "buffer": buf.getvalue()})
+                choose_image("old.png", "red")
+                page.wait_for_function("window.__decodeQueue.length === 1")
+                choose_image("new.png", "blue")
+                page.wait_for_function("window.__decodeQueue.length === 2")
+                expect(page.locator("#drop-a")).to_have_attribute("aria-busy", "true")
+                page.locator("#export-btn").click()
+                expect(page.locator("#status")).to_contain_text("图片仍在加载")
+                expect(page.locator("#progress")).to_be_hidden()
+                page.evaluate("window.__decodeQueue[1].release()")
+                expect(page.locator("#state-a")).to_have_text("new.png")
+                newest = page.locator("#image-a").get_attribute("src")
+                page.evaluate("window.__decodeQueue[0].release()")
+                page.wait_for_timeout(150)
+                expect(page.locator("#state-a")).to_have_text("new.png")
+                assert page.locator("#image-a").get_attribute("src") == newest
+                choose_image("fail.png", "green")
+                page.wait_for_function("window.__decodeQueue.length === 3")
+                page.evaluate("window.__decodeQueue[2].fail()")
+                expect(page.locator("#state-a")).to_have_text("加载失败，已保留原图")
+                assert page.locator("#image-a").get_attribute("src") == newest
+                choose_image("pending.png", "yellow")
+                page.wait_for_function("window.__decodeQueue.length === 4")
+                page.locator("#reset").click()
+                expect(page.locator("#state-a")).to_have_text("点击上传或拖拽图片")
+                page.evaluate("window.__decodeQueue[3].release()")
+                page.wait_for_timeout(150)
+                expect(page.locator("#image-a")).to_be_hidden()
+                expect(page.locator("#status")).to_have_text("已恢复示例素材。")
+                assert page.locator("#drop-a").get_attribute("aria-busy") is None
+                print("PASS upload race: latest selection wins, pending export blocked, failure preserves prior image, reset invalidates decode")
             assert not errors, errors
             # Simulated clipboard denial must never display success.
             page.evaluate("Object.defineProperty(navigator.clipboard, 'writeText', {value: async () => {throw new Error('denied')}})")
