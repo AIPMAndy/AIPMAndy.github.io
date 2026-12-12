@@ -8,6 +8,8 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+import sys
+import xml.etree.ElementTree as ET
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -18,6 +20,7 @@ FILES = {
     "index.html": "index.html",
     "assets/portal-catalog.js": "assets/portal-catalog.js",
     "sitemap.xml": "sitemap.xml",
+    "sitemap-index.xml": "sitemap-index.xml",
     "robots.txt": "robots.txt",
     "llms.txt": "llms.txt",
     "pdf/andy-open-source-catalog.pdf": "pdf/andy-open-source-catalog.pdf",
@@ -26,7 +29,33 @@ FILES = {
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+FREENAS_SITEMAP = f"{BASE}/FreeNAS/sitemap.xml"
+FREENAS_ENGLISH = f"{BASE}/FreeNAS/README.en.html"
+
+def check_sitemap_index(data: bytes) -> int:
+    root = ET.fromstring(data)
+    assert root.tag == SITEMAP_NS + "sitemapindex", "Expected sitemapindex root"
+    entries = root.findall(SITEMAP_NS + "sitemap")
+    locations = [entry.findtext(SITEMAP_NS + "loc") for entry in entries]
+    assert all(loc and loc.startswith(BASE + "/") for loc in locations), "Invalid portal sitemap URL"
+    assert len(locations) == len(set(locations)), "Duplicate sitemap URL"
+    assert locations.count(FREENAS_SITEMAP) == 1, "FreeNAS sitemap must appear exactly once"
+    return len(locations)
+
+def check_freenas_child() -> dict:
+    req = urllib.request.Request(FREENAS_SITEMAP, headers={"User-Agent": "AIPMAndy-Portal-Live-QA/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        assert response.status == 200, f"FreeNAS sitemap HTTP {response.status}"
+        body = response.read()
+    root = ET.fromstring(body)
+    assert root.tag == SITEMAP_NS + "urlset", "Expected FreeNAS urlset"
+    urls = [entry.findtext(SITEMAP_NS + "loc") for entry in root.findall(SITEMAP_NS + "url")]
+    assert urls.count(FREENAS_ENGLISH) == 1, "English manual must appear exactly once"
+    return {"http_status": 200, "url_count": len(urls), "sha256": sha(body)}
+
 def main():
+    check_sitemap_index((ROOT / "sitemap-index.xml").read_bytes())
     edition = json.loads((ROOT / "pdf" / "edition.json").read_text(encoding="utf-8"))
     expected = {remote: sha((ROOT / local).read_bytes()) for remote, local in FILES.items()}
     assert expected["pdf/andy-open-source-catalog.pdf"] == edition["pdf_sha256"]
@@ -46,6 +75,9 @@ def main():
                 if got != expected[remote]:
                     raise RuntimeError(f"live source SHA mismatch for {remote}: {got} != {expected[remote]}")
                 observed[remote] = {"http_status":200, "sha256":got, "bytes":len(body)}
+                if remote == "sitemap-index.xml":
+                    observed[remote]["unique_child_count"] = check_sitemap_index(body)
+            child = check_freenas_child()
             html = (ROOT / "index.html").read_text(encoding="utf-8")
             assert 'id="catalog-search"' in html and 'id="catalog-category"' in html
             assert "andy-open-source-catalog.pdf" in html
@@ -56,13 +88,14 @@ def main():
                 "source_sha256": edition["source_sha256"],
                 "pdf_sha256": edition["pdf_sha256"],
                 "checked": observed,
+                "freenas_child_sitemap": child,
                 "status": "live-exact-byte-hash-verified",
                 "limit": "Does not replace real mobile devices, screen readers or external project freshness audit"
             }
             (ROOT / "portal-live-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
             print("PASS: actual Pages verified with", len(observed), "exact SHA-256 matches")
             return
-        except (OSError, RuntimeError, AssertionError, urllib.error.URLError) as exc:
+        except (OSError, RuntimeError, AssertionError, urllib.error.URLError, ET.ParseError) as exc:
             last_error = str(exc)
             print(f"Pages propagation check {attempt}/18 not yet matched: {last_error}")
             if attempt < 18:
@@ -70,4 +103,8 @@ def main():
     raise SystemExit(f"LIVE QA FAILED, do not mark Stage 6 DONE: {last_error}")
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--check-sitemap-index"]:
+        count = check_sitemap_index((ROOT / "sitemap-index.xml").read_bytes())
+        print(f"PASS: {count} unique child sitemaps; FreeNAS occurs once")
+    else:
+        main()
