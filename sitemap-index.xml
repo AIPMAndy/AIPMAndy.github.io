@@ -213,4 +213,7 @@
   <sitemap>
     <loc>https://aipmandy.github.io/FreeLocalAI/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://aipmandy.github.io/FreeNAS/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>
