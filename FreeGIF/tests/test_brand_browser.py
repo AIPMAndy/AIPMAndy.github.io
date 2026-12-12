@@ -14,7 +14,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (360, 390, 1280):
         for theme in ("light", "dark"):
-            ctx = browser.new_context(viewport={"width": width, "height": 900}, color_scheme=theme,
+            ctx = browser.new_context(locale="zh-CN", viewport={"width": width, "height": 900}, color_scheme=theme,
                                       reduced_motion="reduce", has_touch=width < 800,
                                       is_mobile=width < 800, permissions=["clipboard-read", "clipboard-write"],
                                       accept_downloads=True)
@@ -28,6 +28,7 @@ with sync_playwright() as p:
             page.on("pageerror", lambda error: errors.append(str(error)))
             response = page.goto(url, wait_until="load")
             assert response and response.status == 200
+            expect(page.locator("html")).to_have_attribute("lang", "zh-CN")
             assert page.evaluate("window.innerWidth") == width
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
             assert page.title()
@@ -171,4 +172,16 @@ with sync_playwright() as p:
             expect(btn).to_be_enabled()
             print(f"PASS {width} {theme}: contact, clipboard, keyboard, exact viewport, motion pause/resume, 16-frame GIF decode, denial")
             ctx.close()
+    # A fresh profile should follow browser language without a saved override.
+    english = browser.new_context(locale="en-US", reduced_motion="reduce")
+    page = english.new_page()
+    page.goto(url, wait_until="load")
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator("#preview-motion")).to_have_text("Play")
+    expect(page.locator("#export-btn")).to_have_text("Generate GIF →")
+    page.locator('[data-mode="flip"]').press("Enter")
+    page.locator("#export-btn").press("Enter")
+    expect(page.locator("#file-a")).to_be_focused()
+    english.close()
+    print("PASS English startup and keyboard focus for missing photos")
     browser.close()

@@ -2,72 +2,78 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="FreePublish — 安全多平台半自动发布工作台：内容准备、逐平台审核、人工确认发布、结果留痕。">
-  <title>FreePublish · 安全多平台内容审核与发布工作台｜AI 酋长 Andy</title>
-  <meta name="author" content="AI 酋长 Andy">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#103a35">
+  <title>FreePublish · 多平台内容审核与发布工作台</title>
+  <meta name="description" content="本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。">
   <link rel="canonical" href="https://aipmandy.github.io/FreePublish/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Andy">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FreePublish · 安全多平台内容审核与发布工作台">
-  <meta property="og:description" content="免费本地工作台：内容版本、平台草稿、审核清单、人工发布与记录导出。不托管账号，不代发。">
+  <meta property="og:site_name" content="FreePublish">
+  <meta property="og:title" content="FreePublish · 多平台内容审核与发布工作台">
+  <meta property="og:description" content="本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。">
   <meta property="og:url" content="https://aipmandy.github.io/FreePublish/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreePublish","url":"https://aipmandy.github.io/FreePublish/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"原创内容准备、人工审核、多平台草稿与本机导出，最终发布由用户本人执行。","author":{"@type":"Person","name":"AI 酋长 Andy","url":"https://metaver.vip/"},"publisher":{"@type":"Organization","name":"星觉科技","url":"https://www.a6no1.cn/"}}</script>
+  <meta property="og:image" content="https://aipmandy.github.io/FreePublish/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FreePublish · 多平台内容审核与发布工作台">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FreePublish · 多平台内容审核与发布工作台">
+  <meta name="twitter:description" content="本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。">
+  <meta name="twitter:image" content="https://aipmandy.github.io/FreePublish/preview.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreePublish","url":"https://aipmandy.github.io/FreePublish/","description":"本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。","image":"https://aipmandy.github.io/FreePublish/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GCEeUU/zU5qGZEaVi7LB8q1EgaCiLbI7m/1BFLnSn3s='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body>
-<h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">FreePublish — 安全的多平台内容发布工作台</h1>
+  <a class="skip" href="#workspace" data-en="Skip to workspace">跳至工作区</a>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="主导航">
-      <div class="brand">
-        <div class="brand-symbol" aria-hidden="true">F<span>·</span></div>
-        <div><div class="brand-name">FreePublish</div><div class="brand-subtitle">安全发布工作台</div></div>
-      </div>
-      <div class="section-caption">工作空间</div>
-      <nav class="navigation">
-        <button class="nav-button active" data-view="dashboard" type="button"><span aria-hidden="true">▦</span> 总览</button>
-        <button class="nav-button" data-view="library" type="button"><span aria-hidden="true">▤</span> 内容库</button>
-        <button class="nav-button" data-view="review" type="button"><span aria-hidden="true">✓</span> 审核与发布</button>
-        <button class="nav-button" data-view="calendar" type="button"><span aria-hidden="true">▦</span> 发布计划</button>
-        <button class="nav-button" data-view="logs" type="button"><span aria-hidden="true">≡</span> 操作记录</button>
-        <button class="nav-button" data-view="about" type="button"><span aria-hidden="true">◈</span> 安全说明</button>
+    <aside class="sidebar">
+      <div class="brand"><img src="./icon.svg" alt="" width="38" height="38"><span class="brand-name">FreePublish</span><button id="language">English</button></div>
+      <nav class="navigation" aria-label="工作区" data-label="Workspace">
+        <button class="nav-button" data-view="dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-en="Overview">总览</span></button>
+        <button class="nav-button" data-view="library" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H16L20 7V21H4ZM8 10H16M8 14H16M8 18H13"/></svg><span data-en="Library">内容库</span></button>
+        <button class="nav-button" data-view="review" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V21H3V4H15M8 11L12 15L22 4"/></svg><span data-en="Review">审核与发布</span></button>
+        <button class="nav-button" data-view="calendar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15H10M14 15H16"/></svg><span data-en="Calendar">发布计划</span></button>
+        <button class="nav-button" data-view="logs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5V10H9M4 10A9 9 0 1 1 5 18M12 7V13L16 15"/></svg><span data-en="Activity">操作记录</span></button>
+        <button class="nav-button" data-view="about" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5L12 2L20 5V11Q20 17 12 22Q4 17 4 11ZM8 11L11 14L16 8"/></svg><span data-en="Safety">安全说明</span></button>
       </nav>
-      <div class="sidebar-bottom">
-        <div class="safe-note"><span class="safe-dot"></span> 本地优先 · 不托管账号</div>
-        <div class="mini-text">不会读取 Cookie，不会代替你点击发布。内容仅在当前浏览器中存储。</div>
-        <div class="author-links" aria-label="作者与合作入口">
-          <span class="mini-text">出品：AI 酋长 Andy · 星觉科技</span>
-          <button type="button" id="copy-wechat" class="contact-copy" aria-label="复制作者微信 AIPMAndy">复制微信 AIPMAndy</button>
-          <span id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></span>
-          <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a>
-          <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技 ↗</a>
-          <a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">服务与咨询 ↗</a>
-        </div>
-        <a href="https://github.com/AIPMAndy/FreePublish" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
-      </div>
+      <div class="side-note"><div class="safe-note"><span class="safe-dot"></span><strong data-en="On this device">保存在本机</strong></div>
+      <p data-en="Your drafts stay in this browser. Export a backup before clearing site data.">主稿保存在当前浏览器。清理浏览器数据前，请先导出备份。</p></div>
     </aside>
     <div class="main-column">
       <header class="topbar">
-        <div class="topbar-heading"><span class="eyebrow">CREATOR OPERATIONS</span><span class="topbar-name">Content → Review → Publish</span></div>
+        <div class="topbar-heading"><span data-en="Workspace">工作区</span> &nbsp; / &nbsp; <strong id="where">总览</strong></div>
         <div class="top-actions">
-          <button class="btn btn-quiet" data-action="backup" type="button">导出备份</button>
-          <button class="btn btn-quiet" data-action="import" type="button">导入备份</button>
-          <button class="btn btn-primary" data-action="new" type="button"><span aria-hidden="true">＋</span> 新建内容</button>
+          <button class="btn btn-quiet" data-action="backup" type="button" data-en="Export backup">导出备份</button>
+          <button class="btn btn-quiet" data-action="import" type="button" data-en="Import backup">导入备份</button>
+          <button class="btn btn-primary" data-action="new" type="button" data-en="+ New post">＋ 新建内容</button>
         </div>
       </header>
-      <main id="workspace" class="workspace" tabindex="-1"></main>
-      <footer class="footer">FreePublish 3.0 · Local-first · 最终发布必须由人确认 · 不保证任何平台审核结果</footer>
+      <main id="workspace" class="workspace" tabindex="-1"><h1>FreePublish · 多平台内容审核与发布工作台</h1><noscript>请启用 JavaScript 来编辑本地内容。 Enable JavaScript to edit local drafts.</noscript></main>
+      <footer>
+        <div class="contacts"><b>Andy</b><span>微信 / WeChat <strong id="wechat">AIPMAndy</strong></span><button id="copy-wechat" data-en="Copy ID">复制微信号</button></div>
+        <div class="links">
+          <a href="https://x.com/AIPMAndy" target="_blank" rel="me noopener noreferrer">X @AIPMAndy ↗</a>
+          <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer" data-en="Personal site ↗">个人官网 ↗</a>
+          <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer" data-en="Company ↗">公司官网 ↗</a>
+          <a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer" data-en="Services ↗">咨询服务 ↗</a>
+          <a href="https://github.com/AIPMAndy/FreePublish" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <button id="share" data-en="Copy tool link">复制工具链接</button>
+        </div>
+        <div id="contact-feedback" role="status"></div>
+      </footer>
     </div>
   </div>
-  <input id="import-file" type="file" accept="application/json,.json" hidden aria-label="选择 FreePublish JSON 备份">
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/contact.mjs"></script>
+  <input id="import-file" type="file" accept="application/json,.json" hidden aria-label="选择 FreePublish JSON 备份" data-label="Select a FreePublish JSON backup">
+  <div id="toast" class="toast" role="status"></div>
   <script type="module" src="./src/app.mjs"></script>
 </body>
 </html>

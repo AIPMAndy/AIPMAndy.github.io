@@ -1,50 +1,152 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JSONL Validator & Lossless JSON Converter | FreeJSONL</title><meta name="description" content="Validate JSON Lines and NDJSON, find invalid line numbers, and convert to JSON without rounding large integers. Free, local, no account."><meta name="robots" content="index,follow"><link rel="canonical" href="https://aipmandy.github.io/jsonl-validator/"><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#19202c;font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px}header{margin-bottom:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.045em;margin:10px 0}h2{font-size:20px;margin:0 0 8px}p{margin:8px 0}.brand{font-size:14px;font-weight:700;color:#9c1832}.panel{background:white;border:1px solid #dce0e6;border-radius:16px;padding:20px;margin-bottom:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,.file{font:inherit;font-weight:600;cursor:pointer;padding:9px 13px;border:1px solid #c8ced7;border-radius:8px;background:#fff;color:#19202c}button.primary{background:#9c1832;color:white;border-color:#9c1832}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #b96d80;outline-offset:2px}textarea{width:100%;min-height:250px;resize:vertical;border:1px solid #c8ced7;border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,monospace;background:#fcfcfd;color:#19202c}#errors{white-space:pre-wrap;overflow-wrap:anywhere;color:#9c1832;font:13px/1.5 ui-monospace,monospace}#status{font-weight:600}.small{font-size:14px;color:#525c69}a{color:#9c1832}footer{font-size:14px;margin:24px 0}@media(max-width:680px){.cols{grid-template-columns:1fr}main{padding:20px 14px}.panel{padding:14px}textarea{min-height:180px}}
-
-.factory-brand, .factory-wechat { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
-.factory-brand { margin-top:12px; font-size:14px; }
-.factory-wechat { gap:6px; }
-.factory-wechat label, .factory-wechat button { margin:0; }
-.factory-wechat input { width:7rem; max-width:100%; padding:5px 8px; border:1px solid #aaa; border-radius:6px; font:inherit; color:inherit; }
-.factory-wechat button { padding:5px 8px; background:white; color:#752127; border:1px solid #ae2028; }
-.factory-wechat-note, #factory-wechat-status { font-size:14px; }
-#factory-wechat-status:empty { margin:0; }
-</style></head><body><main><header><div class="brand">FreeJSONL · Open-source developer tool</div><h1>JSONL validator &amp; lossless converter</h1><p>Find broken records in seconds. Convert JSON Lines to a JSON array without rewriting numbers, strings or object keys.</p><p class="small">Free · No sign-up · Your file stays in your browser.</p>
-<nav class="factory-brand" aria-label="Contact and official websites">
-  <div class="factory-wechat">
-    <label for="factory-wechat-id">WeChat ID</label>
-    <input id="factory-wechat-id" value="AIPMAndy" readonly>
-    <button type="button" id="factory-wechat-copy">Copy WeChat ID</button>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e1115">
+  <title>FreeJSONL · JSONL 逐行校验与无损转换</title>
+  <meta name="description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
+  <link rel="canonical" href="https://aipmandy.github.io/jsonl-validator/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Andy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FreeJSONL">
+  <meta property="og:title" content="FreeJSONL · JSONL 逐行校验与无损转换">
+  <meta property="og:description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
+  <meta property="og:url" content="https://aipmandy.github.io/jsonl-validator/">
+  <meta property="og:image" content="https://aipmandy.github.io/jsonl-validator/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FreeJSONL · JSONL 逐行校验与无损转换">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FreeJSONL · JSONL 逐行校验与无损转换">
+  <meta name="twitter:description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
+  <meta name="twitter:image" content="https://aipmandy.github.io/jsonl-validator/preview.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeJSONL","url":"https://aipmandy.github.io/jsonl-validator/","description":"在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。","image":"https://aipmandy.github.io/jsonl-validator/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+<a class="skip" href="#input" data-en="Skip to input">跳到输入框</a>
+<header><div class="wrap nav">
+  <a class="brand" href="./"><img src="./icon.svg" width="32" height="32" alt="">FreeJSONL</a>
+  <nav><a href="#guide" data-en="Guide">使用说明</a><a href="https://github.com/AIPMAndy/AIPMAndy.github.io/tree/main/jsonl-validator" target="_blank" rel="noopener">GitHub ↗</a><button id="language" type="button">English</button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1><span data-en="Validate ">逐行校验 </span><span class="format">JSONL</span></h1>
+      <p data-en="Fix broken lines and export a JSON array. Keep every digit of large IDs.">定位错行，导出 JSON 数组，保留大整数精度。</p>
+    </div>
+    <svg class="signal" viewBox="0 0 312 102" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <defs><pattern id="pins" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="3" r="1.1" fill="#46534b" stroke="none"/></pattern></defs>
+      <rect width="312" height="102" fill="url(#pins)" stroke="none"/>
+      <g stroke-width="6"><path d="M5 15H44M57 15H100M5 51H32M45 51H83M5 87H55M68 87H100"/><path d="M112 15H140M95 51H110M112 87H140" stroke="#6b9a56"/></g>
+      <path d="M152 15H173Q185 15 195 33T216 51H239M122 51H222M152 87H173Q185 87 195 69T216 51" stroke="#85be61"/>
+      <circle cx="219" cy="51" r="4" fill="currentColor"/>
+      <path d="M243 45L249 51L243 57M268 29H260V73H268M291 29H299V73H291M269 51L277 59L290 43" stroke-width="3.5"/>
+    </svg>
+  </section>
+  <div class="toolbar">
+    <button id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5h8l2 3h9v3M2 19h17l3-8H5z"/></svg><span data-en="Open file">打开文件</span></button>
+    <input id="file" type="file" accept=".jsonl,.ndjson,.txt,.json" hidden>
+    <button id="sample" data-en="Try example">加载示例</button>
+    <button id="broken" data-en="Try an error">试试错行</button>
+    <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5L12 2L20 5V11Q20 17 12 22Q4 17 4 11ZM8 11L11 14L16 8"/></svg><span data-en="Local only">仅本地处理</span> · UTF-8 · ≤ 5 MiB</span>
   </div>
-  <a href="https://metaver.vip/" target="_blank" rel="noopener">AI Chief Andy · Personal website</a>
-  <a href="https://www.a6no1.cn/" target="_blank" rel="noopener">AndyAwake (星觉科技) · Company website</a>
-</nav>
-<p class="factory-wechat-note">When adding on WeChat, mention <strong>FreeJSONL</strong>.</p>
-<p id="factory-wechat-status" aria-live="polite"></p>
-</header><section class="panel" aria-label="Tool"><div class="cols"><div><h2><label for="input">JSONL input</label></h2><textarea id="input" spellcheck="false" placeholder='{"id":1,"name":"Ada"}'></textarea><div class="actions"><button id="validate" class="primary">Validate &amp; convert</button><button id="sample">Load example</button><button id="clear">Clear</button></div><label class="small" for="file">Open a UTF-8 file (up to 5 MiB)</label><input type="file" id="file" accept=".jsonl,.ndjson,.txt,.json"></div><div><h2><label for="output">JSON array output</label></h2><textarea id="output" readonly spellcheck="false" placeholder="Valid records appear here as an array."></textarea><div class="actions"><button id="download" disabled>Download JSON</button><button id="copy" disabled>Copy JSON</button></div></div></div><p id="status" role="status">Paste or open a file to start.</p><pre id="errors" aria-live="polite"></pre></section><section class="panel"><h2>What is JSON Lines?</h2><p>JSONL (also called NDJSON) stores one complete JSON value per line. It is common in structured logs, AI training datasets and batch APIs. Each line must be valid JSON; blank lines and a byte-order mark are invalid. A final newline is allowed.</p><h2>Why lossless conversion?</h2><p>Parsing and re-serializing JavaScript numbers can round large integers. This tool validates syntax, then joins the original records into an array without re-serializing their contents. It validates JSON syntax, not provider-specific training schemas or duplicate keys.</p><p class="small">No server uploads, external libraries or analytics scripts. Files and pasted input are processed in memory.</p></section>
-<section class="panel" aria-label="Example workflow">
-  <h2>Example workflow</h2>
-  <p>Before importing event logs into an AI workflow, paste a few JSON Lines records and validate them. Fix any line numbers flagged by the tool, then export a single JSON array. IDs such as 9007199254740993 stay exact in the downloaded text.</p>
-  <a class="factory-primary-cta" href="https://github.com/AIPMAndy/FreeAPI/blob/main/categories/test-data.md" target="_blank" rel="noopener">Find test data APIs in FreeAPI</a>
-</section>
-<footer><a href="https://github.com/AIPMAndy/AIPMAndy.github.io/tree/main/jsonl-validator">Source code</a> · <a href="https://jsonlines.org/">JSON Lines specification</a></footer></main><script>
-'use strict';const $=id=>document.getElementById(id),input=$('input'),output=$('output'),status=$('status'),errors=$('errors'),limit=5*1024*1024;let uploadGeneration=0;function reset(){output.value='';$('download').disabled=$('copy').disabled=true;errors.textContent=''}function fail(msg){reset();status.textContent=msg}function run(){reset();const raw=input.value;if(!raw.length){status.textContent='No records to validate.';return}if(new TextEncoder().encode(raw).length>limit){fail('Input exceeds 5 MiB. Split your file first.');return}const lines=raw.split('\n');if(lines[lines.length-1]==='')lines.pop();const good=[],bad=[];for(let i=0;i<lines.length;i++){const line=lines[i];try{if(!line.trim())throw Error('Blank line is not a JSON value');JSON.parse(line);good.push(line.trim())}catch(e){bad.push('Line '+(i+1)+': '+(i===0&&line.charCodeAt(0)===0xFEFF?'UTF-8 BOM is not allowed':e.message))}}status.textContent=good.length+' valid / '+bad.length+' invalid / '+lines.length+' total';if(bad.length){errors.textContent=bad.slice(0,100).join('\n')+(bad.length>100?'\n… showing first 100 errors':'');return}output.value='[\n'+good.join(',\n')+'\n]\n';$('download').disabled=$('copy').disabled=false}input.addEventListener('input',()=>{uploadGeneration++;reset();status.textContent='Input changed. Validate to refresh.'});$('validate').onclick=run;$('sample').onclick=()=>{uploadGeneration++;input.value='{"id":9007199254740993,"text":"Large integer"}\n{"id":2,"text":"Hello"}\nnull\n';run()};$('clear').onclick=()=>{uploadGeneration++;input.value='';$('file').value='';reset();status.textContent='Paste or open a file to start.'};$('file').onchange=async e=>{const generation=++uploadGeneration;const f=e.target.files[0];if(!f)return;input.value='';reset();status.textContent='Reading file...';if(f.size>limit){fail('File exceeds 5 MiB.');return}try{const bytes=await f.arrayBuffer();if(generation!==uploadGeneration)return;input.value=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);run()}catch{if(generation===uploadGeneration)fail('Invalid UTF-8 file.')}};$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([output.value],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='converted.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent='JSON copied.'}catch{output.select();status.textContent='Select and copy the output manually.'}};
-</script><script id="factory-brand-script">
-(() => {
- "use strict";
- const wechatId = document.getElementById("factory-wechat-id");
- const copyStatus = document.getElementById("factory-wechat-status");
- document.getElementById("factory-wechat-copy").addEventListener("click", async () => {
-  try {
-   await navigator.clipboard.writeText(wechatId.value);
-   copyStatus.textContent = "WeChat ID copied.";
-  } catch {
-   wechatId.focus();
-   wechatId.select();
-   copyStatus.textContent = "Select and copy the WeChat ID manually.";
+  <div class="console">
+    <section class="pane" id="source">
+      <div class="bar"><label for="input"><span class="dot"></span><span data-en="Input">输入</span> <small>.jsonl</small></label>
+        <button class="bare" id="clear" data-en="Clear">清空</button></div>
+      <div class="editor"><div class="numbers" id="in-lines" aria-hidden="true"></div>
+        <textarea id="input" aria-describedby="help status" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="粘贴 JSONL 或拖入文件…" data-placeholder="Paste or drop JSONL…"></textarea>
+      </div>
+      <div class="actions"><small id="size"></small><button id="validate" class="run" aria-keyshortcuts="Meta+Enter Control+Enter"><span data-en="Validate &amp; convert">校验并转换</span><kbd>⌘ ↵</kbd><span aria-hidden="true">→</span></button></div>
+    </section>
+    <div class="statusline">
+      <span id="status" role="status"></span>
+      <button id="first-issue" hidden aria-controls="errors" data-en="View issues">查看错误</button>
+      <span id="help" data-en="One JSON value per line">每行一个 JSON 值</span>
+    </div>
+    <section class="pane" id="target">
+      <div class="bar"><label for="output"><span class="dot"></span><span data-en="Output">输出</span> <small>.json</small></label><span id="records"></span></div>
+      <div class="editor"><div class="numbers" id="out-lines" aria-hidden="true"></div>
+        <textarea id="output" wrap="off" spellcheck="false" readonly placeholder="校验通过后显示 JSON 数组" data-placeholder="Validated JSON array"></textarea>
+        <div id="diagnostics" hidden><strong data-en="Select an issue to edit that line">选择错误，跳到对应行</strong><div id="errors"></div></div>
+      </div>
+      <div class="actions">
+        <button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3V16H5"/></svg><span data-en="Copy JSON">复制 JSON</span></button>
+        <button id="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V15M7 10L12 15L17 10M3 16V21H21V16"/></svg><span data-en="Download">下载 JSON</span></button>
+      </div>
+    </section>
+  </div>
+  <section id="guide">
+    <h2 data-en="Field notes">使用说明</h2>
+    <div>
+      <details><summary data-en="Which files can I check?">可以校验哪些文件？</summary>
+        <p data-en="JSON Lines (NDJSON) contains one JSON value per line. Use UTF-8, with no blank lines or byte order mark. A single final newline is fine. Files and pasted data stay in this tab, with a 5 MiB limit.">JSON Lines（NDJSON）要求每行有一个完整的 JSON 值。请使用 UTF-8 编码，去掉空行和字节顺序标记（BOM）。末尾允许一个换行。文件或粘贴的内容上限为 5 MiB，只在当前页面处理。</p>
+        <a href="https://jsonlines.org/" data-en="JSON Lines specification ↗">JSON Lines 格式规范 ↗</a></details>
+      <details><summary data-en="How do large integers stay exact?">大整数如何保留精度？</summary>
+        <p data-en="We check syntax, then join the original lines inside array brackets. Even 9007199254740993 survives unchanged. A downstream parser may still round it. This check doesn’t flag duplicate keys or validate training schemas.">先校验语法，再把原始记录拼成数组。即使是 9007199254740993 也逐位保留，后续读取工具仍可能舍入。这里不检查重复键和各平台的训练数据格式。</p></details>
+      <details><summary data-en="How do I fix a batch of logs?">怎样排查一批日志？</summary>
+        <p data-en="Drop your logs into the input. Run the check, select a flagged line, edit it and check again. When all lines pass, download converted.json. Up to 100 issues are shown at a time.">将日志拖进输入框，校验后点击错误行，修改并重新校验。一次最多展示 100 个错误。全部通过后，下载 converted.json。</p>
+        <a class="factory-primary-cta" href="https://github.com/AIPMAndy/FreeAPI/blob/main/categories/test-data.md" target="_blank" rel="noopener" data-en="Find test data in FreeAPI ↗">用 FreeAPI 找测试数据 ↗</a></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="contacts"><strong>Andy</strong><span>微信 / WeChat <input id="factory-wechat-id" value="AIPMAndy" readonly aria-label="WeChat ID"></span><button id="factory-wechat-copy" data-en="Copy ID">复制微信号</button></div>
+  <nav class="contacts"><a href="https://x.com/AIPMAndy" target="_blank" rel="me noopener noreferrer">X @AIPMAndy ↗</a><a href="https://metaver.vip/" target="_blank" rel="noopener" data-en="Personal site ↗">个人官网 ↗</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener" data-en="Company ↗">公司官网 ↗</a><a href="https://github.com/AIPMAndy/AIPMAndy.github.io/tree/main/jsonl-validator">GitHub ↗</a><button id="share" data-en="Copy tool link">复制工具链接</button></nav>
+  <span id="factory-wechat-status" role="status"></span>
+</footer>
+<script>const languageKey='FreeJSONL.lang';
+const pageTitle=document.title, pageDesc=document.querySelector('meta[name="description"]').content;
+const enTitle="FreeJSONL \u00b7 JSONL validator and lossless JSON converter", enDesc="Validate JSON Lines and NDJSON locally. Jump to invalid records and convert to a JSON array without rounding large integers.";
+const requested=new URL(location.href).searchParams.get('lang');
+let preference;
+try { preference=localStorage.getItem(languageKey); } catch {}
+let en=(['en','zh'].includes(requested)?requested:preference) === 'en';
+if(!['en','zh'].includes(requested)&&!['en','zh'].includes(preference)) en=!/^zh/i.test(navigator.language);
+const t=(zh,eng)=>en?eng:zh;
+const labels=[...document.querySelectorAll('[data-en]')].map(node=>[node,node.textContent]);
+const attributes=[['label','aria-label'],['placeholder','placeholder']].flatMap(([key,attr])=>
+  [...document.querySelectorAll('[data-'+key+']')].map(node=>[node,attr,node.getAttribute(attr),node.dataset[key]])
+);
+function translate(){
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.title=en?enTitle:pageTitle;
+  document.querySelector('meta[name="description"]').content=en?enDesc:pageDesc;
+  for (const [node,zh] of labels) node.textContent=t(zh,node.dataset.en);
+  for (const [node,key,zh,eng] of attributes) node.setAttribute(key,t(zh,eng));
+  const button=document.getElementById('language');
+  button.textContent=t('English','中文');
+  button.lang=t('en','zh-CN');
+  button.setAttribute('aria-label',t('Switch to English','切换到中文'));
+}
+translate();
+document.getElementById('language').addEventListener('click',()=>{
+  en=!en;
+  try { localStorage.setItem(languageKey,en?'en':'zh'); } catch {}
+  const url=new URL(location.href);
+  if(url.searchParams.has('lang')) {
+    url.searchParams.set('lang',en?'en':'zh');
+    history.replaceState(null,'',url);
   }
- });
-})();
+  translate();
+  updateLanguage();
+});
+async function copyLink(feedback,hash=''){
+  const url=document.querySelector('link[rel=canonical]').href+hash;
+  try {
+    await navigator.clipboard.writeText(url);
+    feedback.textContent=t('链接已复制','Link copied');
+  } catch {
+    feedback.textContent=t('请手动复制 ','Copy manually ')+url;
+  }
+}
 </script>
+<script src="./editor.js"></script>
 </body></html>

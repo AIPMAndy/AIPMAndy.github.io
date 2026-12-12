@@ -1,8 +1,9 @@
+import { t,en } from './contact.mjs';
 import {
   PLATFORMS, DEFAULT_PLATFORMS, createPost, ensureVariants, generateVariant,
   emptyState, review, canApprove, approve, isApproved, confirmPublished,
-  variantStatus, visibleTitle, importState, exportState, auditEvent,
-  validPublishUrl, charLength, finalChecklistDone, readyForManualPublish
+  variantStatus, importState, exportState, auditEvent,
+  validPublishUrl, charLength, readyForManualPublish
 } from './core.mjs';
 import { buildZip, safeFileName } from './zip.mjs';
 import { inspectMedia, summarizeMedia } from './media.mjs';
@@ -22,6 +23,7 @@ let viewAnimation;
 const prefersReducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
 const mediaFiles = new Map(); // File objects exist only in memory, never saved to localStorage.
 const mediaPreviews = new Map(); // Blob URLs revoked on replacement or import.
+const mediaChecks = new WeakMap(); // The latest selection belongs to this draft only.
 function releasePreview(postId) {
   const url = mediaPreviews.get(postId);
   if (url) URL.revokeObjectURL(url);
@@ -38,19 +40,13 @@ function readLocal() {
   } catch { return emptyState(); }
 }
 function persist() {
-  try { localStorage.setItem(STORE_KEY, exportState(state)); }
-  catch { showToast('本地存储空间不足或被浏览器阻止，请先导出备份。'); }
+  try { localStorage.setItem(STORE_KEY, exportState(state)); return true; }
+  catch { showToast(t('本地存储空间不足或被浏览器阻止，请先导出备份。','Storage is full or blocked. Export a backup now.')); return false; }
 }
 function e(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
-}
-function pName(key) { return PLATFORMS[key] ? PLATFORMS[key].name : key; }
-function prettyTime(s) {
-  if (!s) return '未设置';
-  const d = new Date(s);
-  return Number.isNaN(d.getTime()) ? '时间无效' : d.toLocaleString('zh-CN', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 }
 function showToast(message) {
   toastNode.textContent = message;
@@ -73,6 +69,11 @@ function setView(view) {
     else btn.removeAttribute('aria-current');
   });
   render(!changed);
+  if(changed){
+    toastNode.classList.remove('show');
+    workspace.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
   // Only navigation receives an entrance cue. Editing and repeated choices do not animate.
   if (changed && !prefersReducedMotion.matches && typeof workspace.animate === 'function') {
     viewAnimation?.cancel();
@@ -84,263 +85,272 @@ function setView(view) {
     viewAnimation?.cancel();
   }
 }
-function header(kicker, title, subtitle, actions = '') {
-  return '<div class="page-head"><div><div class="eyebrow">' + e(kicker) + '</div>' +
-    '<h1 class="page-title">' + e(title) + '</h1><p class="page-desc">' + e(subtitle) + '</p></div>' +
-    (actions ? '<div class="page-action">' + actions + '</div>' : '') + '</div>';
+
+function pName(key) {
+  return t(PLATFORMS[key]?.name||key,({xiaohongshu:'RedNote',douyin:'Douyin',channels:'WeChat Channels',bilibili:'Bilibili'})[key]||PLATFORMS[key]?.name||key);
 }
-function empty(title, caption, action = '', small = false) {
-  return '<div class="empty' + (small ? ' small' : '') + '"><div class="empty-icon">◎</div><h3>' + e(title) +
-    '</h3><p>' + e(caption) + '</p>' + action + '</div>';
+function titleOf(post){return post.title.trim()||t('未命名内容','Untitled post')}
+function prettyTime(s){
+  if(!s)return t('未设置','Not set');
+  const d=new Date(s);
+  return Number.isNaN(d.getTime())?t('时间无效','Invalid date'):d.toLocaleString(t('zh-CN','en-GB'),{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
-function labelForStatus(status) {
-  const style = status.startsWith('已发布') ? 'chip-positive' : status.startsWith('已审核') ? 'chip-dark' : status.includes('修改') ? 'chip-warn' : '';
-  return '<span class="chip ' + style + '">' + e(status) + '</span>';
+function header(title,sub,actions=''){
+  return `<div class="page-head"><div><h1 class="page-title">${title}</h1>
+    <p class="page-desc">${sub}</p></div>${actions?'<div class="page-action">'+actions+'</div>':''}</div>`;
 }
-function stats() {
-  let variants = 0, approved = 0, published = 0, waiting = 0;
-  state.posts.forEach(function(post) {
-    Object.keys(post.variants).forEach(function(platform) {
-      variants++;
-      if (isApproved(post, platform)) approved++;
-      if (post.variants[platform].publishedUrl) published++;
-      if (!isApproved(post, platform) && !post.variants[platform].publishedUrl) waiting++;
-    });
-  });
-  return { variants, approved, published, waiting };
+function btn(action,label,primary=false,disabled=false){
+  return `<button type="button" class="btn${primary?' btn-primary':''}" data-action="${action}"${disabled?' disabled':''}>${label}</button>`;
 }
-function stat(label, num, desc) {
-  return '<div class="stat"><div class="stat-label">' + e(label) + '</div><div class="stat-value">' + num +
-    '</div><div class="stat-foot">' + e(desc) + '</div></div>';
+function panel(title,content,extra='',css=''){
+  return `<section class="panel ${css}"><div class="panel-head"><h2 class="panel-title">${title}</h2>${extra}</div>${content}</section>`;
 }
-function allQueues() {
-  return state.posts.flatMap(function(post) {
-    return Object.keys(post.variants).filter(function(key) { return PLATFORMS[key]; })
-      .map(function(platform) { return { post, platform }; });
-  });
+function empty(title,description,action=''){
+  return `<div class="empty"><h3>${title}</h3><p>${description}</p>${action}</div>`;
 }
-function renderDashboard() {
-  const s = stats();
-  const recent = state.posts.slice(0, 6);
-  const contentRows = recent.map(function(post) {
-    const count = Object.keys(post.variants).length;
-    return '<div class="row-item"><div><div class="row-title">' + e(visibleTitle(post)) + '</div><div class="row-sub">' +
-      e(prettyTime(post.updatedAt)) + ' · ' + count + ' 个平台版本</div></div>' +
-      '<button class="btn btn-small" type="button" data-action="select-post" data-id="' + e(post.id) + '">编辑内容</button></div>';
-  }).join('');
-  return header('OVERVIEW', '从内容到发布，安全地完成每一步',
-    '一个地方管理内容、平台版本、审核意见与人工发布凭据。所有内容保存在当前浏览器，默认不连接任何平台账号。',
-    '<button class="btn btn-primary" data-action="new" type="button">＋ 创建内容</button>') +
-    '<section class="stats-grid">' + stat('内容项目', state.posts.length, '原始素材卡片') +
-    stat('平台版本', s.variants, '可分别编辑') + stat('审核通过', s.approved, '内容改动会失效') +
-    stat('已发布登记', s.published, '人工回填链接') + '</section>' +
-    '<div class="two-panels"><section class="panel"><div class="panel-head"><h2 class="panel-title">最近内容</h2>' +
-    '<button class="text-link" data-action="go-library" type="button">查看全部</button></div>' +
-    (contentRows || empty('从第一条内容开始', '创建素材后生成小红书、抖音、视频号和 B 站版本。', '<button class="btn btn-primary" data-action="new" type="button">创建内容</button> <button class="btn" data-action="demo" type="button">载入体验示例</button>')) +
-    '</section><section class="panel"><div class="panel-head"><h2 class="panel-title">推荐工作流</h2><span class="panel-subtitle">Human in the loop</span></div>' +
-    '<div class="panel-body three-steps">' +
-    '<div class="step"><span class="step-number">01</span><div><b>统一建档，分别改稿</b><p>先输入原始内容，再生成平台草稿。标题和正文由你最终定稿。</p></div></div>' +
-    '<div class="step"><span class="step-number">02</span><div><b>风险预检 + 人工审批</b><p>权属、AI 内容标识、商业推广、疑似敏感措辞与重复内容。</p></div></div>' +
-    '<div class="step"><span class="step-number">03</span><div><b>打开官方入口，人工发布</b><p>复制文案、手动上传、确认设置，再回填真实作品链接。</p></div></div>' +
-    '<div class="callout"><strong>当前模式：</strong>不接管登录态、不执行网页点击、不做后台自动发布。计划时间仅在本地工作台记录。</div>' +
-    '</div></section></div>';
+function statusLabel(post,key){
+  const status=variantStatus(post,key);
+  return t(status,({
+    '未准备':'No draft','已发布·人工登记':'Published · manually logged','已发布·有新修改':'Published · edited since',
+    '已核对·待手动发布':'Ready to publish manually','已审核·待最终核对':'Approved · final checks due',
+    '修改后待复审':'Review changes','待审核':'Awaiting review'
+  })[status]||status);
 }
-function postCard(post) {
-  const count = Object.keys(post.variants).length;
-  const selected = selectedPost() && selectedPost().id === post.id;
-  return '<button class="content-card ' + (selected ? 'selected' : '') + '" data-action="select-post" data-id="' + e(post.id) + '" type="button">' +
-    '<div class="content-title">' + e(visibleTitle(post)) + '</div><div class="content-meta">' +
-    '<span>' + e(prettyTime(post.updatedAt)) + '</span><span>·</span><span>' + count + ' 个平台</span></div></button>';
+function labelForStatus(post,key){
+  const style=variantStatus(post,key).includes('修改')?'chip-warn':isApproved(post,key)?'chip-positive':'';
+  return `<span class="chip ${style}">${statusLabel(post,key)}</span>`;
 }
-function platformTabs(post) {
-  return '<div class="platform-tabs">' + Object.keys(PLATFORMS).map(function(key) {
-    const exists = !!post.variants[key];
-    return '<button type="button" class="platform-tab ' + (selectedPlatform === key ? 'selected ' : '') +
-      (!exists ? 'no-version' : '') + '" data-action="choose-platform" data-platform="' + key + '">' +
-      e(pName(key)) + (exists ? '' : ' ＋') + '</button>';
-  }).join('') + '</div>';
+function allQueues(){
+  return state.posts.flatMap(post=>Object.keys(post.variants).filter(key=>Object.hasOwn(PLATFORMS,key)).map(platform=>({post,platform})));
 }
-function renderMainEditor(post) {
-  return '<section class="panel"><div class="panel-head"><h2 class="panel-title">01 · 原始内容</h2><span class="panel-subtitle">保存在本地</span></div>' +
-    '<div class="panel-body">' +
-    '<div class="field"><label for="post-title">内容标题</label><input id="post-title" data-scope="post" data-field="title" value="' + e(post.title) + '" placeholder="例如：不买会员，也能批量处理图片"><span class="field-hint">统一内容母版，不等于最终平台标题。</span></div>' +
-    '<div class="field"><label for="post-source">原始内容 / 主稿</label><textarea id="post-source" class="long" data-scope="post" data-field="source" placeholder="粘贴视频文案、正文或脚本，随后生成各平台版本……">' + e(post.source) + '</textarea></div>' +
-    '<div class="form-grid"><div class="field"><label for="post-kind">素材类型</label><select id="post-kind" data-scope="post" data-field="kind">' +
-    ['video', 'image', 'text'].map(function(value) { return '<option value="' + value + '"' + (post.kind === value ? ' selected' : '') + '>' +
-      { video: '视频', image: '图文', text: '纯文本' }[value] + '</option>'; }).join('') + '</select></div>' +
-    '<div class="field"><label for="post-rights">素材权属</label><select id="post-rights" data-scope="post" data-field="rights">' +
-    '<option value="unknown"' + (post.rights === 'unknown' ? ' selected' : '') + '>尚未确认</option>' +
-    '<option value="owned"' + (post.rights === 'owned' ? ' selected' : '') + '>本人原创 / 自有素材</option>' +
-    '<option value="licensed"' + (post.rights === 'licensed' ? ' selected' : '') + '>已取得授权 / 可合法使用</option></select></div></div>' +
-    '<label class="checkbox-line"><input type="checkbox" data-scope="post" data-field="aiUsed"' + (post.aiUsed ? ' checked' : '') + '> 内容包含需按平台规定声明的 AI 生成/合成部分</label>' +
-    '<label class="checkbox-line"><input type="checkbox" data-scope="post" data-field="commercial"' + (post.commercial ? ' checked' : '') + '> 内容属于广告、带货或商业推广</label>' +
-    '<div class="field"><label for="media-files">本地媒体素材 · 画幅/时长预检</label><input id="media-files" type="file" accept="image/*,video/*,.mp4,.mov,.webm,.png,.jpg,.jpeg,.webp" multiple>' +
-    '<div class="field-hint">文件只在本机浏览器临时读取，元数据保存在内容库，不会上传服务器；刷新页面后需要重新选择原文件才能打包。</div>' +
-    '<div class="media-meta">' + (post.mediaInfo?.length ? post.mediaInfo.map(function(item) { return '<div class="media-item">' + e(summarizeMedia(item)) + '</div>'; }).join('') : (post.mediaNames.length ? e(post.mediaNames.join(' · ')) : '尚未选择媒体，可先编辑纯文本。')) + '</div>' +
-    (post.mediaNames.length && !mediaFiles.has(post.id) ? '<div class="callout warn">历史文件名还在，但文件本体不会保留。导出带媒体的 ZIP 前请重新选择素材。</div>' : '') +
-    '</div>' +
-    '<div class="btn-group"><button type="button" class="btn btn-primary" data-action="generate-all">生成四大平台初稿</button>' +
-    '<button type="button" class="btn" data-action="save">保存修改</button>' +
-    '<button type="button" class="btn btn-danger" data-action="delete">删除这条内容</button></div></div></section>';
+function itemButton(post,key,selected=false){
+  const main=key?pName(key):prettyTime(post.updatedAt);
+  const count=Object.keys(post.variants).length;
+  const sub=key?statusLabel(post,key):count+t(' 个平台版本',count===1?' platform draft':' platform drafts');
+  return `<button class="${key?'queue-item':'content-card'} ${selected?'selected':''}" data-action="${key?'select-queue':'select-post'}" data-id="${e(post.id)}" data-platform="${key||''}" type="button" ${selected?'aria-current="true"':''}>
+    <span class="content-title">${e(titleOf(post))}</span><span class="content-meta">${e(main)} · ${sub}</span></button>`;
 }
-function renderVariantEditor(post) {
-  const v = post.variants[selectedPlatform];
-  if (!v) return '<section class="panel"><div class="panel-head"><h2 class="panel-title">02 · 平台版本</h2></div><div class="panel-body">' +
-    platformTabs(post) + empty('还没有这个平台的草稿', '可单独创建，或一键生成四个国内平台初稿。', '<button class="btn btn-primary" type="button" data-action="add-platform">创建' + e(pName(selectedPlatform)) + '版本</button>', true) + '</div></section>';
-  const cfg = PLATFORMS[selectedPlatform];
-  const status = variantStatus(post, selectedPlatform);
-  return '<section class="panel"><div class="panel-head"><h2 class="panel-title">02 · 平台适配</h2>' + labelForStatus(status) + '</div><div class="panel-body">' +
-    platformTabs(post) + '<hr class="group-divider">' +
-    '<div class="field"><label for="variant-title">平台标题 ' + (cfg.titleLimit ? '· 当前 ' + charLength(v.title) + '/' + cfg.titleLimit + ' 字' : '') + '</label>' +
-    '<input id="variant-title" data-scope="variant" data-field="title" value="' + e(v.title) + '" placeholder="针对该平台重写标题">' +
-    '<span class="field-hint">字数阈值是本地预检规则，正式要求以官方创作页面为准。</span></div>' +
-    '<div class="field"><label for="variant-body">平台正文</label><textarea id="variant-body" class="long" data-scope="variant" data-field="body" placeholder="根据平台用户习惯重写开头、表达和 CTA">' + e(v.body) + '</textarea></div>' +
-    '<div class="field"><label for="variant-tags">话题标签</label><input id="variant-tags" data-scope="variant" data-field="tags" value="' + e(v.tags) + '" placeholder="#AI工具 #内容创作"></div>' +
-    '<div class="field"><label for="variant-account">目标账号备注（仅填写昵称，不要填密码）</label><input id="variant-account" data-scope="variant" data-field="accountLabel" value="' + e(v.accountLabel || '') + '" placeholder="例如：醒觉官方号 @example">' +
-    '<span class="field-hint">审批后修改目标账号将触发重新审核。</span></div>' +
-    '<div class="field"><label for="variant-plan">计划发布时间（仅本地提醒信息）</label><input id="variant-plan" type="datetime-local" data-scope="variant" data-field="plannedAt" value="' + e(v.plannedAt) + '">' +
-    '<span class="field-hint">此字段不会调用平台定时接口，也不会自动发送。需在平台官方页面自行设置定时。</span></div>' +
-    '<label class="checkbox-line"><input type="checkbox" data-scope="variant" data-field="aiLabel"' + (v.aiLabel ? ' checked' : '') +
-    '> 我已确认该平台的 AI 生成内容标识要求及发布时应选的标注</label>' +
-    '<label class="checkbox-line"><input type="checkbox" data-scope="variant" data-field="commercialLabel"' + (v.commercialLabel ? ' checked' : '') +
-    '> 我已确认该平台的广告/营销声明要求</label>' +
-    '<hr class="group-divider"><div class="field-label" style="margin-bottom:12px">发布内容预览 <span class="panel-subtitle">· 文字模拟，非平台真实渲染</span></div>' +
-    '<div class="preview-wrap"><div class="preview-phone"><div class="preview-top">' + e(pName(selectedPlatform)) + ' · 内容预览</div>' +
-    '<div class="preview-media">' +
-    (mediaPreviews.has(post.id) ? (post.mediaInfo?.[0]?.type === 'video' ?
-      '<video controls preload="metadata" playsinline src="' + e(mediaPreviews.get(post.id)) + '"></video>' :
-      '<img loading="lazy" alt="本地图片预览" src="' + e(mediaPreviews.get(post.id)) + '">') :
-      (post.mediaNames.length ? e(post.mediaNames.join(' · ')) + '（重新选择文件才能预览）' : '媒体需在官方页面手动上传')) +
-    '</div>' +
-    '<div class="preview-copy"><b>' + e(v.title || '待填写标题') + '</b><p>' + e(v.body || '待填写正文') + '</p>' +
-    '<span>' + e(v.tags) + '</span></div></div></div>' +
-    '<hr class="group-divider"><div class="btn-group"><button class="btn btn-primary" data-action="go-review" type="button">进入安全审核 →</button>' +
-    '<button class="btn" data-action="save" type="button">保存版本</button></div><p class="fine-print">保存或编辑后，旧审核状态将自动失效。AI/广告勾选是人工检查记录，并不会替你操作平台设置。</p></div></section>';
+let startKind='video';
+const types=()=>({video:t('视频','Video'),image:t('图文','Images'),text:t('纯文本','Text')});
+function renderDashboard(){
+  const intro=header(t('从内容到发布','Publishing desk'),t('主稿保存在本机，由你在各平台手动发布。','Keep drafts on this device. Publish each version yourself on the official site.'));
+  const queue=allQueues();
+  const approved=queue.filter(x=>isApproved(x.post,x.platform));
+  const published=queue.filter(x=>x.post.variants[x.platform].publishedUrl);
+  const waiting=queue.filter(x=>!isApproved(x.post,x.platform)&&variantStatus(x.post,x.platform)!=='已发布·人工登记');
+  const totals=[[t('主稿',state.posts.length===1?'Post':'Posts'),state.posts.length],[t('平台版本',queue.length===1?'Version':'Versions'),queue.length],[t('审核通过','Approved'),approved.length],[t('发布登记',published.length===1?'Link logged':'Links logged'),published.length]];
+  const stats=`<div class="totals">${totals.map(([key,n])=>`<div><strong>${n}</strong> ${key}</div>`).join('')}</div>`;
+  if(state.posts.length){
+    return intro+stats+`<div class="two-panels">${panel(t('待审核','To review'),waiting.slice(0,5).map(x=>itemButton(x.post,x.platform)).join('')||empty(t('没有待审版本','No pending reviews'),t('生成平台版本后，就能在这里逐个检查。','Create platform drafts to check them here.')),btn('go-review',t('审核队列','Review queue')))}
+    ${panel(t('最近编辑','Recent drafts'),[...state.posts].sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)).slice(0,6).map(p=>itemButton(p)).join(''),btn('go-library',t('全部内容','Library')))}</div>`;
+  }
+  const icons={video:'M2 5H15V19H2ZM15 10L22 6V18L15 14Z',image:'M3 3H21V21H3ZM3 17L9 11L14 16L17 13L21 17M16 7V8',text:'M3 8V4H21V8M12 4V20M7 20H17'};
+  return intro+`<section class="starter">
+    <div class="start-copy"><h2>${t('创建第一份主稿','Start your first post')}</h2>
+    <p>${t('选好类型，填写标题和正文。','Choose a format, then add a title and your draft.')}</p>
+    <div class="type-buttons" role="group" aria-label="${t('素材类型','Post format')}">
+      ${Object.entries(types()).map(([key,label])=>`<button data-format="${key}" aria-pressed="${key===startKind}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>${label}</button>`).join('')}
+    </div>
+    <div class="btn-group">${btn('new',t('开始写主稿 →','Open editor →'),true)}${btn('demo',t('载入体验示例','Try a sample'))}</div></div>
+    <img src="./sheet.svg" width="410" height="310" alt="">
+  </section>
+  <section class="journey">
+    ${[
+      [t('生成平台版本','Create versions'),t('为小红书、抖音、视频号和 B 站生成初稿，也可单独添加 Threads 和 X。','Start with RedNote, Douyin, WeChat Channels and Bilibili. Add Threads or X individually.')],
+      [t('逐条审核','Review each draft'),t('检查素材授权、AI 标识和推广声明，修改后重新审核。','Check rights, AI labels and ad disclosures. Review again after edits.')],
+      [t('人工发布与登记','Publish and log'),t('下载发布包，去官方页面上传。发布成功后，回来填写链接。','Download a package, upload it yourself and log the published link here.')]
+    ].map(([title,desc],i)=>`<div><span>0${i+1}</span><h3>${title}</h3><p>${desc}</p></div>`).join('')}
+  </section>`+stats;
 }
-function renderLibrary() {
-  const post = selectedPost();
-  if (post && !state.posts.some(function(p) { return p.id === selectedId; })) selectedId = post.id;
-  return header('CONTENT LIBRARY', '内容库', '整理一份主稿，分别编辑每个平台要发布的版本；初稿生成不使用第三方 AI 服务。') +
-    '<div class="editor-layout"><div class="stack"><section class="panel list-panel">' +
-    '<div class="panel-head"><h2 class="panel-title">所有内容</h2><button class="btn btn-small" data-action="new" type="button">＋ 新建</button></div>' +
-    (state.posts.length ? state.posts.map(postCard).join('') : empty('内容库还是空的', '从一份文案或视频脚本开始。', '<button class="btn btn-primary" data-action="new" type="button">创建内容</button>', true)) +
-    '</section><div class="callout"><strong>本地优先：</strong>浏览器仅存储文字、文件名和状态。请定期导出 JSON 备份，避免清理浏览器数据后丢失。</div></div>' +
-    '<div class="stack">' + (post ? renderMainEditor(post) + renderVariantEditor(post) :
-      '<section class="panel">' + empty('先选择或创建内容', '创建后才能生成平台版本。') + '</section>') +
-    '</div></div>';
+function field(scope,id,key,label,value,kind='text',hint='',placeholder=''){
+  const attrs=`id="${id}" data-scope="${scope}" data-field="${key}" placeholder="${placeholder}"`;
+  const input=kind==='textarea'?`<textarea class="long" ${attrs}>${e(value)}</textarea>`:`<input type="${kind}" ${attrs} value="${e(value)}">`;
+  return `<div class="field"><label for="${id}">${label}</label>${input}${hint?'<span class="field-hint">'+hint+'</span>':''}</div>`;
 }
-function issueMarkup(issues) {
-  if (!issues.length) return '<div class="issue good"><span class="issue-symbol">✓</span><span>没有发现预设规则风险。仍需人工确认事实、版权、平台要求和素材预览。</span></div>';
-  return issues.map(function(issue) {
-    return '<div class="issue ' + (issue.severity === 'block' ? 'block' : 'warn') + '">' +
-      '<span class="issue-symbol">' + (issue.severity === 'block' ? '×' : '!') + '</span><div>' +
-      e(issue.message) + '</div></div>';
-  }).join('');
+function choice(key,label,post,choices){
+  return `<div class="field"><label for="post-${key}">${label}</label><select id="post-${key}" data-scope="post" data-field="${key}">${Object.entries(choices).map(([value,text])=>`<option value="${value}" ${post[key]===value?'selected':''}>${text}</option>`).join('')}</select></div>`;
 }
-function renderReviewDetail(post, platform) {
-  const v = post.variants[platform];
-  const issues = review(post, platform, state.posts);
-  const blockers = issues.filter(function(i) { return i.severity === 'block'; }).length;
-  const warnings = issues.filter(function(i) { return i.severity === 'warn'; }).length;
-  const approved = isApproved(post, platform);
-  const prepared = readyForManualPublish(post, platform);
-  const checks = v.publishChecks || {};
-  const status = variantStatus(post, platform);
-  const ready = canApprove(post, platform, state.posts);
-  const receipt = v.publishedUrl && validPublishUrl(platform, v.publishedUrl)
-    ? '<a href="' + e(v.publishedUrl) + '" target="_blank" rel="noopener noreferrer" class="text-link">查看登记的作品链接 ↗</a>' : '';
-  return '<div class="stack"><section class="panel"><div class="panel-head"><h2 class="panel-title">发布前审查 · ' + e(pName(platform)) + '</h2>' + labelForStatus(status) +
-    '</div><div class="panel-body"><div class="row-title" style="font-size:18px">' + e(v.title || visibleTitle(post)) + '</div>' +
-    '<div class="summary-tags"><span class="chip">' + blockers + ' 个阻断项</span><span class="chip">' + warnings + ' 个需人工判断项</span>' +
-    '<span class="chip">' + e(post.kind === 'video' ? '视频' : post.kind === 'image' ? '图文' : '文本') + '</span></div>' +
-    '<hr class="group-divider"><div class="issue-list">' + issueMarkup(issues) + '</div>' +
-    (warnings ? '<label class="checkbox-line"><input type="checkbox" data-scope="variant" data-field="warningAcknowledged"' +
-      (v.warningAcknowledged ? ' checked' : '') + '> 我已逐条核查上述提示的语境、事实、素材与平台规则，接受剩余风险。</label>' : '') +
-    '<div class="btn-group"><button class="btn btn-primary" data-action="approve" type="button"' + (ready ? '' : ' disabled') +
-    '>人工审核通过</button><button class="btn" data-action="edit-selected" type="button">返回编辑</button></div>' +
-    '<p class="fine-print">审核需明确的人为确认；不会自动提交到任何平台。批准后如标题、正文、素材声明或计划变化，批准立即失效。</p></div></section>' +
-    '<section class="panel"><div class="panel-head"><h2 class="panel-title">人工发布助手</h2><span class="panel-subtitle">不操作账号</span></div><div class="panel-body">' +
-    (approved ? '<div class="callout"><strong>审核已通过。</strong>下面只会复制文字或打开官方创作中心。请你亲自检查登录账号、素材、可见范围、AI/商业声明和定时设置，并点击最终发布。</div>' :
-      '<div class="callout warn"><strong>未获有效审核。</strong>请先完成预检并明确点击「人工审核通过」。修改内容也会触发重新审核。</div>') +
-    (approved ? '<div class="final-checks"><div class="field-label">最后一步 · 请逐项人工核对</div>' +
-      [
-        ['account','我已在官方页面核对登录账号' + (v.accountLabel ? '（预期：' + e(v.accountLabel) + '）' : '')],
-        ['media','我已核对原始素材、封面、字幕、音频与授权'],
-        ['disclosures','我已核对 AI/广告/原创等必要标识'],
-        ['visibility','我已核对可见范围、定时与最终预览']
-      ].map(function(item) { return '<label class="checkbox-line"><input type="checkbox" data-scope="publish-check" data-field="' + item[0] + '"' + (checks[item[0]] ? ' checked' : '') + '> ' + item[1] + '</label>'; }).join('') +
-      '</div>' : '') +
-    '<div class="review-actions" style="margin-top:15px">' +
-    '<button class="btn" data-action="copy-title" type="button"' + (approved ? '' : ' disabled') + '>复制标题</button>' +
-    '<button class="btn" data-action="copy-body" type="button"' + (approved ? '' : ' disabled') + '>复制正文和话题</button>' +
-    '<button class="btn" data-action="download-package" type="button"' + (approved ? '' : ' disabled') + '>下载发布说明</button>' +
-    '<button class="btn" data-action="download-package-zip" type="button"' + (approved ? '' : ' disabled') + '>打包 ZIP（含已选素材）</button>' +
-    '<button class="btn btn-primary" data-action="open-platform" type="button"' + (prepared ? '' : ' disabled') + '>打开官方创作中心 ↗</button></div>' +
-    '<div class="receipt"><div class="field"><label for="receipt-url">发布后回填作品链接</label>' +
-    '<input class="text-input" type="url" id="receipt-url" placeholder="https://…… 真实作品链接" aria-describedby="receipt-hint">' +
-    '<span class="field-hint" id="receipt-hint">只验证 URL 所属域名，不爬取平台、不验证作品是否真的公开。</span></div>' +
-    '<div class="btn-group"><button class="btn btn-primary" data-action="confirm-published" type="button"' + (prepared ? '' : ' disabled') +
-    '>我已在平台发布，登记结果</button>' + receipt + '</div></div></div></section></div>';
+function check(scope,field,source,text){
+  return `<label class="checkbox-line"><input type="checkbox" data-scope="${scope}" data-field="${field}" ${source[field]?'checked':''}>${text}</label>`;
 }
-function renderReview() {
-  const queues = allQueues();
-  const selected = selectedPost();
-  let active = selected && selected.variants[selectedPlatform] ? { post: selected, platform: selectedPlatform } : queues[0];
-  if (active) { selectedId = active.post.id; selectedPlatform = active.platform; }
-  return header('REVIEW GATE', '审核与发布', '预检只是风险线索；每个版本都必须经过人工审核，最终发布只在官方页面由你亲自执行。') +
-    '<div class="review-grid"><section class="panel"><div class="panel-head"><h2 class="panel-title">发布队列</h2><span class="panel-subtitle">' +
-    queues.length + ' 个版本</span></div>' +
-    (queues.length ? queues.map(function(x) {
-      const activeItem = active.post.id === x.post.id && active.platform === x.platform;
-      return '<button class="queue-item ' + (activeItem ? 'selected' : '') + '" type="button" data-action="select-queue" data-id="' + e(x.post.id) +
-        '" data-platform="' + e(x.platform) + '"><div class="row-title">' + e(visibleTitle(x.post)) + '</div><div class="content-meta"><span>' +
-        e(pName(x.platform)) + '</span><span>·</span><span>' + e(variantStatus(x.post, x.platform)) +
-        '</span></div></button>';
-    }).join('') : empty('还没有待发布版本', '先去内容库生成平台草稿。', '<button class="btn" data-action="go-library" type="button">前往内容库</button>', true)) +
-    '</section>' + (active ? renderReviewDetail(active.post, active.platform) :
-      '<section class="panel">' + empty('发布从审核开始', '准备内容后，此处会显示逐平台审核清单。') + '</section>') + '</div>';
+function updateMediaStatus(post){
+  const input = document.getElementById('media-files');
+  if (!input || selectedPost() !== post) return;
+  const status = document.getElementById('media-status');
+  const check = mediaChecks.get(post);
+  const busy = !!check && !check.error;
+  input.setAttribute('aria-busy', String(busy));
+  input.setAttribute('aria-invalid', String(!!check?.error));
+  const hint = post.mediaNames.length ? t('。已保留原素材，请重新选择。','. Previous media kept. Choose another file.') :
+    t('。请重新选择文件。','. Choose another file.');
+  status.textContent = busy ? t('正在本地检查素材…','Checking media on this device…') :
+    check?.error ? localizedError(check.error) + hint : '';
+  status.classList.toggle('invalid', !!check?.error);
 }
-function renderCalendar() {
-  const planned = allQueues().filter(function(x) { return !!x.post.variants[x.platform].plannedAt; })
-    .sort(function(a,b) { return new Date(a.post.variants[a.platform].plannedAt) - new Date(b.post.variants[b.platform].plannedAt); });
-  const rows = planned.map(function(x) {
-    const v = x.post.variants[x.platform];
-    return '<tr><td><b>' + e(prettyTime(v.plannedAt)) + '</b></td><td>' + e(visibleTitle(x.post)) + '</td><td>' +
-      e(pName(x.platform)) + '</td><td>' + labelForStatus(variantStatus(x.post, x.platform)) +
-      '</td><td><button class="btn btn-small" data-action="select-queue" data-id="' + e(x.post.id) +
-      '" data-platform="' + e(x.platform) + '" type="button">查看审核</button></td></tr>';
-  }).join('');
-  return header('PLANNING', '发布计划', '这是内容制作排期表，不是平台定时发布器。要真正定时，请到官方创作中心亲自设置。','<button class="btn btn-primary" type="button" data-action="export-ics">导出日历提醒 .ics</button>') +
-    '<div class="callout warn" style="margin-bottom:18px"><strong>重要：</strong>计划时间只存于浏览器。即使你关机、离线或关闭网页，这里都不会向任何平台发送内容或定时任务。</div>' +
-    '<section class="panel"><div class="panel-head"><h2 class="panel-title">计划中的发布</h2><span class="panel-subtitle">' +
-    planned.length + ' 个平台版本</span></div>' +
-    (planned.length ? '<div class="table-wrap"><table><thead><tr><th>计划时间</th><th>内容</th><th>平台</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>' : empty('暂无排期', '到内容库给各平台版本设置计划时间。')) + '</section>';
+function renderMainEditor(p){
+  const media=(p.mediaInfo?.length?p.mediaInfo.map(item=>{
+    const summary=en?[item.name,(item.bytes/1048576).toFixed(1)+' MB',item.width?item.width+'×'+item.height:'Check dimensions',item.ratio?.split(' ')[0].replace('比例未知','Unknown ratio'),item.duration?item.duration+' s':''].filter(Boolean).join(' · '):summarizeMedia(item);
+    return '<div class="media-item">'+e(summary)+'</div>';
+  }).join(''):e(p.mediaNames.join(' · ')));
+  const rights={unknown:t('尚未确认','Not confirmed'),owned:t('本人原创 / 自有素材','My own work'),licensed:t('已获得授权','Licensed for use')};
+  return panel(t('01 · 主稿','01 · Original post'),`<div class="panel-body">
+    ${field('post','post-title','title',t('内容标题','Working title'),p.title,'text','',t('给这条内容起个名字','Give this post a name'))}
+    ${field('post','post-source','source',t('正文或脚本','Copy or script'),p.source,'textarea','',t('在这里写，或粘贴已有主稿…','Write here or paste an existing draft…'))}
+    <div class="form-grid">${choice('kind',t('素材类型','Format'),p,types())}${choice('rights',t('素材权属','Usage rights'),p,rights)}</div>
+    ${check('post','aiUsed',p,t('含需声明的 AI 生成或合成内容','Includes AI-generated content that requires disclosure'))}
+    ${check('post','commercial',p,t('包含广告、带货或商业推广','Includes ads, sponsored content or sales promotions'))}
+    <div class="field media"><strong>${t('本地媒体素材 · 检查画幅与时长','Media · check dimensions and duration')}</strong>
+    <label class="media-picker">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 15V4M7 9l5-5 5 5"/></svg>
+      ${t('选择图片或视频','Choose images or videos')}
+      <input id="media-files" type="file" aria-describedby="media-status media-help" accept="image/*,video/*,.mp4,.mov,.webm,.png,.jpg,.jpeg,.webp" multiple>
+    </label>
+    <span id="media-status" role="status"></span>
+    <span class="field-hint" id="media-help">${t('只保存文件名和规格。重新打开页面后，打包前请重新选择原文件。','Only filenames and metadata are saved. Select the files again after reloading to include them in a ZIP.')}</span>
+    <div class="media-meta">${media}</div>
+    ${p.mediaNames.length&&!mediaFiles.has(p.id)?'<div class="callout warn">'+t('需要重新选择原文件。','Please reselect the original files.')+'</div>':''}
+    </div>
+    <div class="btn-group">${btn('generate-all',t('生成四个平台初稿','Create 4 drafts'),true)}${btn('save',t('保存修改','Save'))}<button class="btn btn-danger" data-action="delete">${t('删除内容','Delete post')}</button></div>
+  </div>`,`<span class="panel-subtitle">${t('本地编辑','Local editor')}</span>`);
 }
-function renderLogs() {
-  const rows = state.audit.slice(0, 100).map(function(item) {
-    return '<tr><td>' + e(prettyTime(item.at)) + '</td><td>' + e(item.type) + '</td><td><b>' +
-      e(item.label) + '</b><div class="row-sub">' + e(item.detail || '') + '</div></td></tr>';
-  }).join('');
-  return header('AUDIT LOG', '操作记录', '记录重要人工动作及版本变化。本地日志可以被清理或修改，不能代替企业级不可抵赖审计。') +
-    '<section class="panel"><div class="panel-head"><h2 class="panel-title">最近操作</h2><span class="panel-subtitle">最多保留 3000 条记录</span></div>' +
-    (rows ? '<div class="table-wrap"><table><thead><tr><th>时间</th><th>操作</th><th>详细信息</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>' : empty('还没有操作记录', '新建、审核、发布结果登记会自动记录在这里。')) + '</section>';
+function titleLabel(v){
+  const limit=PLATFORMS[selectedPlatform].titleLimit;
+  return t('平台标题','Post title')+(limit?' · '+charLength(v.title)+' / '+limit:'');
 }
-function renderAbout() {
-  return header('SAFETY BY DESIGN', '安全原则与使用说明', 'FreePublish 的价值是减少重复劳动，同时把高风险和不可逆动作留给人。') +
-    '<div class="two-panels"><section class="panel"><div class="panel-head"><h2 class="panel-title">它能做什么</h2></div><div class="panel-body three-steps">' +
-    '<div class="step"><span class="step-number">✓</span><div><b>多平台初稿</b><p>一次建档，按配置生成各平台标题、正文和话题初稿，然后人工编辑。</p></div></div>' +
-    '<div class="step"><span class="step-number">✓</span><div><b>阻断与提醒</b><p>版权归属、AI 标识、营销声明、长度、潜在敏感词和重复内容预检。</p></div></div>' +
-    '<div class="step"><span class="step-number">✓</span><div><b>人工审核与留痕</b><p>内容修订后旧审批失效；登记人工确认的作品链接。</p></div></div>' +
-    '<div class="step"><span class="step-number">✓</span><div><b>本地数据与备份</b><p>不需要平台账号密码或服务端数据库，可导出/导入 JSON。</p></div></div>' +
-    '</div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">它不会做什么</h2></div><div class="panel-body three-steps">' +
-    '<div class="step"><span class="step-number">×</span><div><b>不代发、不模拟真人</b><p>不读取 Cookie，不注入 DOM，不让脚本替你点击、提交、点赞、私信。</p></div></div>' +
-    '<div class="step"><span class="step-number">×</span><div><b>不自动运行排期</b><p>所填计划时间仅作为工作台记录，平台定时必须使用官方能力。</p></div></div>' +
-    '<div class="step"><span class="step-number">×</span><div><b>不担保过审与不限流</b><p>规则可能调整，人工审批也不能替代平台审核或法律判断。</p></div></div>' +
-    '<div class="step"><span class="step-number">×</span><div><b>不保存真实媒体文件</b><p>只保留名称和内容文字，上传时从自己的电脑选择素材。</p></div></div>' +
-    '</div></section></div><div class="callout" style="margin-top:18px"><strong>备份提醒：</strong>导入将替换当前库，且出于安全原因，会清空导入数据中的旧审批及“已发布”标记。请重新审核、确认。完整实现、测试与路线图见 GitHub 的 docs/ARCHITECTURE.md。</div>';
+function renderVariantEditor(p){
+  const v=p.variants[selectedPlatform];
+  const tabs=`<div class="platform-tabs">${Object.keys(PLATFORMS).map(key=>`<button type="button" class="platform-tab ${key===selectedPlatform?'selected':''}" data-action="choose-platform" data-platform="${key}" aria-pressed="${key===selectedPlatform}">${pName(key)}${p.variants[key]?'':' ＋'}</button>`).join('')}</div>`;
+  if(!v)return panel(t('02 · 平台版本','02 · Versions'),`<div class="panel-body">${tabs}${empty(t('还没有这个平台的初稿','No draft for this platform'),t('先填写主稿，也可以只为一个平台创建版本。','Fill in your original post, then create just this version if you like.'),btn('add-platform',t('创建','Create ')+pName(selectedPlatform)+t('版本',' draft'),true))}</div>`);
+  const url=mediaPreviews.get(p.id);
+  const preview=url?(p.mediaInfo?.[0]?.type==='video'?`<video controls preload="metadata" playsinline src="${e(url)}"></video>`:`<img alt="${t('本地图片预览','Local image preview')}" src="${e(url)}">`):p.mediaNames.length?e(p.mediaNames.join(' · '))+t('（需重新选择文件）',' (select files again)'):t('媒体需在官方页面手动上传','Attach media on the official site');
+  return panel(t('02 · 平台版本','02 · Versions'),`<div class="panel-body">
+    ${tabs}<hr>
+    ${field('variant','variant-title','title',titleLabel(v),v.title,'text',t('字数为本地预检值，实际限制请查看平台。','Character limits are local estimates. Check the official editor.'))}
+    ${field('variant','variant-body','body',t('平台正文','Post body'),v.body,'textarea')}
+    ${field('variant','variant-tags','tags',t('话题标签','Hashtags'),v.tags)}
+    ${field('variant','variant-account','accountLabel',t('目标账号昵称','Target account nickname'),v.accountLabel,'text',t('请勿填写密码。修改账号后需要重新审核。','Never enter a password. Account changes require another review.'))}
+    ${field('variant','variant-plan','plannedAt',t('计划发布时间','Planned time'),v.plannedAt,'datetime-local',t('仅作本地提醒。定时发布请到平台设置。','Local reminder only. Schedule the post on the platform itself.'))}
+    ${check('variant','aiLabel',v,t('已核实该平台的 AI 标注要求','I checked the AI labeling requirements for this platform.'))}
+    ${check('variant','commercialLabel',v,t('已核实该平台的广告声明要求','I checked advertising disclosure requirements.'))}
+    <hr><div class="preview-wrap"><div class="preview-phone">
+      <div class="preview-top">${pName(selectedPlatform)} · ${t('模拟预览','Approximate preview')}</div>
+      <div class="preview-media">${preview}</div><div class="preview-copy"><b>${e(v.title)}</b><p>${e(v.body)}</p><span>${e(v.tags)}</span></div>
+    </div></div>
+    <div class="btn-group">${btn('go-review',t('进入审核 →','Review draft →'),true)}${btn('save',t('保存版本','Save version'))}</div>
+    <p class="fine-print">${t('修改内容会使原审批失效。标注仍需在平台上设置。','Edits invalidate prior approval. Apply labels on the platform itself.')}</p>
+    </div>`,labelForStatus(p,selectedPlatform));
 }
+function renderLibrary(){
+  const p=selectedPost();
+  if(p)selectedId=p.id;
+  return header(t('内容库','Library'),t('先写主稿，再为各平台单独修改。生成初稿时，已有版本保持原样。','Write once and edit each version separately. Creating drafts leaves existing versions intact.'))+
+    `<div class="editor-layout">${panel(t('所有内容','All posts'),state.posts.map(post=>itemButton(post,null,post===p)).join(''),btn('new',t('＋ 新建','+ New')),'list-panel')}
+    <div class="stack">${p?renderMainEditor(p)+renderVariantEditor(p):empty(t('还没有内容','No posts yet'),t('写一篇图文或准备视频脚本。','Start with copy or a video script.'),btn('new',t('开始创作','Start writing'),true))}</div></div>`;
+}
+function issueText(issue,platform){
+  if(!en)return issue.message;
+  const messages={
+    'not-ready':'Create a draft for this platform.',
+    'title-missing':'Enter a platform title.',
+    'body-missing':'Enter a post body.',
+    rights:'Confirm that you own the material or have permission to use it.',
+    'ai-label':'Check the platform’s AI disclosure rules for this content.',
+    'commercial-label':'Confirm the advertising disclosure for this promotion.',
+    'title-too-long':'The title exceeds the local '+PLATFORMS[platform].titleLimit+' character limit for '+pName(platform)+'. Check the official editor.',
+    'off-platform':'Review possible off-platform contact or transaction requests against promotion rules.',
+    'absolute-claim':'Check absolute claims or guarantees in context.',
+    'regulated-claim':'Verify evidence, qualifications and rules for health, financial or employment claims.',
+    'media-missing':'No video file recorded. Check your media before publishing.',
+    'low-resolution':issue.message.slice(3).split(' 的短边')[0]+': the shorter side is below 640 px. Check resolution requirements.',
+    'long-video':issue.message.slice(3).split(' 超过')[0]+': longer than 15 minutes. Check duration limits.',
+    'invalid-date':'Invalid planned time.',
+    'past-date':'The planned time has passed. Plans are local reminders only.',
+    'same-content':'The same text appears on multiple platforms. Consider adapting the opening for each audience.',
+    'duplicate-post':'This text already exists in the library. Check for a duplicate post.',
+    'external-link':'External links may be restricted by the platform.'
+  };
+  return messages[issue.code]||issue.message;
+}
+function renderReviewDetail(post,key){
+  const v=post.variants[key],approved=isApproved(post,key),ready=readyForManualPublish(post,key);
+  const issues=review(post,key,state.posts),blockers=issues.filter(i=>i.severity==='block').length;
+  const warnings=issues.length-blockers;
+  const receipt=v.publishedUrl&&validPublishUrl(key,v.publishedUrl)?`<a href="${e(v.publishedUrl)}" target="_blank" rel="noopener noreferrer" class="text-link">${t('查看已登记链接 ↗','View logged link ↗')}</a>`:'';
+  const report=issues.map(i=>`<div class="issue ${i.severity}"><b>${i.severity==='block'?'×':'!'}</b><span>${e(issueText(i,key))}</span></div>`).join('')||
+    `<div class="issue good">✓ ${t('本地规则未发现问题，仍需人工核实事实、授权与平台要求。','Local checks passed. Verify facts, rights and platform rules yourself.')}</div>`;
+  const reviewPanel=panel(t('发布前审查 · ','Review · ')+pName(key),`<div class="panel-body">
+    <strong>${e(v.title||titleOf(post))}</strong>
+    <div class="summary-tags"><span class="chip">${blockers+t(' 个阻断项',' blocking')}</span>
+      <span class="chip">${warnings+t(' 个需人工判断项',' to check')}</span><span class="chip">${types()[post.kind]}</span></div>
+    <details class="proof"><summary>${t('核对正文和话题','Check copy and hashtags')}</summary><p>${e(v.body)}</p><p>${e(v.tags)}</p></details>
+    <div class="issue-list">${report}</div>
+    ${warnings?check('variant','warningAcknowledged',v,t('已核实上述提示的语境、事实、素材与平台规则，接受剩余风险。','I checked the context, facts, assets and platform rules for each warning and accept the remaining risks.')):''}
+    <div class="btn-group">${btn('approve',t('人工审核通过','Approve draft'),true,!canApprove(post,key,state.posts))}${btn('edit-selected',t('返回编辑','Edit draft'))}</div>
+    <p class="fine-print">${t('审批只记录你的判断。标题、正文、素材声明或计划变更后，必须重新审批。','Approval records your decision locally. Changes to titles, copy, disclosures or timing require a new review.')}</p>
+    </div>`,labelForStatus(post,key));
+  const checks=[
+    ['account',t('已在官方页面核对账号','I verified the signed-in account')+(v.accountLabel?' ('+e(v.accountLabel)+')':'')],
+    ['media',t('已核对素材、封面、字幕、音频与授权','I checked media, cover, captions, audio and rights.')],
+    ['disclosures',t('已核对 AI、广告、原创等必要标识','I checked AI, ad and original work disclosures.')],
+    ['visibility',t('已核对可见范围、定时与最终预览','I checked visibility, timing and the final preview.')]
+  ];
+  const handoff=panel(t('人工发布','Manual publishing'),`<div class="panel-body">
+    <div class="callout ${approved?'':'warn'}">${approved?t('审核已通过。逐项核对后，可打开官方页面，亲自上传并提交。','Approved. Finish the checks, then upload and publish on the official site.'):t('请先完成审核。每次修改后都需要重新确认。','Review this draft before proceeding. Changes require fresh approval.')}</div>
+    ${approved?`<div class="final-checks"><strong id="check-progress">${checkProgress(v)}</strong>${checks.map(([k,text])=>check('publish-check',k,v.publishChecks||{},text)).join('')}</div>`:''}
+    <div class="review-actions">
+      ${btn('copy-title',t('复制标题','Copy title'),false,!approved)}
+      ${btn('copy-body',t('复制正文和话题','Copy body and tags'),false,!approved)}
+      ${btn('download-package',t('下载发布说明','Save instructions'),false,!approved)}
+      ${btn('download-package-zip',t('打包 ZIP（含已选素材）','ZIP with selected files'),false,!approved)}
+      ${btn('open-platform',t('打开官方创作中心 ↗','Open creator site ↗'),true,!ready)}
+    </div>
+    <div id="manual-copy" hidden><div class="field">
+      <label for="copy-value">${t('自动复制失败，请手动复制选中的文字。','Copy failed. Copy the selected text manually.')}</label>
+      <textarea id="copy-value" rows="4" readonly></textarea>
+    </div></div>
+    <div class="receipt"><div class="field">
+      <label for="receipt-url">${t('发布后回填作品链接','Add the published link')}</label>
+      <input type="url" id="receipt-url" placeholder="https://…" aria-describedby="receipt-hint">
+      <span class="field-hint" id="receipt-hint">${t('只检查域名。请自行核实作品是否已公开。','Only the domain is checked. Verify that your post is public.')}</span>
+    </div><div class="btn-group">${btn('confirm-published',t('我已发布，登记链接','I published this. Log link'),true,!ready)}${receipt}</div></div>
+  </div>`);
+  return '<div class="stack">'+reviewPanel+handoff+'</div>';
+}
+function checkProgress(v){return t('最终核对','Final checks')+' · '+Object.values(v.publishChecks||{}).filter(Boolean).length+' / 4'}
+function renderReview(){
+  const queues=allQueues(),p=selectedPost();
+  const active=queues.find(x=>x.post===p&&x.platform===selectedPlatform)||queues[0];
+  const top=header(t('审核与发布','Review and publish'),t('逐个平台检查。预检仅提供线索，发布由你在官方页面完成。','Check each version. Local checks are advisory. Publish manually on the official site.'));
+  if(!active)return top+empty(t('还没有平台版本','No versions to review'),t('先到内容库生成平台初稿。','Create platform drafts in your library.'),btn('go-library',t('前往内容库','Go to library'),true));
+  selectedId=active.post.id;selectedPlatform=active.platform;
+  return top+`<div class="review-grid">
+    ${panel(t('发布队列','Review queue'),queues.map(x=>itemButton(x.post,x.platform,x===active)).join(''),'<span>'+queues.length+'</span>','list-panel')}
+    ${renderReviewDetail(active.post,active.platform)}</div>`;
+}
+function renderCalendar(){
+  const planned=allQueues().filter(x=>x.post.variants[x.platform].plannedAt)
+    .sort((a,b)=>new Date(a.post.variants[a.platform].plannedAt)-new Date(b.post.variants[b.platform].plannedAt));
+  return header(t('发布计划','Calendar'),t('这里只保存本地提醒。请在官方页面亲自设置定时发布。','Plans are local reminders. Set up scheduled publishing on each platform.'),btn('export-ics',t('导出提醒 .ics','Export reminders .ics'),true))+
+    (planned.length?panel(t('计划中的发布','Planned posts'),planned.map(({post,platform})=>`<button class="schedule" data-action="select-queue" data-id="${e(post.id)}" data-platform="${platform}"><time>${prettyTime(post.variants[platform].plannedAt)}</time><b>${e(titleOf(post))}</b><span>${pName(platform)}</span>${labelForStatus(post,platform)}</button>`).join('')):
+      empty(t('暂无排期','Nothing planned'),t('在平台版本中填写计划发布时间。','Add a planned time to a platform draft.'),btn('go-library',t('前往内容库','Go to library'))));
+}
+function renderLogs(){
+  const rows=state.audit.slice(0,100).map(x=>`<div class="event"><time>${e(prettyTime(x.at))}</time><b>${e(x.type)}</b><span>${e(x.label)}<small>${e(x.detail||'')}</small></span></div>`).join('');
+  return header(t('操作记录','Activity'),t('显示最近 100 次操作，本地最多保留 3000 条。记录可以被清理或修改。','Latest 100 events, with up to 3,000 kept locally. These records can be altered or cleared.'))+
+    (rows?panel(t('最近操作','Recent activity'),rows):empty(t('还没有操作记录','No activity yet'),t('新建、审核和登记结果后，会在这里留下记录。','Creating drafts, approving versions and logging links appear here.')));
+}
+function renderAbout(){
+  const notes=[
+    [t('人工发布','You publish'),t('FreePublish 不接管账号、不读取 Cookie，不自动提交、点赞或私信。排期只作提醒。请亲自登录官方页面，设置可见性和定时，再决定是否发布。','FreePublish never controls accounts, reads cookies, posts, likes or sends messages. Plans are reminders. Sign in on the official site and check visibility and timing yourself.')],
+    [t('预检范围','Local checks'),t('初稿按本地规则提取标题、正文与话题。检查项目包括权属、AI 与广告标识、长度、部分中文风险词和重复内容。请自行核实事实与授权，平台保留最终审核权。','Local rules derive titles, copy and tags. Checks cover rights, AI and ad labels, length, selected Chinese phrases and duplicate copy. Verify claims and permissions. Platforms make their own decisions.')],
+    [t('浏览器存储','Browser storage'),t('主稿、平台版本、文件名、规格和记录保存在此浏览器。真实媒体文件只在本次页面停留期间可用，关闭后需重新选择。请定期导出 JSON 备份。','This browser stores posts, versions, file names, metadata and activity. Reselect media after reloading. Export JSON backups regularly.')],
+    [t('备份与恢复','Restoring backups'),t('导入会替换当前内容库，旧审批、发布标记和历史操作记录不会恢复。请先导出旧库。恢复后需重新审核，发布链接只校验域名。','Import replaces this library. Prior approvals, publication markers and audit history are not restored. Back up first and review again. Only the domain of a link is validated.')]
+  ];
+  return header(t('安全原则与使用说明','Safety and usage'),t('内容在本机整理，每一步都由你确认。','Prepare content on this device and make each decision yourself.'))+
+    '<div class="two-panels">'+notes.map(([title,copy])=>panel(title,'<div class="panel-body">'+copy+'</div>')).join('')+'</div>';
+}
+
+
 function render(preserveFocus = true) {
   // Native checkbox/select focus survives an update even when the parent view is rebuilt.
   // Do not interrupt a user editing a field by unexpectedly moving focus or scroll.
@@ -349,21 +359,30 @@ function render(preserveFocus = true) {
   const fieldName = active?.dataset?.field;
   const focusSelector = fieldScope && fieldName ? '[data-scope="' + fieldScope + '"][data-field="' + fieldName + '"]' : null;
   const renderers = { dashboard: renderDashboard, library: renderLibrary, review: renderReview, calendar: renderCalendar, logs: renderLogs, about: renderAbout };
+  const receipt = document.getElementById('receipt-url');
+  const retain = receipt && workspace.dataset.post === selectedId && workspace.dataset.platform === selectedPlatform;
   workspace.innerHTML = renderers[currentView]();
+  workspace.dataset.post = selectedId;
+  workspace.dataset.platform = selectedPlatform;
+  if (currentView === 'library') updateMediaStatus(selectedPost());
+  const next = document.getElementById('receipt-url');
+  if(retain && next) next.value=receipt.value;
+  document.getElementById('where').textContent = document.querySelector('[data-view="'+currentView+'"] span').textContent;
   if (focusSelector) workspace.querySelector(focusSelector)?.focus({ preventScroll: true });
+  if (active?.id === 'media-files') document.getElementById('media-files')?.focus({ preventScroll: true });
 }
 function touch(post, contentChanged = true) {
   if (contentChanged) post.revision = (post.revision || 0) + 1;
   post.updatedAt = new Date().toISOString();
-  persist();
+  return persist();
 }
 function requirePost() {
   const post = selectedPost();
-  if (!post) throw new Error('请先创建内容。');
+  if (!post) throw new Error(t('请先创建内容。','Create a post first.'));
   return post;
 }
 function requireApproved(post, platform) {
-  if (!isApproved(post, platform)) throw new Error('版本尚未获有效的人工审核，请先审核。');
+  if (!isApproved(post, platform)) throw new Error(t('版本尚未获有效的人工审核，请先审核。','Review and approve this draft first.'));
 }
 function download(name, text, type) {
   return downloadBlob(name, new Blob([text], { type: type || 'text/plain;charset=utf-8' }));
@@ -380,118 +399,153 @@ function downloadBlob(name, blob) {
   setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
 }
 async function copyText(value) {
+  const trigger = document.activeElement;
+  const fallback = document.getElementById('manual-copy');
+  const field = document.getElementById('copy-value');
+  function selectCopy() {
+    field.value = value;
+    fallback.hidden = false;
+    field.focus();
+    field.select();
+  }
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(value);
     } else {
-      const element = document.createElement('textarea');
-      element.value = value; element.style.position = 'fixed'; element.style.opacity = '0';
-      document.body.appendChild(element);
-      element.focus(); element.select();
-      if (!document.execCommand('copy')) throw new Error('复制失败');
-      element.remove();
+      selectCopy();
+      if (!document.execCommand('copy')) throw new Error(t('复制失败','Copy failed'));
+      trigger.focus();
     }
-    showToast('已复制到剪贴板。请在官方平台亲自检查并粘贴。');
+    if (!fallback.isConnected) return;
+    fallback.hidden = true;
+    field.value = '';
+    showToast(t('已复制到剪贴板。请在官方平台亲自检查并粘贴。','Copied. Check the post before pasting it on the official site.'));
   } catch {
-    showToast('浏览器无法复制，请手动选择编辑器中的文字。');
+    if (!fallback.isConnected) return;
+    toastNode.classList.remove('show');
+    selectCopy();
+    fallback.scrollIntoView({ block: 'center' });
   }
 }
 function packageText(post, platform) {
   const v = post.variants[platform];
   return [
-    'FreePublish · 人工发布说明（不是平台上传结果）',
-    '内容：' + visibleTitle(post),
-    '平台：' + pName(platform),
-    '审核时间：' + v.approvedAt,
-    '计划时间：' + (v.plannedAt || '未设置，平台定时需手动设置'),
-    '目标账号备注：' + (v.accountLabel || '未填写'),
-    '本地素材文件名：' + (post.mediaNames.join(', ') || '未登记'),
-    '平台标题：', v.title, '平台正文：', v.body,
-    '话题：', v.tags, '',
-    '发布前人工核对：',
-    '□ 当前登录的真实平台账号',
-    '□ 视频/图片与封面、字幕、音频均正确',
-    '□ 素材权利和授权证明',
-    '□ AI 生成内容及商业推广声明',
-    '□ 可见范围、原创声明及计划发布时间',
-    '□ 点击官方平台的发布按钮后，回填作品链接',
+    t('FreePublish · 人工发布说明（不是平台上传结果）','FreePublish · Manual publishing instructions'),
+    t('内容：','Post · ') + titleOf(post),
+    t('平台：','Platform · ') + pName(platform),
+    t('审核时间：','Approved · ') + v.approvedAt,
+    t('计划时间：','Planned · ') + (v.plannedAt || t('未设置，平台定时需手动设置','Not set. Schedule it yourself on the platform.')),
+    t('目标账号备注：','Account · ') + (v.accountLabel || t('未填写','Not entered')),
+    t('本地素材文件名：','Local files · ') + (post.mediaNames.join(', ') || t('未登记','None')),
+    t('平台标题：','Post title'), v.title, t('平台正文：','Post body'), v.body,
+    t('话题：','Tags'), v.tags, '',
+    t('发布前人工核对：','Manual checklist'),
+    t('□ 当前登录的真实平台账号','□ Signed-in account'),
+    t('□ 视频/图片与封面、字幕、音频均正确','□ Media, cover, captions and audio'),
+    t('□ 素材权利和授权证明','□ Rights and licenses'),
+    t('□ AI 生成内容及商业推广声明','□ AI and commercial disclosures'),
+    t('□ 可见范围、原创声明及计划发布时间','□ Visibility, originality and timing'),
+    t('□ 点击官方平台的发布按钮后，回填作品链接','□ Publish on the official site and record the link'),
     '',
-    '官方入口：' + PLATFORMS[platform].url,
-    '注意：此文件不构成自动发布、平台许可或平台审核结果。'
+    t('官方入口：','Official site · ') + PLATFORMS[platform].url,
+    t('注意：此文件不构成自动发布、平台许可或平台审核结果。','Publish manually. This file does not indicate platform approval.')
   ].join('\n');
 }
 function demo() {
   const post = createPost();
-  post.title = '如何用开源工具做好内容生产';
-  post.source = '这是一条演示文案，用来体验 FreePublish 的安全发布工作流。\n\n先准备内容，再针对不同平台重写开头、封面与表达，完成预检后由本人在官方创作中心发布。';
+  post.title = t('如何用开源工具做好内容生产','Creating content with open tools');
+  post.source = t('这是一条演示文案，用来体验 FreePublish 的安全发布工作流。\n\n先准备内容，再针对不同平台重写开头、封面与表达，完成预检后由本人在官方创作中心发布。','Try the FreePublish workflow with this sample.\n\nStart with a draft. Tailor the opening, cover and wording to each audience. Review the results and publish manually on official sites.');
   post.kind = 'text';
   post.rights = 'unknown'; // example must not be pre-approved
   ensureVariants(post);
   state.posts.unshift(post);
   selectedId = post.id;
-  auditEvent(state, '创建示例', post.title, '演示数据；不是实际已发布作品。');
-  persist(); setView('library'); showToast('已创建示例。请核对权属，并自行编辑平台版本。');
+  auditEvent(state, t('创建示例','Sample created'), post.title, t('演示数据；不是实际已发布作品。','Local example only.'));
+  persist(); setView('library'); showToast(t('已创建示例。请核对权属，并自行编辑平台版本。','Sample created. Check usage rights and edit each version.'));
+}
+function checkOriginal(post) {
+  if (post.title.trim() && post.source.trim()) return true;
+  const titleMissing = !post.title.trim();
+  const selector = titleMissing ? '#post-title' : '#post-source';
+  const field = workspace.querySelector(selector);
+  if (!field.hasAttribute('aria-invalid')) {
+    const error = document.createElement('span');
+    error.id = field.id + '-error';
+    error.className = 'invalid';
+    error.textContent = titleMissing ? t('请先填写内容标题。','Enter a working title first.') :
+      t('请填写正文或脚本。','Add your copy or script.');
+    field.after(error);
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', error.id);
+  }
+  focusEditor(selector);
+  return false;
 }
 async function action(name, dataset) {
   const post = selectedPost();
   if (name === 'new') {
     const item = createPost();
+    item.kind = startKind;
     state.posts.unshift(item); selectedId = item.id; selectedPlatform = 'xiaohongshu';
-    auditEvent(state, '新建内容', '新增空白素材卡');
-    persist(); setView('library'); return;
+    auditEvent(state, t('新建内容','New post'), t('新增空白素材卡','Empty draft created'));
+    persist(); setView('library'); focusEditor('#post-title'); return;
   }
   if (name === 'demo') { demo(); return; }
   if (name === 'backup') {
     download('FreePublish-backup-' + new Date().toISOString().slice(0, 10) + '.json', exportState(state), 'application/json;charset=utf-8');
-    auditEvent(state, '导出备份', 'JSON 内容库备份'); persist();
-    showToast('已下载本地 JSON 备份。'); return;
+    auditEvent(state, t('导出备份','Exported backup'), t('JSON 内容库备份','JSON library backup')); persist();
+    showToast(t('已下载本地 JSON 备份。','Local JSON backup downloaded.')); return;
   }
   if (name === 'import') { importInput.click(); return; }
   if (name === 'go-library') { setView('library'); return; }
-  if (name === 'go-review') { setView('review'); return; }
+  if (name === 'go-review') { setView('review'); focusEditor('.review-grid .stack h2'); return; }
   if (name === 'select-post') {
-    selectedId = dataset.id; selectedPlatform = 'xiaohongshu'; setView('library'); return;
+    selectedId = dataset.id; selectedPlatform = 'xiaohongshu'; setView('library'); focusEditor('#post-title'); return;
   }
   if (name === 'choose-platform') {
-    selectedPlatform = dataset.platform; render(); return;
+    selectedPlatform = dataset.platform; render();
+    workspace.querySelector('.platform-tab.selected')?.focus({preventScroll:true}); return;
   }
   if (name === 'select-queue') {
-    selectedId = dataset.id; selectedPlatform = dataset.platform; setView('review'); return;
+    selectedId = dataset.id; selectedPlatform = dataset.platform; setView('review'); focusEditor('.review-grid .stack h2'); return;
   }
-  if (name === 'edit-selected') { setView('library'); return; }
+  if (name === 'edit-selected') { setView('library'); focusEditor('#variant-title'); return; }
   if (name === 'delete') {
     const item = requirePost();
-    if (!confirm('确定删除「' + visibleTitle(item) + '」及所有平台版本？此操作不能撤销，请先导出备份。')) return;
+    if (!confirm(t('确定删除「','Delete “') + titleOf(item) + t('」及所有平台版本？此操作不能撤销，请先导出备份。','” and all versions? This cannot be undone. Export a backup first.'))) return;
     releasePreview(item.id);
     state.posts = state.posts.filter(function(x) { return x.id !== item.id; });
-    auditEvent(state, '删除内容', visibleTitle(item));
+    auditEvent(state, t('删除内容','Deleted post'), titleOf(item));
     selectedId = state.posts[0] ? state.posts[0].id : '';
-    persist(); render(); showToast('内容已从本机库中删除。'); return;
+    persist(); render(); showToast(t('内容已从本机库中删除。','Post removed from this browser.')); return;
   }
   if (name === 'generate-all') {
     const item = requirePost();
-    if (!item.title.trim() || !item.source.trim()) throw new Error('请先填写主标题和原始文案。');
+    if (!checkOriginal(item)) return;
     const count = ensureVariants(item, DEFAULT_PLATFORMS);
-    auditEvent(state, '生成平台版本', visibleTitle(item), '创建 ' + count + ' 个新版本；现有版本不会被覆盖。');
-    touch(item); render(); showToast(count ? '已创建 ' + count + ' 个平台初稿，请分别审核修改。' : '四大平台版本已存在，没有覆盖手工修改。'); return;
+    auditEvent(state, t('生成平台版本','Created versions'), titleOf(item), t('创建 ','Created ') + count + t(' 个新版本；现有版本不会被覆盖。',' new drafts. Existing versions were preserved.'));
+    if(!item.variants[selectedPlatform])selectedPlatform=DEFAULT_PLATFORMS[0];
+    if (count) touch(item); else persist();
+    render(); focusEditor('#variant-title'); showToast(count ? t('已创建 ','Created ') + count + t(' 个平台初稿，请分别审核修改。',' drafts. Review each version.') : t('四大平台版本已存在，没有覆盖手工修改。','All four drafts already exist. Your edits were kept.')); return;
   }
   if (name === 'add-platform') {
     const item = requirePost();
-    if (!item.title.trim() || !item.source.trim()) throw new Error('请先填写主标题和原始文案。');
+    if (!checkOriginal(item)) return;
     if (!item.variants[selectedPlatform]) item.variants[selectedPlatform] = generateVariant(item, selectedPlatform);
-    auditEvent(state, '新增平台版本', visibleTitle(item), pName(selectedPlatform));
-    touch(item); render(); return;
+    auditEvent(state, t('新增平台版本','Added version'), titleOf(item), pName(selectedPlatform));
+    touch(item); render(); focusEditor('#variant-title'); return;
   }
   if (name === 'save') {
     const item = requirePost();
-    auditEvent(state, '人工保存', visibleTitle(item), '保存当前内容与平台版本。');
-    touch(item, false); render(); showToast('已保存在当前浏览器。'); return;
+    auditEvent(state, t('人工保存','Manual save'), titleOf(item), t('保存当前内容与平台版本。','Saved original and platform drafts.'));
+    if (touch(item, false)) showToast(t('已保存在当前浏览器。','Saved in this browser.'));
+    return;
   }
   if (name === 'approve') {
     const item = requirePost();
-    approve(item, selectedPlatform, state.posts);
-    auditEvent(state, '人工审核通过', visibleTitle(item), pName(selectedPlatform));
-    persist(); render(); showToast('审核完成。后续任何内容修改都会让审核失效。'); return;
+    approve(item, selectedPlatform, state.posts,t('人工审核','Manual review'));
+    auditEvent(state, t('人工审核通过','Approved'), titleOf(item), pName(selectedPlatform));
+    persist(); render(); focusEditor('input[data-scope="publish-check"]'); showToast(t('审核完成。后续任何内容修改都会让审核失效。','Approved. Further changes will require a new review.')); return;
   }
   if (name === 'copy-title' || name === 'copy-body') {
     const item = requirePost();
@@ -503,52 +557,58 @@ async function action(name, dataset) {
   if (name === 'download-package') {
     const item = requirePost(); requireApproved(item, selectedPlatform);
     download('FreePublish-' + selectedPlatform + '-' + item.id.slice(0, 8) + '.txt', packageText(item, selectedPlatform));
-    showToast('发布说明已下载，媒体文件仍需手动选择。'); return;
+    showToast(t('发布说明已下载，媒体文件仍需手动选择。','Instructions downloaded. Select media manually.')); return;
   }
   if (name === 'export-ics') {
-    const result = exportCalendar(state.posts, PLATFORMS);
-    if (!result.count) throw new Error('请先在内容库为平台版本设置计划发布时间。');
-    download('FreePublish-发布提醒.ics', result.contents, 'text/calendar;charset=utf-8');
-    showToast('已导出 ' + result.count + ' 个日历提醒；日历不会替你发帖。'); return;
+    const result = exportCalendar(state.posts, PLATFORMS, en);
+    if (!result.count) throw new Error(t('请先在内容库为平台版本设置计划发布时间。','Set a planned time on a platform draft first.'));
+    download(t('FreePublish-发布提醒.ics','FreePublish-reminders.ics'), result.contents, 'text/calendar;charset=utf-8');
+    showToast(t('已导出 ','Exported ') + result.count + t(' 个日历提醒；日历不会替你发帖。',result.count===1?' calendar reminder. Publish manually.':' calendar reminders. Publish manually.')); return;
   }
   if (name === 'download-package-zip') {
     const item = requirePost(); requireApproved(item, selectedPlatform);
     const files = mediaFiles.get(item.id) || [];
-    if (item.mediaNames.length && !files.length) throw new Error('请先在内容库重新选择本地素材，才能打包真实媒体文件。');
+    if (item.mediaNames.length && !files.length) throw new Error(t('请先在内容库重新选择本地素材，才能打包真实媒体文件。','Reselect your media in the library before creating a ZIP.'));
     const entries = [
-      { name: '发布说明.txt', data: packageText(item, selectedPlatform) },
-      { name: '标题.txt', data: item.variants[selectedPlatform].title },
-      { name: '正文.txt', data: item.variants[selectedPlatform].body }
+      { name: t('发布说明.txt','instructions.txt'), data: packageText(item, selectedPlatform) },
+      { name: t('标题.txt','title.txt'), data: item.variants[selectedPlatform].title },
+      { name: t('正文.txt','body.txt'), data: item.variants[selectedPlatform].body }
     ];
-    for (let i = 0; i < files.length; i++) entries.push({ name: '素材-' + (i + 1) + '-' + safeFileName(files[i].name), data: files[i] });
+    for (let i = 0; i < files.length; i++) entries.push({ name: t('素材-','media-') + (i + 1) + '-' + safeFileName(files[i].name), data: files[i] });
     const zipBlob = await buildZip(entries);
     downloadBlob('FreePublish-' + selectedPlatform + '-' + item.id.slice(0,8) + '.zip', zipBlob);
-    auditEvent(state, '导出本地发布包', visibleTitle(item), pName(selectedPlatform) + ' · ' + files.length + ' 个媒体文件（未上传）');
-    persist(); showToast('已在本地生成 ZIP。仍须人工在平台上传和发布。'); return;
+    auditEvent(state, t('导出本地发布包','Exported package'), titleOf(item), pName(selectedPlatform) + ' · ' + files.length + t(' 个媒体文件（未上传）',' local media files'));
+    persist(); showToast(t('已在本地生成 ZIP。仍须人工在平台上传和发布。','ZIP created locally. Upload and publish it yourself.')); return;
   }
   if (name === 'open-platform') {
     const item = requirePost();
-    if (!readyForManualPublish(item, selectedPlatform)) throw new Error('请先完成四项最终发布前核对。');
+    if (!readyForManualPublish(item, selectedPlatform)) throw new Error(t('请先完成四项最终发布前核对。','Complete the four final checks first.'));
     window.open(PLATFORMS[selectedPlatform].url, '_blank', 'noopener,noreferrer');
-    auditEvent(state, '打开官方入口', visibleTitle(item), pName(selectedPlatform) + ' · 不自动提交');
-    persist(); showToast('已请求打开官方创作页面，最终发布需本人完成。'); return;
+    auditEvent(state, t('打开官方入口','Opened creator site'), titleOf(item), pName(selectedPlatform) + t(' · 不自动提交',' · manual submission'));
+    persist(); showToast(t('已请求打开官方创作页面，最终发布需本人完成。','Creator site requested. Publish there yourself.')); return;
   }
   if (name === 'confirm-published') {
     const item = requirePost();
     const receipt = document.getElementById('receipt-url');
     confirmPublished(item, selectedPlatform, receipt ? receipt.value : '');
-    auditEvent(state, '人工登记发布', visibleTitle(item), pName(selectedPlatform) + ' · 用户填写作品链接，平台状态未经独立验证');
-    persist(); render(); showToast('已记录用户提供的作品链接（未向平台验证）。'); return;
+    auditEvent(state, t('人工登记发布','Logged link'), titleOf(item), pName(selectedPlatform) + t(' · 用户填写作品链接，平台状态未经独立验证',' · user-provided link, unverified'));
+    persist(); render(); showToast(t('已记录用户提供的作品链接（未向平台验证）。','Link saved. Publication has not been independently verified.')); return;
   }
 }
 document.addEventListener('click', function(event) {
+  const format=event.target.closest('[data-format]');
+  if(format){
+    startKind=format.dataset.format;
+    workspace.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',b===format));
+    return;
+  }
   const viewButton = event.target.closest('[data-view]');
   if (viewButton) { setView(viewButton.dataset.view); return; }
   const button = event.target.closest('[data-action]');
   if (!button || button.disabled) return;
   // Call synchronously inside the user gesture: window.open would otherwise be popup-blocked.
   action(button.dataset.action, button.dataset)
-    .catch(function(error) { showToast(error && error.message ? error.message : '操作失败，请检查内容。'); });
+    .catch(function(error) { showToast(error && error.message ? localizedError(error.message) : t('操作失败，请检查内容。','Action failed. Check your draft.')); });
 });
 document.addEventListener('input', function(event) {
   const input = event.target;
@@ -558,12 +618,20 @@ document.addEventListener('input', function(event) {
   const obj = input.dataset.scope === 'post' ? post : post.variants[selectedPlatform];
   if (!obj) return;
   obj[input.dataset.field] = input.value;
-  touch(post);
-  if (input.id === 'variant-title') {
-    const label = input.closest('.field').querySelector('label');
-    const cfg = PLATFORMS[selectedPlatform];
-    if (label) label.textContent = '平台标题 ' + (cfg.titleLimit ? '· 当前 ' + charLength(input.value) + '/' + cfg.titleLimit + ' 字' : '');
+  if (input.getAttribute('aria-invalid') === 'true' && input.value.trim()) {
+    document.getElementById(input.id + '-error')?.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
   }
+  touch(post);
+  if(input.dataset.scope==='variant'){
+    const preview={'variant-title':'b','variant-body':'p','variant-tags':'span'}[input.id];
+    if(preview)workspace.querySelector('.preview-copy '+preview).textContent=input.value;
+    if(input.id==='variant-title')input.closest('.field').querySelector('label').textContent=titleLabel(obj);
+  }
+  if(input.id==='post-title')workspace.querySelector('.content-card.selected .content-title').textContent=titleOf(post);
+  const badge=workspace.querySelector('.stack .panel-head .chip');
+  if(badge)badge.outerHTML=labelForStatus(post,selectedPlatform);
 });
 document.addEventListener('change', function(event) {
   const input = event.target;
@@ -573,15 +641,31 @@ document.addEventListener('change', function(event) {
       if (!post) return;
       const files = Array.from(input.files || []).slice(0, 30);
       if (!files.length) return;
+      input.value = '';
+      toastNode.classList.remove('show');
+      const check = {};
+      mediaChecks.set(post, check);
+      updateMediaStatus(post);
+      const current = () => mediaChecks.get(post) === check && state.posts.includes(post);
       Promise.all(files.map(inspectMedia)).then(function(infos) {
+        if (!current()) return;
         releasePreview(post.id);
         mediaFiles.set(post.id, files);
         mediaPreviews.set(post.id, URL.createObjectURL(files[0]));
         post.mediaNames = files.map(function(file) { return file.name; });
         post.mediaInfo = infos;
-        auditEvent(state, '本地素材检测', visibleTitle(post), infos.length + ' 个文件，未上传服务器');
-        touch(post); render(); showToast('素材规格已在本地读取。刷新页面后需重新选择原文件。');
-      }).catch(function(error) { showToast(error.message || '读取素材失败。'); });
+        auditEvent(state, t('本地素材检测','Checked local media'), titleOf(post), infos.length + t(' 个文件，未上传服务器',' files read locally'));
+        const saved = touch(post);
+        mediaChecks.delete(post);
+        if (selectedPost() !== post) return;
+        render();
+        if (saved) showToast(t('素材规格已在本地读取。刷新页面后需重新选择原文件。','Media checked. Select the files again after a reload.'));
+      }).catch(function(error) {
+        if (!current()) return;
+        check.error = error.message || t('读取素材失败','Media could not be read');
+        updateMediaStatus(post);
+        if (selectedPost() === post && currentView !== 'library') showToast(localizedError(check.error));
+      });
     }
     return;
   }
@@ -598,6 +682,7 @@ document.addEventListener('change', function(event) {
     persist();
     // Do not rebuild the whole review form on every checkbox: preserve focus,
     // scroll position, and the user's partially entered published URL.
+    document.getElementById('check-progress').textContent=checkProgress(v);
     const ready = readyForManualPublish(post, selectedPlatform);
     workspace.querySelectorAll('[data-action="open-platform"], [data-action="confirm-published"]').forEach(function(button) {
       button.disabled = !ready;
@@ -613,26 +698,54 @@ importInput.addEventListener('change', async function() {
   const file = importInput.files && importInput.files[0];
   importInput.value = '';
   if (!file) return;
-  if (file.size > 2 * 1024 * 1024) { showToast('备份超过 2MB，请拆分后导入。'); return; }
+  if (file.size > 2 * 1024 * 1024) { showToast(t('备份超过 2MB，请拆分后导入。','Backup exceeds 2 MB. Split the file before importing.')); return; }
   try {
     const incoming = importState(JSON.parse(await file.text()));
-    if (!confirm('导入将替换此浏览器中的整个内容库，同时清空导入数据的审批/发布状态。确定吗？请先导出旧库备份。')) return;
+    if (!confirm(t('导入将替换此浏览器中的整个内容库，同时清空导入数据的审批/发布状态。确定吗？请先导出旧库备份。','Replace this library? Prior approvals, publication markers and activity will be cleared. Back up first.'))) return;
     for (const id of mediaPreviews.keys()) releasePreview(id);
     state = incoming;
     selectedId = state.posts[0] ? state.posts[0].id : '';
     selectedPlatform = 'xiaohongshu';
-    auditEvent(state, '导入备份', '已导入 ' + state.posts.length + ' 条内容', '为安全起见，导入版本需重新审批');
-    persist(); setView('library'); showToast('导入完成。请重新检查内容并完成审核。');
-  } catch (error) { showToast(error.message || '导入失败，备份格式不正确。'); }
+    auditEvent(state, t('导入备份','Imported backup'), t('已导入 ','Imported ') + state.posts.length + t(' 条内容',' posts'), t('为安全起见，导入版本需重新审批','Imported versions need a new review.'));
+    persist(); setView('library'); showToast(t('导入完成。请重新检查内容并完成审核。','Imported. Review the restored versions before publishing.'));
+  } catch (error) { showToast(localizedError(error.message) || t('导入失败，备份格式不正确。','Invalid backup format.')); }
 });
 document.addEventListener('keydown', function(event) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
     event.preventDefault();
     const post = selectedPost();
-    if (post) { touch(post, false); showToast('本地已保存。'); }
+    if (post && touch(post, false)) showToast(t('本地已保存。','Saved locally.'));
   }
 });
-render();
+function focusEditor(selector){
+  const element=workspace.querySelector(selector);
+  if(!element)return;
+  if(element.tagName==='H2')element.tabIndex=-1;
+  element.focus({preventScroll:true});
+  element.scrollIntoView({block:'center'});
+}
+document.addEventListener('localechange',()=>{
+  toastNode.classList.remove('show');
+  render(false);
+});
+setView('dashboard');
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('./sw.js').catch(function() { /* offline support is optional */ });
+}
+
+function localizedError(message){
+  if(!en || !message)return message;
+  const errors={
+    '请填写该平台真实的 HTTPS 作品链接。':'Enter an HTTPS link on the selected platform.',
+    '请先完成有效人工审核和全部发布前核对项。':'Approve the draft and complete the final checks first.',
+    '审核未通过或尚未确认提示项。':'Resolve issues and acknowledge warnings first.',
+    '不是兼容的 FreePublish V1 数据。':'Choose a FreePublish V1 backup.',
+    '备份记录超过本地安全上限。':'This backup has too many entries.',
+    '内容 ID 缺失或重复。':'A post ID is missing or repeated.',
+    '无效的素材文件。':'Invalid media file.',
+    '不接受空文件':'Empty file',
+    '单个素材超过 180MB 当前浏览器处理上限':'A media file exceeds the 180 MB limit',
+    '暂不支持此素材类型':'Unsupported media type'
+  };
+  return errors[message]||errors[message.split('：')[0]]||message;
 }

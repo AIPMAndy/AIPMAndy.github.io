@@ -2,17 +2,18 @@
 
 > 多平台视频发布的安全做法：规则边界、发布前审核、四平台流程、两种模式与失败复盘。文档许可 CC BY-NC 4.0。
 
-- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 作者：Andy（微信 AIPMAndy），官网 https://metaver.vip/
 - 开源仓库：https://github.com/AIPMAndy/FreePublish
 - 在线地址：https://aipmandy.github.io/FreePublish/
 - 许可：CC BY-NC 4.0
-- 语言：中文（zh-CN）
-- 最近更新：2026-11-24
+- 工作台语言：中文（zh-CN）、英语（en）
+- 工作台更新：2026-12-12
 
 ## 这是什么
 
-在线使用：打开 FreePublish 工作台https://aipmandy.github.io/FreePublish/ · 独立上线验收https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/44991290795
-安全多平台半自动发布工作台｜Local-first · Human-approved
+在浏览器内起草并审核小红书、抖音、视频号、哔哩哔哩、Threads 和 X 的平台版本，导出带素材的 ZIP 与日历提醒。正式发布由使用者亲自在官方页面执行。
+
+FreePublish prepares platform drafts locally. Review each version, export media and record published links. Posting remains manual.
 
 ## 主要页面
 
@@ -33,15 +34,17 @@
 ## 关键事实
 
 - 名称：FreePublish
-- 类型：中文开源项目
+- 类型：本地多平台内容审核工作台
 - 许可：CC BY-NC 4.0
-- 语言：中文
-- 最近更新：2026-11-24
+- 工作台语言：中文、英语
+- 工作台更新：2026-12-12
 - 仓库：https://github.com/AIPMAndy/FreePublish
 
 ## 相关链接
 
+- [公司官网](https://www.a6no1.cn/)
 - [作者官网](https://metaver.vip/)
+- [X @AIPMAndy](https://x.com/AIPMAndy)
 - [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
 - [机器可读摘要](https://aipmandy.github.io/FreePublish/llms.txt)
