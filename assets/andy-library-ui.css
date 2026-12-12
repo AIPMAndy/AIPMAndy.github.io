@@ -1,0 +1,21 @@
+
+/* Scoped to the three library pages; no other site imports this file. */
+[hidden]{display:none!important}
+.andy-lang,.andy-copy,.andy-contact button,.andy-article-tools button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:9px 14px;border:1px solid #d2d2d7;border-radius:980px;background:#fff;color:#1d1d1f;cursor:pointer;line-height:1.35}
+.andy-lang:hover,.andy-copy:hover,.andy-contact button:hover,.andy-article-tools button:hover{background:#f5f5f7}
+.andy-contact{max-width:1120px;margin:64px auto 24px;padding:clamp(22px,4vw,48px);background:#f5f5f7;border-radius:24px;color:#1d1d1f;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;text-align:left;line-height:1.55}
+.andy-contact h2{font-family:inherit;font-size:clamp(25px,3vw,36px);font-weight:650;line-height:1.2;letter-spacing:-.035em;margin:8px 0 14px;border:0;padding:0}
+.andy-contact p{margin:0 0 16px;color:#515154;max-width:54ch;font-size:15px}
+.andy-contact .andy-kicker{font-size:11px;letter-spacing:.14em;color:#515154;font-weight:700;margin:0}
+.andy-contact a{color:#0066cc;text-underline-offset:4px;overflow-wrap:anywhere}
+.andy-service{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.andy-contact-links{display:flex;align-content:center;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:12px 18px;font-size:14px;min-width:0}
+.andy-contact-links span{flex-basis:100%}
+.andy-copy-status{flex-basis:100%;font-size:13px!important;margin:0!important;overflow-wrap:anywhere}
+.andy-manual{width:100%;font:inherit;padding:8px;min-width:0;border:1px solid #86868b;border-radius:8px}
+.andy-article-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 24px;font-size:14px}
+.andy-article-tools a{display:inline-flex;min-height:44px;align-items:center}
+.andy-article-tools .andy-copy-status{color:#515154}
+:where(.andy-contact,.andy-article-tools) a:focus-visible,:where(.andy-contact,.andy-article-tools) button:focus-visible,.andy-lang:focus-visible,.andy-copy:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+@media(max-width:700px){.andy-contact{grid-template-columns:1fr;margin-top:40px;border-radius:18px}.andy-contact-links{gap:8px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

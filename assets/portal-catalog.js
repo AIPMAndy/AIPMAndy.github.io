@@ -30,15 +30,15 @@
   let shown = data;
 
   function update() {
-    const term = search.value.trim().toLocaleLowerCase('zh-CN');
+    const terms = search.value.trim().toLocaleLowerCase('zh-CN').split(/\s+/).filter(Boolean);
     const selected = category.value;
     shown = data.filter((entry) => {
-      const ok = (!term || entry.hay.includes(term)) &&
+      const ok = terms.every(term => entry.hay.includes(term)) &&
         (selected === 'all' || entry.category === selected);
       entry.node.hidden = !ok;
       return ok;
     });
-    count.textContent = '显示 ' + shown.length + ' / ' + data.length + ' 个项目';
+    count.textContent = window.AndyLibrary?.t('显示 ' + shown.length + ' / ' + data.length + ' 个项目', shown.length + ' / ' + data.length + ' resources') || ('显示 ' + shown.length + ' / ' + data.length + ' 个项目');
     empty.hidden = shown.length !== 0;
     exportButton.disabled = shown.length === 0;
   }
@@ -74,5 +74,6 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  document.addEventListener('andy:language', update);
   update();
 })();

@@ -6,23 +6,31 @@
   <meta name="theme-color" content="#f5f0e7">
   <meta name="referrer" content="no-referrer">
   <title>North Pole Post | Make a Christmas card</title>
+  <link rel="canonical" href="https://aipmandy.github.io/north-pole-post/">
+  <meta name="description" content="Make a free personal Christmas card with a portrait, a message and a private local photo. Download the PNG and invite someone to reply.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="North Pole Post | Make a Christmas card">
+  <meta property="og:description" content="Make a free card, download it, and invite a friend to send one back.">
+  <meta property="og:url" content="https://aipmandy.github.io/north-pole-post/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="postcard.css?v=3">
+  <link rel="stylesheet" href="postcard.css?v=4">
+  <link rel="stylesheet" href="../assets/andy-library-ui.css">
+  <script defer src="../assets/andy-library-ui.js"></script>
   <script defer src="artwork.js"></script>
-  <script defer src="postcard.js?v=3-clean"></script>
+  <script defer src="postcard.js?v=4-library"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
       <span class="post-mark" aria-hidden="true">✦</span>
-      <span class="brand">North Pole Post</span>
+      <span class="brand">North Pole Post</span><div class="post-nav"><a href="/" data-zh="更多免费工具" data-en="More free tools">More free tools</a><button class="andy-lang" type="button" data-language aria-label="Switch language / 切换语言">EN / 中文</button></div>
     </div>
   </header>
 
   <main class="workbench">
     <div class="intro">
-      <h1 id="page-title">Make a Christmas card</h1>
-      <p>Pick a portrait for the stamp and add your own Christmas wish.</p>
+      <p class="edition">NORTH POLE POST / SNOW POST</p><h1 id="page-title" data-zh="寄出一张圣诞贺卡" data-en="Make a Christmas card">Make a Christmas card</h1>
+      <p class="post-lede" data-zh="选一张头像，写一句祝福。免费制作，无需登录，照片不上传。" data-en="Choose a portrait, write a wish and send it to someone you love. Free, no sign-in, no photo uploads.">Choose a portrait, write a wish and send it to someone you love. Free, no sign-in, no photo uploads.</p><a class="post-jump" href="#card-editor" data-zh="开始制作" data-en="Customize your card">Customize your card</a>
     </div>
 
     <figure class="preview">
@@ -33,46 +41,47 @@
       <figcaption><span>Snow Post</span><span>1080 × 1440 PNG</span></figcaption>
     </figure>
 
-    <section class="editor" aria-label="Card editor">
+    <section class="editor" id="card-editor" aria-label="Card editor">
       <fieldset>
-        <legend>Pick a portrait</legend>
+        <legend data-zh="1. 选择头像" data-en="1. Pick a portrait">1. Pick a portrait</legend>
         <div id="faces" class="face-grid"></div>
       </fieldset>
 
       <fieldset class="photo-field">
-        <legend>Or use your own photo</legend>
+        <legend data-zh="2. 或使用自己的照片" data-en="2. Or use your own photo">2. Or use your own photo</legend>
         <label class="photo-picker" for="photo-input">
-          <span>Choose a photo</span>
+          <span data-zh="选择照片" data-en="Choose a photo">Choose a photo</span>
           <input id="photo-input" type="file" accept="image/*" aria-describedby="photo-privacy">
         </label>
-        <p id="photo-privacy" class="privacy-note">Your photo stays on this device. Nothing is uploaded.</p>
+        <p id="photo-privacy" class="privacy-note" data-zh="照片只保留在本设备，不上传。" data-en="Your photo stays on this device. Nothing is uploaded.">Your photo stays on this device. Nothing is uploaded.</p>
         <div id="crop-panel" class="crop-panel" hidden>
           <div class="crop-frame">
-            <canvas id="crop-preview" width="298" height="298" aria-label="Crop preview"></canvas>
+            <canvas id="crop-preview" width="298" height="298" tabindex="0" aria-label="Crop preview; use arrow keys to reposition" aria-describedby="crop-help"></canvas>
           </div>
-          <label class="zoom-label" for="crop-zoom">Zoom</label>
+          <label class="zoom-label" for="crop-zoom" data-zh="缩放" data-en="Zoom">Zoom</label>
           <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
-          <button id="crop-reset" class="button button-secondary" type="button">Reset crop</button>
-          <p class="crop-help" id="crop-help">Drag the photo to position your face inside the stamp. Use the slider to zoom.</p>
+          <button id="crop-reset" class="button button-secondary" type="button" data-zh="重置裁剪" data-en="Reset crop">Reset crop</button>
+          <p class="crop-help" id="crop-help" data-zh="拖动或用方向键调整照片位置；滑块用于缩放。" data-en="Drag or use arrow keys to position the photo. Use the slider to zoom.">Drag or use arrow keys to position the photo. Use the slider to zoom.</p>
         </div>
       </fieldset>
 
-      <label class="note-label" for="greeting">Your note</label>
+      <label class="note-label" for="greeting" data-zh="3. 写下祝福" data-en="3. Write your wish">3. Write your wish</label>
       <input id="greeting" name="greeting" type="text" maxlength="48" autocomplete="off"
         value="Sending warm Christmas wishes!">
 
       <div class="actions">
-        <button id="download" class="button button-primary" type="button" disabled>Download PNG</button>
-        <button id="copy-reply" class="button button-secondary" type="button">Copy reply link</button>
+        <button id="download" class="button button-primary" type="button" disabled data-zh="下载 PNG" data-en="Download PNG">Download PNG</button>
+        <button id="copy-reply" class="button button-secondary" type="button" data-zh="复制回赠链接" data-en="Copy reply link">Copy reply link</button>
       </div>
-      <p class="reply-help">The reply link opens a fresh card with the same template.</p>
-      <a id="reply-link" class="reply-link" href="?template=snow-post&amp;round=2">Open as recipient <span aria-hidden="true">↗</span></a>
+      <p class="reply-help" data-zh="把下载的贺卡和回赠链接发给朋友。链接只打开同款空白模板，不携带照片或祝福。" data-en="Send the downloaded card with the reply link. The link opens a fresh template; it contains neither your photo nor your wish.">Send the downloaded card with the reply link. The link opens a fresh template; it contains neither your photo nor your wish.</p>
+      <a id="reply-link" class="reply-link" href="?template=snow-post&amp;round=2" data-zh="预览收件人的体验 ↗" data-en="Open as recipient ↗">Open as recipient ↗</a>
       <p id="status" class="status" role="status"></p>
       <div id="manual-copy" class="manual-copy" hidden>
-        <label for="manual-link">Reply link</label>
+        <label for="manual-link" data-zh="回赠链接" data-en="Reply link">Reply link</label>
         <input id="manual-link" type="text" readonly>
       </div>
     </section>
   </main>
+  <div class="post-footer"><section class="andy-contact" id="work-with-andy" aria-labelledby="andy-contact-title"><div><p class="andy-kicker">AI CHIEF ANDY / 星觉科技</p><h2 id="andy-contact-title" data-zh="把 AI 用到真实工作中。" data-en="Put AI to work on real problems.">Put AI to work on real problems.</h2><p data-zh="贺卡免费制作。企业 AI 内容获客与工作流需求，欢迎了解我们的服务。" data-en="Cards are free. For business AI content workflows and customer acquisition, explore our services.">Cards are free. For business AI content workflows and customer acquisition, explore our services.</p><a class="andy-service" href="https://www.a6no1.cn/services/enterprise" data-zh="了解企业 AI + IP 服务" data-en="Explore enterprise AI + IP services">Explore enterprise AI + IP services</a></div><div class="andy-contact-links"><span>WeChat · <strong>AIPMAndy</strong></span><button type="button" data-copy="AIPMAndy" data-zh="复制微信号" data-en="Copy WeChat ID">Copy WeChat ID</button><a href="https://metaver.vip/" data-zh="个人官网" data-en="Personal website">Personal website</a><a href="https://www.a6no1.cn/" data-zh="公司官网" data-en="Company website">Company website</a><a href="https://github.com/AIPMAndy/AIPMAndy.github.io">GitHub</a><p class="andy-copy-status" role="status"></p></div></section></div>
 </body>
 </html>

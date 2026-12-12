@@ -1,6 +1,8 @@
 "use strict";
 
 const templateId = "snow-post";
+const tr = (zh,en) => window.AndyLibrary?.t(zh,en) || en;
+let photoRequest = 0;
 const avatars = [
   { id: "holly", name: "Holly", column: 0, row: 0 },
   { id: "robin", name: "Robin", column: 1, row: 0 },
@@ -143,27 +145,32 @@ function resetCrop() {
 
 function loadCustomPhoto(file) {
   if (!file) return;
+  const request = ++photoRequest;
   if (!file.type.startsWith("image/")) {
-    status.textContent = "Choose an image file to use your own photo.";
+    status.textContent = tr("请选择图片文件。","Choose an image file to use your own photo.");
     return;
   }
 
-  status.textContent = "Loading your photo…";
+  status.textContent = tr("正在读取照片…","Loading your photo…");
   const reader = new FileReader();
   reader.onerror = () => {
-    status.textContent = "The photo could not be read. Try another image.";
+    if (request !== photoRequest) return;
+    status.textContent = tr("照片无法读取，请尝试另一张。","The photo could not be read. Try another image.");
   };
   reader.onload = () => {
+    if (request !== photoRequest) return;
     const image = new Image();
     image.onload = () => {
+      if (request !== photoRequest) return;
       cropState = { image, zoom: 1, offsetX: 0, offsetY: 0 };
       cropZoom.value = "1";
       cropPanel.hidden = false;
       renderCrop();
-      status.textContent = "Your photo is ready. Drag to position it in the stamp.";
+      status.textContent = tr("照片已就绪，可拖动调整邮票内的位置。","Your photo is ready. Drag to position it in the stamp.");
     };
     image.onerror = () => {
-      status.textContent = "The photo could not be loaded. Try another image.";
+      if (request !== photoRequest) return;
+      status.textContent = tr("照片无法加载，请尝试另一张。","The photo could not be loaded. Try another image.");
     };
     image.src = String(reader.result);
   };
@@ -198,6 +205,16 @@ cropPreview.addEventListener("pointermove", (event) => {
   renderCrop();
 });
 
+cropPreview.addEventListener("keydown", event => {
+  if (!cropState.image || !["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)) return;
+  event.preventDefault();
+  const delta=event.shiftKey?20:5;
+  if(event.key==="ArrowLeft")cropState.offsetX-=delta;
+  if(event.key==="ArrowRight")cropState.offsetX+=delta;
+  if(event.key==="ArrowUp")cropState.offsetY-=delta;
+  if(event.key==="ArrowDown")cropState.offsetY+=delta;
+  renderCrop();
+});
 cropPreview.addEventListener("pointerup", endCropDrag);
 cropPreview.addEventListener("pointercancel", endCropDrag);
 cropZoom.addEventListener("input", () => {
@@ -310,7 +327,10 @@ const isReply = locationURL.searchParams.get("template") === templateId
   && Number.isSafeInteger(requestedRound) && requestedRound >= 2 && requestedRound < Number.MAX_SAFE_INTEGER;
 const round = isReply ? requestedRound : 1;
 if (isReply) {
-  document.querySelector("#page-title").textContent = "Make one to send back";
+  const title = document.querySelector("#page-title");
+  title.dataset.zh = "寄一张贺卡回去";
+  title.dataset.en = "Make one to send back";
+  title.textContent = tr(title.dataset.zh,title.dataset.en);
   document.title = "North Pole Post | Make one to send back";
 }
 
@@ -324,8 +344,10 @@ replyLink.href = replyURL.href;
 const isFilePreview = locationURL.protocol === "file:";
 const copyableLink = isFilePreview ? `index.html${replyURL.search}` : replyURL.href;
 if (isFilePreview) {
-  document.querySelector(".reply-help").textContent =
-    "File preview copies a relative link. Open the page over HTTP to copy a full reply link.";
+  const help = document.querySelector(".reply-help");
+  help.dataset.zh = "本地文件只能复制相对链接。通过 HTTP 打开页面可复制完整链接。";
+  help.dataset.en = "File preview copies a relative link. Open the page over HTTP to copy a full reply link.";
+  help.textContent = tr(help.dataset.zh,help.dataset.en);
 }
 
 document.querySelector("#copy-reply").addEventListener("click", async () => {
@@ -333,7 +355,7 @@ document.querySelector("#copy-reply").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(copyableLink);
       manualCopy.hidden = true;
-      status.textContent = isFilePreview ? "Relative reply link copied." : "Reply link copied.";
+      status.textContent = isFilePreview ? tr("相对回赠链接已复制。","Relative reply link copied.") : tr("回赠链接已复制。","Reply link copied.");
       return;
     } catch {
       // The selectable field also works where browser clipboard access is unavailable.
@@ -344,7 +366,7 @@ document.querySelector("#copy-reply").addEventListener("click", async () => {
   manualLink.value = copyableLink;
   manualLink.focus();
   manualLink.select();
-  status.textContent = "Copy the selected reply link.";
+  status.textContent = tr("请复制选中的回赠链接。","Copy the selected reply link.");
 });
 
 downloadButton.addEventListener("click", () => {
@@ -353,7 +375,7 @@ downloadButton.addEventListener("click", () => {
   card.toBlob((png) => {
     downloadButton.disabled = false;
     if (!png) {
-      status.textContent = "The PNG could not be made. Try downloading again.";
+      status.textContent = tr("无法生成 PNG，请重试。","The PNG could not be made. Try downloading again.");
       return;
     }
 
@@ -365,7 +387,7 @@ downloadButton.addEventListener("click", () => {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-    status.textContent = "PNG download started.";
+    status.textContent = tr("PNG 已开始下载。","PNG download started.");
   }, "image/png");
 });
 
@@ -381,7 +403,7 @@ async function start() {
     greeting.addEventListener("input", renderCard);
     downloadButton.disabled = false;
   } catch {
-    status.textContent = "The card artwork could not load. Reload the page to try again.";
+    status.textContent = tr("贺卡图案无法加载，请刷新重试。","The card artwork could not load. Reload the page to try again.");
   }
 }
 

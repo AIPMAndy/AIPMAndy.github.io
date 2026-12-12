@@ -7,6 +7,12 @@
 <title>榨干系列 · 5 个 AI 会员的完整用法｜AI酋长Andy</title>
 <meta name="description" content="GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，5 个 AI 会员的完整用法，一篇讲透一个。AI酋长 Andy 的榨干系列合集。">
 <link rel="canonical" href="https://aipmandy.github.io/zha-gan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 会员实战合集｜AI酋长Andy">
+<meta property="og:description" content="GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的五篇中文实战长文。">
+<meta property="og:url" content="https://aipmandy.github.io/zha-gan/">
+<link rel="stylesheet" href="../assets/andy-library-ui.css">
+<script defer src="../assets/andy-library-ui.js"></script>
 <style>
 :root{--ink:#1d1b18;--sub:#6f675c;--line:#e5dccc;--bg:#f7f3ea;--paper:#fffdf8;--accent:#8b5e34;}
 *{box-sizing:border-box}
@@ -39,16 +45,47 @@ footer p{margin:0 0 8px}
 footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 .sig{margin-top:16px;font-size:13px;color:#948b7d}
 @media (max-width:520px){h1{font-size:30px}h2{font-size:23px}body{font-size:16px}.wrap{padding:20px 18px 56px}}
+
+:root{--ink:#1d1d1f;--sub:#515154;--line:#e5e5e7;--bg:#fff;--paper:#f5f5f7;--accent:#0066cc}
+body{font-size:17px;line-height:1.85}
+.wrap{max-width:940px;padding:0 clamp(19px,4vw,40px) 54px}
+nav.top{padding:12px 0;min-height:64px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+nav.top span{font-weight:650;color:var(--ink)}
+nav.top .andy-lang{margin-left:auto}
+header.hero{padding:clamp(34px,6vw,68px) 0 28px;border:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--sub)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;letter-spacing:-.055em;max-width:17ch}
+.lede{font-size:18px;line-height:1.6}
+.archive-note{font-size:14px;color:var(--sub);max-width:65ch;margin:15px 0 22px}
+.archive-search{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+.archive-search label{display:block;font-size:13px;font-weight:650;color:var(--sub);margin-bottom:6px}
+.archive-search .archive-field{flex:1;min-width:min(100%,200px)}
+.archive-search input{width:100%;min-height:49px;border:1px solid #b5b5ba;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.archive-search button{min-height:49px}
+#article-count,#article-empty{color:var(--sub);font-size:13px;margin:8px 0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;margin:16px 0 0}
+.toc li{border:0;border-radius:16px;background:var(--paper);padding:5px 17px}
+.toc a{display:flex;gap:11px;min-height:58px;align-items:center;line-height:1.4;font-weight:650;font-size:16px}
+.toc span{color:var(--sub);font-size:12px}
+.article{max-width:720px;margin:0 auto;padding-top:48px;scroll-margin-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.article+.article{margin-top:56px}
+.article h2{font-size:clamp(25px,3.5vw,38px);line-height:1.25;letter-spacing:-.035em}
+.article h3{font-size:20px;line-height:1.5;letter-spacing:-.015em}
+.meta{border:0;background:var(--paper);border-radius:14px;color:var(--sub);padding:14px 17px;font-size:13px;word-break:normal;overflow-wrap:anywhere}
+.article p{max-width:72ch}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+footer{color:var(--sub);border-color:var(--line)}
+@media(max-width:600px){.toc{grid-template-columns:1fr;gap:8px}.toc a{min-height:48px;padding:10px 2px}.archive-search{margin-top:17px}.article{padding-top:32px}.article+.article{margin-top:36px}body{font-size:16px}.lede{font-size:16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><span>AI酋长 Andy</span><a href="https://aipmandy.github.io/">aipmandy.github.io →</a></nav>
+<nav class="top" id="archive-top"><span>AI酋长 Andy / FIELD NOTES</span><a href="https://aipmandy.github.io/" data-zh="免费资源目录" data-en="Free resource library">免费资源目录</a><button class="andy-lang" type="button" data-language aria-label="Switch language / 切换语言">EN / 中文</button></nav>
 <header class="hero">
 <div class="eyebrow">醒觉长文 · 榨干系列</div>
-<h1>5 个 AI 会员，<br>把每一分钱用满</h1>
-<p class="lede">2026 年 11 月底到 12 月初写的 5 篇：GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian。一篇讲透一个，都是我自己在用的做法。</p>
-<ol class="toc">
+<h1 data-zh="5 个 AI 会员，把每一分钱用满。" data-en="Five AI tools. Make every subscription count.">5 个 AI 会员，把每一分钱用满。</h1>
+<p class="lede" data-zh="GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian。五篇中文实战长文，记录作者 2026 年 11 月底至 12 月初的用法。" data-en="Five Chinese field guides written in late November and early December 2026: GPT Pro, Claude Pro, Muse, Google AI Ultra and Obsidian.">GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian。五篇中文实战长文，记录作者 2026 年 11 月底至 12 月初的用法。</p>
+<p class="archive-note" data-zh="历史文章保留原文。价格、额度、资格及功能会变化，操作前请核对官方最新说明；英文仅覆盖导航与操作界面。" data-en="Original Chinese articles are preserved. Prices, quotas, eligibility and features change; verify current provider terms. English covers navigation and controls only.">历史文章保留原文。价格、额度、资格及功能会变化，操作前请核对官方最新说明；英文仅覆盖导航与操作界面。</p><div class="archive-search"><div class="archive-field"><label for="article-search" data-zh="搜索文章标题或正文" data-en="Search titles or article text">搜索文章标题或正文</label><input type="search" id="article-search" autocomplete="off" placeholder="如：Claude、视频、GPU" data-placeholder-zh="如：Claude、视频、GPU" data-placeholder-en="e.g. Claude, video, GPU"></div><button type="button" class="andy-copy" id="article-reset" data-zh="重置" data-en="Reset">重置</button></div><p id="article-count" role="status"></p><p id="article-empty" hidden data-zh="没有匹配文章，请试试产品名。" data-en="No matching articles. Try a product name.">没有匹配文章，请试试产品名。</p><ol class="toc" lang="zh-CN">
 <li><a href="#a1"><span>01</span>如何榨干 GPT Pro 会员？</a></li>
 <li><a href="#a2"><span>02</span>如何榨干 Claude Pro 会员？</a></li>
 <li><a href="#a3"><span>03</span>如何榨干 Muse？</a></li>
@@ -56,10 +93,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <li><a href="#a5"><span>05</span>如何榨干 Obsidian？</a></li>
 </ol>
 </header>
-<section class="article" id="a1">
+<section class="article" id="a1" lang="zh-CN">
 <div class="kicker">第 1 篇</div>
 <h2>如何榨干 GPT Pro 会员？</h2>
-<p class="meta">发布时间：2026-11-28 16:56（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126601095682326894" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126601095682326894</a><br>系列：榨干系列</p>
+<p class="meta">发布时间：2026-11-28 16:56（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126601095682326894" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126601095682326894</a><br>系列：榨干系列</p><div class="andy-article-tools"><button type="button" data-copy-anchor="a1" data-zh="复制本文链接" data-en="Copy article link">复制本文链接</button><a href="#archive-top" data-zh="返回文章目录" data-en="Back to index">返回文章目录</a><p class="andy-copy-status" role="status"></p></div>
 <p>最近我的 AI 算力多到用不完，所以专门研究了一遍 GPT Pro 的会员权益。我发现，有些福利如果你不主动领取，OpenAI 并不会自动给你。以下是截至 2026 年 11 月 28 日，我整理的 12 个使用技巧。</p>
 <h3>1、领取与会员费等额的 API 额度。</h3>
 <p>这是最值得关注的一个福利。目前 100、200、500 美元档的 Pro 会员，符合条件的用户每个完整账单周期可以分别领取 100、200、500 美元的 API 额度。付费满 7 天后，在 ChatGPT 的 Settings → Billing 中申请，首次领取金额按照当前账单周期的剩余时间计算。</p>
@@ -99,10 +136,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <p>建议每周检查一次 Settings → Usage，每个月检查一次 API 赠送余额和过期时间。</p>
 <p>如果你已经买了 GPT Pro，我建议今天先去做三件事：领取 API 额度，检查有没有免费的 Reset，开通云电脑和 Dot。这几个权益尤其容易被忽略。</p>
 <p>—— AI 酋长 Andy</p>
-</section><section class="article" id="a2">
+</section><section class="article" id="a2" lang="zh-CN">
 <div class="kicker">第 2 篇</div>
 <h2>如何榨干 Claude Pro 会员？</h2>
-<p class="meta">发布时间：2026-11-28 18:43（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126628058736308226" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126628058736308226</a><br>系列：榨干系列</p>
+<p class="meta">发布时间：2026-11-28 18:43（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126628058736308226" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126628058736308226</a><br>系列：榨干系列</p><div class="andy-article-tools"><button type="button" data-copy-anchor="a2" data-zh="复制本文链接" data-en="Copy article link">复制本文链接</button><a href="#archive-top" data-zh="返回文章目录" data-en="Back to index">返回文章目录</a><p class="andy-copy-status" role="status"></p></div>
 <p>Claude Pro 每月20美元，年付200美元。除了高级模型，还包含云电脑、AI应用托管、浏览器操控、定时任务等权益。截至2026年11月28日，建议重点使用以下12项功能。</p>
 <p><strong>1、用完每5小时和每周的额度。</strong> Claude Pro 有两层额度限制，5小时额度从首次发送消息开始计算，另有每周额度限制。在 Settings → Usage 中可以查看剩余额度和刷新时间。网页端、手机端、Claude Code 和 Cowork 共享额度。</p>
 <p><strong>2、领取免费额度重置机会。</strong> Anthropic 会不定期向部分会员发放5小时或每周额度的免费重置福利。进入 Settings → Usage → Limit resets，检查有没有「Reset for free」。建议额度快用完时再使用，注意有效期。</p>
@@ -122,10 +159,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <p>* 不想产生额外费用，就在 Settings → Usage 中关闭额外付费使用和自动充值。</p>
 <p>如果已经买了 Claude Pro，建议优先研究 Claude Code 云电脑、Cowork 定时任务和 Artifacts 应用托管。这三项权益都不需要单独购买会员。</p>
 <p>—— AI 酋长 Andy</p>
-</section><section class="article" id="a3">
+</section><section class="article" id="a3" lang="zh-CN">
 <div class="kicker">第 3 篇</div>
 <h2>如何榨干 Muse？</h2>
-<p class="meta">发布时间：2026-11-28 19:32（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126640482071576691" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126640482071576691</a><br>系列：榨干系列</p>
+<p class="meta">发布时间：2026-11-28 19:32（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126640482071576691" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126640482071576691</a><br>系列：榨干系列</p><div class="andy-article-tools"><button type="button" data-copy-anchor="a3" data-zh="复制本文链接" data-en="Copy article link">复制本文链接</button><a href="#archive-top" data-zh="返回文章目录" data-en="Back to index">返回文章目录</a><p class="andy-copy-status" role="status"></p></div>
 <p>我手里有不少 AI 云电脑，但 Muse 有一项能力特别值得拿出来讲，就是视频生成。如果你是做自媒体的，建议先别拿 Muse 写代码，把它的视频生成能力好好研究一下。</p>
 <p>除此之外，Meta 目前还在大规模赠送 Token，普通用户完全可以先不买会员。</p>
 <p><strong>1、免费领取10亿 Token。</strong> 注册后48小时内，进入 Settings → General → Usage，填写好友的邀请码，双方各得10亿 Token。赠送额度独立于每周基础额度，目前部分账户显示永久有效。</p>
@@ -144,10 +181,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <p>另外，我把各个平台的免费 Token、API 额度、云电脑、限免模型和会员福利，都整理到了我的开源项目 FreeToken 中，并持续更新。</p>
 <p>https://t.co/0FltbSCqgR</p>
 <p><em>（短链展开：https://github.com/AIPMAndy/FreeToken）</em></p>
-</section><section class="article" id="a4">
+</section><section class="article" id="a4" lang="zh-CN">
 <div class="kicker">第 4 篇</div>
 <h2>如何榨干 Google AI Ultra？</h2>
-<p class="meta">发布时间：2026-11-29 17:03（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126965150993494196" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126965150993494196</a><br>系列：榨干系列</p>
+<p class="meta">发布时间：2026-11-29 17:03（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2126965150993494196" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2126965150993494196</a><br>系列：榨干系列</p><div class="andy-article-tools"><button type="button" data-copy-anchor="a4" data-zh="复制本文链接" data-en="Copy article link">复制本文链接</button><a href="#archive-top" data-zh="返回文章目录" data-en="Back to index">返回文章目录</a><p class="andy-copy-status" role="status"></p></div>
 <p>Google AI Ultra 最值得挖掘的，不只是 Gemini 高级模型，而是它附带的 GPU 算力、Google Cloud 赠金、视频生成和开发工具。</p>
 <p>整理了10种值得用的玩法。</p>
 <p><strong>1、领取每月 GCP 赠金。</strong> Ultra 5x 每月40美元，Ultra 20x 每月100美元。进入 Google Developer Program → Benefits 领取，可以用来开 VPS、部署服务、运行自己的 AI 应用。</p>
@@ -166,10 +203,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <p>https://t.co/0FltbSCY6p</p>
 <p><em>（短链展开：https://github.com/AIPMAndy/FreeToken）</em></p>
 <p>—— AI 酋长 Andy</p>
-</section><section class="article" id="a5">
+</section><section class="article" id="a5" lang="zh-CN">
 <div class="kicker">第 5 篇</div>
 <h2>如何榨干 Obsidian？</h2>
-<p class="meta">发布时间：2026-12-01 17:13（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2127692541369929817" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2127692541369929817</a><br>系列：榨干系列</p>
+<p class="meta">发布时间：2026-12-01 17:13（北京时间）<br>原文链接：<a href="https://x.com/AIPMAndy/status/2127692541369929817" target="_blank" rel="noopener">https://x.com/AIPMAndy/status/2127692541369929817</a><br>系列：榨干系列</p><div class="andy-article-tools"><button type="button" data-copy-anchor="a5" data-zh="复制本文链接" data-en="Copy article link">复制本文链接</button><a href="#archive-top" data-zh="返回文章目录" data-en="Back to index">返回文章目录</a><p class="andy-copy-status" role="status"></p></div>
 <p>相信很多人都用过 Obsidian，把它当成一个高级笔记软件，记笔记、存资料、安装各种插件。</p>
 <p>但我想说一个不太一样的观点：Obsidian 最值钱的不是帮你保存更多笔记，而是让你过去积累的知识，能够被 AI 持续调用。</p>
 <p>我整理了8种值得使用的玩法。</p>
@@ -215,7 +252,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(139,94,52,.35)}
 <p><em>（短链展开：https://github.com/AIPMAndy/dna-memory）</em></p>
 <p>—— AI 酋长 Andy</p>
 </section>
-<footer>
+<section class="andy-contact" id="work-with-andy" aria-labelledby="andy-contact-title"><div><p class="andy-kicker">AI CHIEF ANDY / 星觉科技</p><h2 id="andy-contact-title" data-zh="从阅读到真实的 AI 工作流。" data-en="Turn reading into real AI workflows.">从阅读到真实的 AI 工作流。</h2><p data-zh="免费内容继续开放。如果需要企业 AI 获客、内容工作流或个人陪跑，可以进一步了解服务。" data-en="Free resources stay open. Explore enterprise AI acquisition, content workflows and individual coaching if you need help.">免费内容继续开放。如果需要企业 AI 获客、内容工作流或个人陪跑，可以进一步了解服务。</p><a class="andy-service" href="https://www.a6no1.cn/services/enterprise" data-zh="了解企业 AI + IP 服务" data-en="Explore enterprise AI + IP services">了解企业 AI + IP 服务</a></div><div class="andy-contact-links"><span>WeChat · <strong>AIPMAndy</strong></span><button type="button" data-copy="AIPMAndy" data-zh="复制微信号" data-en="Copy WeChat ID">复制微信号</button><a href="https://metaver.vip/" data-zh="个人官网" data-en="Personal website">个人官网</a><a href="https://www.a6no1.cn/" data-zh="公司官网" data-en="Company website">公司官网</a><a href="https://github.com/AIPMAndy/AIPMAndy.github.io">GitHub</a><p class="andy-copy-status" role="status"></p></div></section><footer>
 <p><strong>Andy 的 AI 学习圈</strong>（免费，只分享过程）：<a href="https://aipmandy.github.io/FreeGroup/">aipmandy.github.io/FreeGroup</a></p>
 <p><strong>Andy 的个人网站</strong>（开源手册与免费 AI 工具总目录）：<a href="https://aipmandy.github.io/">aipmandy.github.io</a></p>
 <p class="sig">—— AI 酋长 Andy ｜ X: <a href="https://x.com/AIPMAndy">@AIPMAndy</a></p>
