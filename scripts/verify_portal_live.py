@@ -32,6 +32,8 @@ def sha(data: bytes) -> str:
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 FREENAS_SITEMAP = f"{BASE}/FreeNAS/sitemap.xml"
 FREENAS_ENGLISH = f"{BASE}/FreeNAS/README.en.html"
+FREEKIT_SITEMAP = f"{BASE}/FreeKit/sitemap.xml"
+FREEKIT_URLS = {f"{BASE}/FreeKit/", f"{BASE}/FreeKit/en/"}
 
 def check_sitemap_index(data: bytes) -> int:
     root = ET.fromstring(data)
@@ -41,6 +43,7 @@ def check_sitemap_index(data: bytes) -> int:
     assert all(loc and loc.startswith(BASE + "/") for loc in locations), "Invalid portal sitemap URL"
     assert len(locations) == len(set(locations)), "Duplicate sitemap URL"
     assert locations.count(FREENAS_SITEMAP) == 1, "FreeNAS sitemap must appear exactly once"
+    assert locations.count(FREEKIT_SITEMAP) == 1, "FreeKit sitemap must appear exactly once"
     return len(locations)
 
 def check_freenas_child() -> dict:
@@ -52,6 +55,17 @@ def check_freenas_child() -> dict:
     assert root.tag == SITEMAP_NS + "urlset", "Expected FreeNAS urlset"
     urls = [entry.findtext(SITEMAP_NS + "loc") for entry in root.findall(SITEMAP_NS + "url")]
     assert urls.count(FREENAS_ENGLISH) == 1, "English manual must appear exactly once"
+    return {"http_status": 200, "url_count": len(urls), "sha256": sha(body)}
+
+def check_freekit_child() -> dict:
+    req = urllib.request.Request(FREEKIT_SITEMAP, headers={"User-Agent": "AIPMAndy-Portal-Live-QA/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        assert response.status == 200, f"FreeKit sitemap HTTP {response.status}"
+        body = response.read()
+    root = ET.fromstring(body)
+    assert root.tag == SITEMAP_NS + "urlset", "Expected FreeKit urlset"
+    urls = [entry.findtext(SITEMAP_NS + "loc") for entry in root.findall(SITEMAP_NS + "url")]
+    assert len(urls) == 2 and set(urls) == FREEKIT_URLS, "Expected two unique FreeKit canonical URLs"
     return {"http_status": 200, "url_count": len(urls), "sha256": sha(body)}
 
 def main():
@@ -77,7 +91,15 @@ def main():
                 observed[remote] = {"http_status":200, "sha256":got, "bytes":len(body)}
                 if remote == "sitemap-index.xml":
                     observed[remote]["unique_child_count"] = check_sitemap_index(body)
+            # Also verify the exact anonymous URL, without the edition query.
+            req = urllib.request.Request(f"{BASE}/sitemap-index.xml", headers={"User-Agent": "AIPMAndy-Portal-Live-QA/1.0"})
+            with urllib.request.urlopen(req, timeout=25) as response:
+                assert response.status == 200, f"Root sitemap HTTP {response.status}"
+                root_body = response.read()
+            assert sha(root_body) == expected["sitemap-index.xml"], "Anonymous root sitemap bytes differ"
+            check_sitemap_index(root_body)
             child = check_freenas_child()
+            freekit = check_freekit_child()
             html = (ROOT / "index.html").read_text(encoding="utf-8")
             assert 'id="catalog-search"' in html and 'id="catalog-category"' in html
             assert "andy-open-source-catalog.pdf" in html
@@ -89,6 +111,8 @@ def main():
                 "pdf_sha256": edition["pdf_sha256"],
                 "checked": observed,
                 "freenas_child_sitemap": child,
+                "freekit_child_sitemap": freekit,
+                "anonymous_index_sha256": sha(root_body),
                 "status": "live-exact-byte-hash-verified",
                 "limit": "Does not replace real mobile devices, screen readers or external project freshness audit"
             }
@@ -105,6 +129,6 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--check-sitemap-index"]:
         count = check_sitemap_index((ROOT / "sitemap-index.xml").read_bytes())
-        print(f"PASS: {count} unique child sitemaps; FreeNAS occurs once")
+        print(f"PASS: {count} unique child sitemaps; FreeNAS and FreeKit each occur once")
     else:
         main()
