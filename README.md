@@ -29,7 +29,7 @@
 
 ## 门户目录与 PDF 出版
 
-根目录 `index.html` 的 **schema.org ItemList** 是唯一的 44 条门户导航来源；网页中的可见列表必须与该 ItemList 一一对应，CI 会阻止不一致。该 44 条是门户展示条目数量，不等于审核通过的仓库数量或已验收站点数量。
+根目录 `index.html` 的 **schema.org ItemList** 是门户导航的唯一来源；网页中的可见列表必须与该 ItemList 一一对应，CI 会阻止不一致。条目数量由当前源码计算，不等于审核通过的仓库数量或已验收站点数量。
 
 - 在线筛选：`assets/portal-catalog.js` 在浏览器本地执行搜索、分类、重置与 TXT 导出，用户输入不上传。
 - 正式 PDF：`pdf/andy-open-source-catalog.pdf`。由 `scripts/build_portal_pdf.py` 从 `index.html` 自动读取项目名、链接和顺序，按目录版式生成，**不是独立编造的项目成果**。

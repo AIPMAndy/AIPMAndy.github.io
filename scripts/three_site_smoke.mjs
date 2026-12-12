@@ -24,13 +24,16 @@ try{
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     await page.locator('[data-language]').click();
    }else if(route.includes('north-pole')){
-    await page.locator('#download').isEnabled();await page.locator('#faces input').first().waitFor();
+    await page.locator('#faces input').first().waitFor();assert.equal(await page.locator('#download').isEnabled(),true);
     await page.locator('#faces input').nth(1).check();
     await page.locator('#greeting').fill('Hello from the North Pole!');
     const download=page.waitForEvent('download');await page.locator('#download').click();
-    const png=await fs.readFile(await (await download).path());assert.equal(png.subarray(1,4).toString(),'PNG');
+    const png=await fs.readFile(await (await download).path());assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),1080);assert.equal(png.readUInt32BE(20),1440);
     const link=await page.locator('#reply-link').getAttribute('href');
     const url=new URL(link);assert.equal(url.searchParams.get('round'),'2');assert.equal(url.searchParams.size,2);
+    await page.locator('#copy-reply').click();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),link);
+    await page.goto(link,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('#page-title').textContent(),'Make one to send back');
+    assert.equal(new URL(await page.locator('#reply-link').getAttribute('href')).searchParams.get('round'),'3');
     await page.locator('[data-language]').click();assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     await page.locator('[data-language]').click();
    }else{
