@@ -1,9 +1,15 @@
 name: Portal live Pages and PDF SHA verification
 on:
+  pull_request:
+    paths:
+      - sitemap-index.xml
+      - scripts/verify_portal_live.py
+      - .github/workflows/portal-live.yml
   push:
     branches: [main]
     paths:
       - README.md
+      - sitemap-index.xml
       - scripts/verify_portal_live.py
       - .github/workflows/portal-live.yml
       - pdf/edition.json
@@ -11,7 +17,17 @@ on:
 permissions:
   contents: read
 jobs:
+  validate-sitemap-index:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 scripts/verify_portal_live.py --check-sitemap-index
   verify-live:
+    needs: validate-sitemap-index
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +39,7 @@ jobs:
           test -s pdf/andy-open-source-catalog.pdf
           test -s pdf/edition.json
           python3 -m py_compile scripts/verify_portal_live.py
-      - name: Wait for live Pages propagation and verify 6 exact file SHA-256 hashes
+      - name: Wait for live Pages propagation and verify 7 exact file SHA-256 hashes
         run: python3 scripts/verify_portal_live.py
       - name: Preserve live audit evidence
         if: success()
