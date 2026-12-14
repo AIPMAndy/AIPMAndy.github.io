@@ -22,6 +22,13 @@ The seed records are manually researched snapshots of publicly disclosed metrics
 
 The source file holds the initial `projects` array. Add records with unique ids, original source URL, date, currency/metric, source type, amount and a clear business-model description. Do not copy private datasets, bypass access controls, fabricate data or republish proprietary content. Preserve the source's terms and permissions; only link third-party sites or use permitted factual data.
 
+## Official opportunity leads (not in revenue rankings)
+
+Independently checked 2026-12-14 UTC. These are separate research leads, not measured revenue records and not part of the CSV export.
+
+- [Tencent ExpertHub](https://experthub.tencent.com/): official expert-task platform. Validate individual task terms and net hourly return; no fixed-income or acceptance promise.
+- [Survivor's Notes](https://store.steampowered.com/app/4354460/): an AI-produced interactive film game with a public Steam release and [developer announcements](https://steamcommunity.com/app/4354460/allnews/). Test a rights-cleared original interactive demo before investing; no independently verified revenue figure is claimed.
+
 ## Roadmap (not yet implemented)
 
 - Split records into validated JSON with schema and automated data checks.
