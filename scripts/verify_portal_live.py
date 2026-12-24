@@ -33,7 +33,12 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 FREENAS_SITEMAP = f"{BASE}/FreeNAS/sitemap.xml"
 FREENAS_ENGLISH = f"{BASE}/FreeNAS/README.en.html"
 FREEKIT_SITEMAP = f"{BASE}/FreeKit/sitemap.xml"
-FREEKIT_URLS = {f"{BASE}/FreeKit/", f"{BASE}/FreeKit/en/"}
+FREEKIT_ORIGIN = "https://k.a6no1.cn"
+FREEKIT_URLS = {
+    f"{FREEKIT_ORIGIN}/{language}{page}"
+    for language in ("", "en/")
+    for page in ("", "compress-image/", "redact-screenshot/", "validate-jsonl/")
+}
 
 def check_sitemap_index(data: bytes) -> int:
     root = ET.fromstring(data)
@@ -61,11 +66,15 @@ def check_freekit_child() -> dict:
     req = urllib.request.Request(FREEKIT_SITEMAP, headers={"User-Agent": "AIPMAndy-Portal-Live-QA/1.0"})
     with urllib.request.urlopen(req, timeout=25) as response:
         assert response.status == 200, f"FreeKit sitemap HTTP {response.status}"
+        assert response.geturl() == f"{FREEKIT_ORIGIN}/sitemap.xml", "Unexpected FreeKit sitemap destination"
         body = response.read()
     root = ET.fromstring(body)
     assert root.tag == SITEMAP_NS + "urlset", "Expected FreeKit urlset"
     urls = [entry.findtext(SITEMAP_NS + "loc") for entry in root.findall(SITEMAP_NS + "url")]
-    assert len(urls) == 2 and set(urls) == FREEKIT_URLS, "Expected two unique FreeKit canonical URLs"
+    assert len(urls) == len(set(urls)), "Duplicate FreeKit canonical URL"
+    assert set(urls) == FREEKIT_URLS, (
+        f"FreeKit sitemap mismatch: missing {FREEKIT_URLS - set(urls)}, extra {set(urls) - FREEKIT_URLS}"
+    )
     return {"http_status": 200, "url_count": len(urls), "sha256": sha(body)}
 
 def main():
