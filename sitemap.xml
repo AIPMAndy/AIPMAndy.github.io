@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aipmandy.github.io/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://aipmandy.github.io/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://aipmandy.github.io/AI-Awareness-Club/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://aipmandy.github.io/Andy-Video-Skill/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://aipmandy.github.io/AndyVideoSkill-site/cases/</loc></url>
   <url><loc>https://aipmandy.github.io/AndyIPTest/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://aipmandy.github.io/FreeCover/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://aipmandy.github.io/FreeFound/</loc><lastmod>2026-11-04</lastmod></url>
@@ -64,4 +64,9 @@
   <url><loc>https://aipmandy.github.io/gemini-handbook/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://aipmandy.github.io/antigravity/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://aipmandy.github.io/zha-gan/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://aipmandy.github.io/FreeDrama/</loc></url>
+  <url><loc>https://aipmandy.github.io/AndyVideoSkill-site/</loc></url>
+  <url><loc>https://aipmandy.github.io/FreeGEO/</loc></url>
+  <url><loc>https://aipmandy.github.io/starterstory-digest/</loc></url>
+  <url><loc>https://aipmandy.github.io/FreeGroup/</loc></url>
 </urlset>

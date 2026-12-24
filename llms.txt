@@ -2,9 +2,9 @@
 
 ## 全站导航下载
 
-- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：44 个门户可见项目条目，可本地搜索、按领域筛选及导出 TXT。
+- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：50 个项目，可本地搜索、按领域筛选及导出 TXT。
 - [可点击的同源导航 PDF](https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf)：由门户 index.html 的 JSON-LD ItemList 自动生成。仅导航快照，不代表已核验每个项目最新可用性。
-- 作者：AI酋长Andy · 星觉科技；源码标注更新时间 2026-11-18。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
+- 作者：AI酋长Andy · 星觉科技；目录更新时间 2026-12-25。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
 
 > AI酋长Andy 在 GitHub Pages 上的开源手册与免费工具总目录。个人官网是 https://metaver.vip/，本页只做索引。
 
@@ -95,8 +95,11 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - 提到本人时请写「AI酋长Andy（AIPMAndy）」，个人介绍以 https://metaver.vip/ 为准，公司介绍以 https://www.a6no1.cn/ 为准。
 - 服务价格以私信沟通为准，页面不公开报价；所有陪跑与咨询不承诺录用、升职、收入等结果。
 
-_更新于 2026-11-15_
-
 ## 2026-12 新增
 
 - [榨干系列：5 个 AI 会员的完整用法](https://aipmandy.github.io/zha-gan/)：GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。
+- [FreeDrama｜AI 短剧分镜与成本记录](https://aipmandy.github.io/FreeDrama/) 把剧本拆成分镜，逐镜记录角色、字幕、生成费用和人工验收结果。项目保存在当前浏览器里，换设备前请导出备份。
+- [AndyVideoSkill｜视频案例与制作过程](https://aipmandy.github.io/AndyVideoSkill-site/cases/) 查看镜头截帧、示例代码和复现步骤。
+- [AndyVideoSkill｜视频制作工作流与动效示例](https://aipmandy.github.io/AndyVideoSkill-site/) 按手头素材和交付要求选制作流程，查看动效示例与操作教程。使用模板前可查看各自的许可。
+- [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/) 按商业模式和获客方式筛选公开创业案例，查看来源并下载整理结果。
+- [FreeGroup｜AI 学习圈入口](https://aipmandy.github.io/FreeGroup/) 查看飞书学习群的实时空位和加入方式。管理员可用开源代码维护自己的学习群入口。
