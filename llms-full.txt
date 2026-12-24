@@ -78,7 +78,7 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 ## 全部在线站点 / All sites on aipmandy.github.io
 
 - [AI醒觉社（AI Awareness Club）｜让 AI 成为利人利己的力量](https://aipmandy.github.io/AI-Awareness-Club/)：AI醒觉社公开学习站：AI 入门、职业转型、AI 副业、个人 IP、管理者 AI、MBTI 成长。免费开源教程、路径与实际交付模板。
-- [Andy-Video-Skill · Showcase](https://aipmandy.github.io/Andy-Video-Skill/)
+- [AndyVideoSkill｜视频案例与制作过程](https://aipmandy.github.io/AndyVideoSkill-site/cases/) 查看镜头截帧、示例代码和复现步骤。
 - [AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航](https://aipmandy.github.io/AndyIPTest/)：AndyIPTest：开源的 IP 与网络环境检测导航。查询公网 IP、ASN、运营商和浏览器信息，快速进入 DNS 泄漏、WebRTC、IP 信誉、指纹、IPv6、全球网络测试工具。
 - [FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图](https://aipmandy.github.io/FreeCover/)：FreeCover 是免费开源的社交媒体封面制作工具。无需登录与付费，在浏览器本地编辑小红书、Threads、X、YouTube、公众号等平台封面，一键导出高清 PNG。
 - [FreeFound — 先做产品，再谈融资](https://aipmandy.github.io/FreeFound/)：FreeFound：从想法到第一个真实用户。查找黑客松、开发者社区、创业学习资源与孵化机构，先做 Demo，再验证需求。
@@ -122,4 +122,24 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [中国留学生商科岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-business-jobs/)：咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。
 - [Gemini Canvas Video Kit｜AI酋长Andy](https://aipmandy.github.io/Gemini-Canvas-Video-Kit/)：只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。
 
-_更新于 2026-11-15_
+## 实用工具与手册
+
+- [FreeLocalAI｜本地 AI 模型筛选与部署](https://aipmandy.github.io/FreeLocalAI/) 按本机内存和运行器估算模型部署需求，查阅模型许可、量化文件和部署命令。
+- [FreeBody｜人体系统图谱与任务调度实验](https://aipmandy.github.io/FreeBody/) 查阅人体十一大系统的原理，比较固定调度和反馈调度下的任务积压。供教学与工程研究使用。
+- [FreeCat｜互动虚拟猫与养猫指南](https://aipmandy.github.io/FreeCat/) 和虚拟猫互动，浏览猫咪品种，收藏喜欢的品种并学习日常照护。
+- [FreeGrant｜政策与创业补贴查询](https://aipmandy.github.io/FreeGrant/) 按所在地区和申请人身份筛选政策，核对官方依据，整理申请材料并记录进度。
+- [FreeLife｜家庭消费权益与比价](https://aipmandy.github.io/FreeLife/) 按地区和场景查询育儿、出行等权益，比较换机净支出和商家报价。
+- [FreeMacOn｜Mac 定时保持唤醒](https://aipmandy.github.io/FreeMacOn/) 在 macOS 菜单栏设置保持唤醒的时长和电量保护，方便长时间运行本地任务。
+- [FreeNAS｜NAS 私有数据中心实战手册](https://aipmandy.github.io/FreeNAS/) 从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。
+- [FreePublish｜多平台内容审核与发布工作台](https://aipmandy.github.io/FreePublish/) 在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。
+- [FreeWealth｜单月经营模拟器](https://aipmandy.github.io/FreeWealth/) 输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。
+
+## 其他目录入口
+
+- [Gemini 保姆级实战攻略 2026 · AI酋长Andy](https://aipmandy.github.io/gemini-handbook/)
+- [FreeDrama｜AI 短剧分镜与成本记录](https://aipmandy.github.io/FreeDrama/)
+- [AndyVideoSkill｜视频制作工作流与动效示例](https://aipmandy.github.io/AndyVideoSkill-site/)
+- [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/)
+- [FreeGroup｜AI 学习圈入口](https://aipmandy.github.io/FreeGroup/)
+
+_目录更新于 2026-12-25_

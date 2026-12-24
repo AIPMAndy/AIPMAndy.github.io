@@ -2,7 +2,7 @@
 
 ## 全站导航下载
 
-- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：50 个项目，可本地搜索、按领域筛选及导出 TXT。
+- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：59 个项目，可本地搜索、按领域筛选及导出 TXT。
 - [可点击的同源导航 PDF](https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf)：由门户 index.html 的 JSON-LD ItemList 自动生成。仅导航快照，不代表已核验每个项目最新可用性。
 - 作者：AI酋长Andy · 星觉科技；目录更新时间 2026-12-25。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
 
@@ -103,3 +103,39 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [AndyVideoSkill｜视频制作工作流与动效示例](https://aipmandy.github.io/AndyVideoSkill-site/) 按手头素材和交付要求选制作流程，查看动效示例与操作教程。使用模板前可查看各自的许可。
 - [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/) 按商业模式和获客方式筛选公开创业案例，查看来源并下载整理结果。
 - [FreeGroup｜AI 学习圈入口](https://aipmandy.github.io/FreeGroup/) 查看飞书学习群的实时空位和加入方式。管理员可用开源代码维护自己的学习群入口。
+
+## 实用工具与手册
+
+- [FreeLocalAI｜本地 AI 模型筛选与部署](https://aipmandy.github.io/FreeLocalAI/) 按本机内存和运行器估算模型部署需求，查阅模型许可、量化文件和部署命令。
+- [FreeBody｜人体系统图谱与任务调度实验](https://aipmandy.github.io/FreeBody/) 查阅人体十一大系统的原理，比较固定调度和反馈调度下的任务积压。供教学与工程研究使用。
+- [FreeCat｜互动虚拟猫与养猫指南](https://aipmandy.github.io/FreeCat/) 和虚拟猫互动，浏览猫咪品种，收藏喜欢的品种并学习日常照护。
+- [FreeGrant｜政策与创业补贴查询](https://aipmandy.github.io/FreeGrant/) 按所在地区和申请人身份筛选政策，核对官方依据，整理申请材料并记录进度。
+- [FreeLife｜家庭消费权益与比价](https://aipmandy.github.io/FreeLife/) 按地区和场景查询育儿、出行等权益，比较换机净支出和商家报价。
+- [FreeMacOn｜Mac 定时保持唤醒](https://aipmandy.github.io/FreeMacOn/) 在 macOS 菜单栏设置保持唤醒的时长和电量保护，方便长时间运行本地任务。
+- [FreeNAS｜NAS 私有数据中心实战手册](https://aipmandy.github.io/FreeNAS/) 从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。
+- [FreePublish｜多平台内容审核与发布工作台](https://aipmandy.github.io/FreePublish/) 在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。
+- [FreeWealth｜单月经营模拟器](https://aipmandy.github.io/FreeWealth/) 输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。
+
+## 其他目录入口
+
+- [AI醒觉社（AI Awareness Club）｜让 AI 成为利人利己的力量](https://aipmandy.github.io/AI-Awareness-Club/)
+- [AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航](https://aipmandy.github.io/AndyIPTest/)
+- [FreeFound — 先做产品，再谈融资](https://aipmandy.github.io/FreeFound/)
+- [GoodPaper — 论文格式检查与基础自动排版｜AI酋长Andy](https://aipmandy.github.io/GoodPaper/)
+- [人人都能成为 AI 博主 · AI酋长Andy](https://aipmandy.github.io/HowToBeAnAICreator/)
+- [MDskill - Markdown 排版神器](https://aipmandy.github.io/MDskill-Web/)
+- [AI时代不被淘汰保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/ai-era-survival-guide/)
+- [在中国海外网络稳定使用保姆级教程 · AI酋长Andy](https://aipmandy.github.io/china-overseas-network-guide/)
+- [中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy](https://aipmandy.github.io/chinese-x-creators/)
+- [普通人成为高管保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-become-an-executive/)
+- [中国人赚美金保姆级攻略｜海外获客、接单、收美元与税务｜AI酋长Andy](https://aipmandy.github.io/how-to-earn-usd-from-china/)
+- [社招拿 Offer 保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-get-offer/)
+- [普通人跳槽涨薪保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/)
+- [INFJ 升职加薪必看书影音指南｜41 部电影、书籍与电视剧](https://aipmandy.github.io/infj-career-growth-guide/)
+- [INFJ 职场拿高薪保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/infj-high-salary-guide/)
+- [INTJ 成长必看书影音图鉴｜AI酋长Andy](https://aipmandy.github.io/intj-growth-guide/)
+- [INTJ 职场拿高薪的保姆级攻略 | AI酋长Andy](https://aipmandy.github.io/intj-high-salary-guide/)
+- [Muse 保姆级使用攻略 · AI酋长Andy](https://aipmandy.github.io/muse-guide/)
+- [REA 逆向万物·保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/rea-guide-cn/)
+- [孙学实操攻略 · AI酋长Andy](https://aipmandy.github.io/sunxue-practical-guide/)
+- [Gemini 保姆级实战攻略 2026 · AI酋长Andy](https://aipmandy.github.io/gemini-handbook/)

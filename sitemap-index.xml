@@ -225,4 +225,10 @@
   <sitemap>
     <loc>https://aipmandy.github.io/starterstory-digest/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://aipmandy.github.io/FreeCloud/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aipmandy.github.io/FreeRedact/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>
