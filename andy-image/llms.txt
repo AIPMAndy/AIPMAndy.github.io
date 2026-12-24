@@ -1,0 +1,15 @@
+# AndyImage 全球 AI 生图玩法库
+
+> Andy 整理的公开生图项目索引与提示词模板。浏览免费。生成图片需要自行选择工具，模型额度和费用由所用服务决定。
+
+## 如何使用
+
+- [AndyImage 首页](https://aipmandy.github.io/andy-image/) 汇集图像模型、案例、Agent Skill、工作流和图像后处理工具。
+- [按任务找项目](https://aipmandy.github.io/andy-image/#projects) 可搜索关键词，再按模型、用途或应用场景筛选。例如搜索“抠图”，进入原仓库核对依赖与授权。筛选需要 JavaScript。
+- [复制提示词](https://aipmandy.github.io/andy-image/#recipes) 提供三份中文模板。产品海报用 4:5，社媒封面用 3:4，知识图用 16:9。先复制到生图工具，再替换方括号内的内容，成图后核对文字与事实。
+
+## 项目来源与使用边界
+
+- [项目数据](https://github.com/AIPMAndy/AndyImage/blob/main/collections/github-image-playbook.json) 的 2026-12-07 快照包含 25 个项目、10 个模型分类。网页优先显示仓库最新数据。Star 数是快照，排序不代表效果排名。
+- [项目仓库](https://github.com/AIPMAndy/AndyImage) 提供说明与贡献入口。引用具体项目时请注明原作者并链接到原仓库。
+- 收录不表示已安装或验证输出。代码许可不自动覆盖示例图和第三方素材。运行 Skill 前先检查代码来源、依赖与所需权限。
