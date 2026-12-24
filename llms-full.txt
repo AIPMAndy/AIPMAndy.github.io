@@ -40,7 +40,7 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [ChatGPT 商业实践手册](https://aipmandy.github.io/chatgpt-income-handbook/)：用 ChatGPT 做可交付服务
 - [一个人靠 AI 赚钱](https://aipmandy.github.io/one-person-ai-income-guide/)：一人一电脑的 AI 服务路线
 - [DNA Memory](https://github.com/AIPMAndy/dna-memory)：会学习、遗忘和演化的 AI Agent 记忆系统（开源）
-- [FreeGEO](https://aipmandy.github.io/FreeGEO/)：记录真实 AI 搜索回答与引用，核对来源，比较优化前后的结果。
+- [FreeGEO](https://aipmandy.github.io/FreeGEO/)：记录真实 AI 搜索回答与引用，核对来源，比较优化前后的结果。 · [FreeGEO 项目导读](./FreeGEO/llms.txt)
 - [FreeToken](https://aipmandy.github.io/FreeToken/)：免费 AI API Token 资源库
 - [FreeCover](https://aipmandy.github.io/FreeCover/)：免费社媒封面制作工具
 - [FreePhoto](https://aipmandy.github.io/FreePhoto/)：免费本地图片压缩与格式转换
@@ -77,69 +77,71 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 
 ## 全部在线站点 / All sites on aipmandy.github.io
 
-- [AI醒觉社（AI Awareness Club）｜让 AI 成为利人利己的力量](https://aipmandy.github.io/AI-Awareness-Club/)：AI醒觉社公开学习站：AI 入门、职业转型、AI 副业、个人 IP、管理者 AI、MBTI 成长。免费开源教程、路径与实际交付模板。
+查找工具时，可在下方搜索项目名。每行的项目名打开网页，项目导读收录使用方法或参考资料。视频工作流与案例共用一份导读。引用有时效性的数据时，请核对原始来源和日期。
+
+- [AI醒觉社（AI Awareness Club）｜让 AI 成为利人利己的力量](https://aipmandy.github.io/AI-Awareness-Club/)：AI醒觉社公开学习站：AI 入门、职业转型、AI 副业、个人 IP、管理者 AI、MBTI 成长。免费开源教程、路径与实际交付模板。 · [AI-Awareness-Club 项目导读](./AI-Awareness-Club/llms.txt)
 - [AndyVideoSkill｜视频案例与制作过程](https://aipmandy.github.io/AndyVideoSkill-site/cases/) 查看镜头截帧、示例代码和复现步骤。
-- [AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航](https://aipmandy.github.io/AndyIPTest/)：AndyIPTest：开源的 IP 与网络环境检测导航。查询公网 IP、ASN、运营商和浏览器信息，快速进入 DNS 泄漏、WebRTC、IP 信誉、指纹、IPv6、全球网络测试工具。
-- [FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图](https://aipmandy.github.io/FreeCover/)：FreeCover 是免费开源的社交媒体封面制作工具。无需登录与付费，在浏览器本地编辑小红书、Threads、X、YouTube、公众号等平台封面，一键导出高清 PNG。
-- [FreeFound — 先做产品，再谈融资](https://aipmandy.github.io/FreeFound/)：FreeFound：从想法到第一个真实用户。查找黑客松、开发者社区、创业学习资源与孵化机构，先做 Demo，再验证需求。
-- [FreePhoto｜免费在线图片压缩、格式转换、调整尺寸 · 本地处理不上传](https://aipmandy.github.io/FreePhoto/)
-- [FreeRedact｜免费在线截图打码工具 · 截图隐私遮挡，本地处理不上传](https://aipmandy.github.io/FreeRedact/)：FreeRedact CN，一款浏览器本地运行的免费开源截图隐私遮挡工具。拖动黑框遮挡手机号、姓名、地址、账号和密钥，导出新 PNG，不上传原图。
-- [FreeToken｜免费 AI API Token 资源库 2026：Gemini、OpenRouter、Groq、DeepSeek、Qwen](https://aipmandy.github.io/FreeToken/)：FreeToken 整理免费 AI API Key 与 Token 获取指南，涵盖 Gemini、OpenRouter、Groq、Cloudflare、DeepSeek、Qwen。官方核验、额度限制、使用步骤，一站查询。
-- [GoodPaper — 论文格式检查与基础自动排版｜AI酋长Andy](https://aipmandy.github.io/GoodPaper/)：GoodPaper：开源 Word 论文格式检查与基础自动排版。识别模板样式差异、导出批量报告，免费在本机部署。由 AI酋长Andy 开源维护。
-- [人人都能成为 AI 博主 · AI酋长Andy](https://aipmandy.github.io/HowToBeAnAICreator/)：普通人从零开始做 AI 博主的可执行开源手册：选题、实测、视频、图文、数据复盘、商单及30天计划。
-- [MDskill - Markdown 排版神器](https://aipmandy.github.io/MDskill-Web/)：专业的 Markdown 编辑器，33 个精美主题，一键复制到微信公众号
-- [AI时代不被淘汰保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/ai-era-survival-guide/)：AI酋长Andy的中国职场2027—2029年职业指南。看未来三年市场变化、30种岗位的AI用法、主业升级与第二收入。
-- [ChatGPT 商业实践手册｜从第一份服务到完整交付 · AI酋长Andy](https://aipmandy.github.io/chatgpt-income-handbook/)：34 章免费实战教程、10 种可验收服务、64 套工作提示词，以及成本核算和交付模板。AI酋长Andy 开源的 ChatGPT 商业实践手册。
-- [在中国海外网络稳定使用保姆级教程 · AI酋长Andy](https://aipmandy.github.io/china-overseas-network-guide/)：在中国海外网络稳定使用保姆级教程：12类网络模式、36章实操、30天使用策略、故障排查、主备演练、隐私和安全。
-- [中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy](https://aipmandy.github.io/chinese-x-creators/)：中文 X 创作者商业化研究库：用可追溯的公开来源研究 29 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。
-- [用 GitHub 赚钱 · 从 0 到第一笔收入的保姆级攻略 | AI酋长Andy](https://aipmandy.github.io/github-income-handbook/)：一套更真实的 GitHub 赚钱教程：20章课程、7条变现路线、30天行动表、对抗式审核、红队审查和在线交互工具。
-- [Grok Bot 保姆级使用攻略｜26 章中文开源指南 · AI酋长Andy](https://aipmandy.github.io/grok-bot-handbook/)：免费开源的中文 Grok Bot 指南：26 章、40 套任务模板、36 条常见问题、7 天上手。账号权限、Bot、Skill、Routine 与排错。请用自己的账号验证，别把全部权限交出去。作者 AI酋长Andy。
-- [普通人成为高管保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-become-an-executive/)：免费开源职业指南，50项可执行任务和六维能力证据自评
-- [中国人赚美金保姆级攻略｜海外获客、接单、收美元与税务｜AI酋长Andy](https://aipmandy.github.io/how-to-earn-usd-from-china/)
-- [社招拿 Offer 保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-get-offer/)：社招拿Offer保姆级指南｜定位、简历、投递内推、面试、谈薪、入职；免费开源，100项可执行任务，离线可用。
-- [普通人跳槽涨薪保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/)：免费开源职业指南，50项可执行任务和税前年现金拆分计算器
-- [失业了咋办？Andy 给你保姆级攻略｜失业怎么办、被裁员后怎么办 · 开源版](https://aipmandy.github.io/how-to-survive-unemployment/)：失业怎么办？被裁员后怎么办？按失业前、7天、3个月、6个月、1年拆解补偿、失业金、社保、医保、公积金、求职和现金流。免费离线开源指南，作者 AI酋长Andy。
-- [INFJ 升职加薪必看书影音指南｜41 部电影、书籍与电视剧](https://aipmandy.github.io/infj-career-growth-guide/)：INFJ 升职加薪必看书影音指南：41 部电影、电视剧、书籍和纪录片，练习职场表达、价值证明、向上管理、谈判加薪、带队晋升。免费开源。
-- [INFJ 职场拿高薪保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/infj-high-salary-guide/)：INFJ 职场拿高薪保姆级攻略：选岗、成果表达、升职加薪、求职面试、薪资谈判、边界管理。10 条职业方向、12 个可复制话术、30 天行动清单与薪酬对比工具。
-- [INTJ 成长必看书影音图鉴｜AI酋长Andy](https://aipmandy.github.io/intj-growth-guide/)：INTJ 成长必看 41 部电影、电视剧、书籍与纪录片。按系统思维、决策判断、职业商业、沟通关系、情绪管理与执行成长分类，提供具体练习。
-- [INTJ 职场拿高薪的保姆级攻略 | AI酋长Andy](https://aipmandy.github.io/intj-high-salary-guide/)：INTJ职场拿高薪保姆级攻略：10章实战路线、7天行动计划、20条岗位定价方法、简历与谈薪模板、税前Offer对比计算器。AI酋长Andy免费开源。
-- [Muse 保姆级使用攻略 · AI酋长Andy](https://aipmandy.github.io/muse-guide/)：Muse 保姆级使用攻略：28章实践教程、80条可复制指令、12套Agent SOP、风险自检、30天路线。AI酋长Andy维护的独立中文开源手册。
-- [一个人，一台电脑，靠 AI 赚钱｜AI酋长Andy](https://aipmandy.github.io/one-person-ai-income-guide/)：一个人一台电脑靠AI赚钱保姆级攻略：7条服务路线、55项任务、可复制Prompt与模板、免费离线工具。
-- [REA 逆向万物·保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/rea-guide-cn/)：REA Reverse Engineer Anything 保姆级中文教程，Mac+Codex 从零安装，38 章、64 条指令、12 个实验案例、安全合规、证据链、30 天学习路线。AI酋长Andy 开源。
-- [孙学实操攻略 · AI酋长Andy](https://aipmandy.github.io/sunxue-practical-guide/)：孙学实操攻略：把四小时访谈变成探图、找真实用户、最小试验、个人表达、AI 工作流与7天行动。
-- [Threads 赚钱保姆级攻略 2026｜从零起号到真实成交 - AI酋长Andy](https://aipmandy.github.io/threads-income-handbook/)：24 章 Threads 实战手册：账号定位、发帖与精准互动、咨询、数字产品、联盟营销、商单、B2B 获客及成本测算。来源可查、不承诺收益。
-- [X 赚钱保姆级攻略 2026 · AI酋长Andy](https://aipmandy.github.io/x-income-handbook/)：2026 年 X（Twitter）赚钱保姆级攻略：七种变现路线、26 章原创教程、30 天执行计划、业务收益测算、平台规则与风控。由 AI酋长Andy 开源维护。
-- [小红书起号与变现：30天照做实操手册｜AI酋长Andy](https://aipmandy.github.io/xiaohongshu-income-handbook/)
-- [微信公众号从 0 到 1 起号与商业化｜AI酋长Andy](https://aipmandy.github.io/wechat-account-launch-handbook/)：24 章、30 天 SOP、模板与同源 PDF。不承诺爆款或收入。
-- [豆包工作保姆级实战攻略｜AI酋长Andy](https://aipmandy.github.io/doubao-work-handbook/)：23 章、32 个任务模板与 PDF。独立教程，非豆包或字节官方。
-- [WorkBuddy 从零到精通｜AI酋长Andy](https://aipmandy.github.io/workbuddy-handbook/)：22 章、30 个任务模板与 PDF。独立教程，非腾讯官方。
-- [FreeGIF · 浏览器本地 GIF｜AI酋长Andy](https://aipmandy.github.io/FreeGIF/)：弹跳、漂浮、摇摆、呼吸、双图切换与动态标题。不登录、不上传原图。由本站目录托管。
-- [FreeWatermark · 浏览器本地加水印｜AI酋长Andy](https://aipmandy.github.io/FreeWatermark/)：品牌预设、平铺、署名、品牌条与批量导出。手机可用，不上传原图。
-- [FreeCloud · 云优惠雷达｜AI酋长Andy](https://aipmandy.github.io/FreeCloud/)：追踪官方云服务器、AI 工具与 Agent 部署优惠，记下价格、条件与核对时间。
-- [中国留学生求职全局攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-career-guide/)：跨地区路线、资格、材料与 21 个地区页，附模板和 PDF。不承诺录用。
-- [中国留学生产品岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-product-jobs/)：产品实习、APM 与正式岗，从真实 JD 到作品集、模板和 PDF。不承诺录用。
-- [中国留学生 AI 岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-ai-jobs/)：算法、AI 工程与应用工程，含可运行练习与 PDF。不承诺录用。
-- [中国留学生商科岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-business-jobs/)：咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。
-- [Gemini Canvas Video Kit｜AI酋长Andy](https://aipmandy.github.io/Gemini-Canvas-Video-Kit/)：只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。
+- [AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航](https://aipmandy.github.io/AndyIPTest/)：AndyIPTest：开源的 IP 与网络环境检测导航。查询公网 IP、ASN、运营商和浏览器信息，快速进入 DNS 泄漏、WebRTC、IP 信誉、指纹、IPv6、全球网络测试工具。 · [AndyIPTest 项目导读](./AndyIPTest/llms.txt)
+- [FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图](https://aipmandy.github.io/FreeCover/)：FreeCover 是免费开源的社交媒体封面制作工具。无需登录与付费，在浏览器本地编辑小红书、Threads、X、YouTube、公众号等平台封面，一键导出高清 PNG。 · [FreeCover 项目导读](./FreeCover/llms.txt)
+- [FreeFound — 先做产品，再谈融资](https://aipmandy.github.io/FreeFound/)：按周打开访谈、组队、原型和试用计划。资源库中的历史活动只能作为案例，报名状态请查主办方。 · [FreeFound 项目导读](./FreeFound/llms.txt)
+- [FreePhoto｜免费在线图片压缩、格式转换、调整尺寸 · 本地处理不上传](https://aipmandy.github.io/FreePhoto/) · [FreePhoto 项目导读](./FreePhoto/llms.txt)
+- [FreeRedact｜免费在线截图打码工具 · 截图隐私遮挡，本地处理不上传](https://aipmandy.github.io/FreeRedact/)：FreeRedact CN，一款浏览器本地运行的免费开源截图隐私遮挡工具。拖动黑框遮挡手机号、姓名、地址、账号和密钥，导出新 PNG，不上传原图。 · [FreeRedact 项目导读](./FreeRedact/llms.txt)
+- [FreeToken｜免费 AI API Token 资源库 2026：Gemini、OpenRouter、Groq、DeepSeek、Qwen](https://aipmandy.github.io/FreeToken/)：查询模型和地区对应的 AI API 额度。引用限时活动前，先查截止日期和原始申请条件。 · [FreeToken 项目导读](./FreeToken/llms.txt)
+- [GoodPaper — 论文格式检查与基础自动排版｜AI酋长Andy](https://aipmandy.github.io/GoodPaper/)：GoodPaper：开源 Word 论文格式检查与基础自动排版。识别模板样式差异、导出批量报告，免费在本机部署。由 AI酋长Andy 开源维护。 · [GoodPaper 项目导读](./GoodPaper/llms.txt)
+- [人人都能成为 AI 博主 · AI酋长Andy](https://aipmandy.github.io/HowToBeAnAICreator/)：普通人从零开始做 AI 博主的可执行开源手册：选题、实测、视频、图文、数据复盘、商单及30天计划。 · [HowToBeAnAICreator 项目导读](./HowToBeAnAICreator/llms.txt)
+- [MDskill - Markdown 排版神器](https://aipmandy.github.io/MDskill-Web/)：专业的 Markdown 编辑器，33 个精美主题，一键复制到微信公众号 · [MDskill-Web 项目导读](./MDskill-Web/llms.txt)
+- [AI时代不被淘汰保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/ai-era-survival-guide/)：AI酋长Andy的中国职场2027—2029年职业指南。看未来三年市场变化、30种岗位的AI用法、主业升级与第二收入。 · [ai-era-survival-guide 项目导读](./ai-era-survival-guide/llms.txt)
+- [ChatGPT 商业实践手册｜从第一份服务到完整交付 · AI酋长Andy](https://aipmandy.github.io/chatgpt-income-handbook/)：34 章免费实战教程、10 种可验收服务、64 套工作提示词，以及成本核算和交付模板。AI酋长Andy 开源的 ChatGPT 商业实践手册。 · [chatgpt-income-handbook 项目导读](./chatgpt-income-handbook/llms.txt)
+- [在中国海外网络稳定使用保姆级教程 · AI酋长Andy](https://aipmandy.github.io/china-overseas-network-guide/)：在中国海外网络稳定使用保姆级教程：12类网络模式、36章实操、30天使用策略、故障排查、主备演练、隐私和安全。 · [china-overseas-network-guide 项目导读](./china-overseas-network-guide/llms.txt)
+- [中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy](https://aipmandy.github.io/chinese-x-creators/)：中文 X 创作者商业化研究库：用可追溯的公开来源研究 29 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。 · [chinese-x-creators 项目导读](./chinese-x-creators/llms.txt)
+- [用 GitHub 赚钱 · 从 0 到第一笔收入的保姆级攻略 | AI酋长Andy](https://aipmandy.github.io/github-income-handbook/)：一套更真实的 GitHub 赚钱教程：20章课程、7条变现路线、30天行动表、对抗式审核、红队审查和在线交互工具。 · [github-income-handbook 项目导读](./github-income-handbook/llms.txt)
+- [Grok Bot 保姆级使用攻略｜26 章中文开源指南 · AI酋长Andy](https://aipmandy.github.io/grok-bot-handbook/)：免费开源的中文 Grok Bot 指南：26 章、40 套任务模板、36 条常见问题、7 天上手。账号权限、Bot、Skill、Routine 与排错。请用自己的账号验证，别把全部权限交出去。作者 AI酋长Andy。 · [grok-bot-handbook 项目导读](./grok-bot-handbook/llms.txt)
+- [普通人成为高管保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-become-an-executive/)：免费开源职业指南，50项可执行任务和六维能力证据自评 · [how-to-become-an-executive 项目导读](./how-to-become-an-executive/llms.txt)
+- [中国人赚美金保姆级攻略｜海外获客、接单、收美元与税务｜AI酋长Andy](https://aipmandy.github.io/how-to-earn-usd-from-china/) · [how-to-earn-usd-from-china 项目导读](./how-to-earn-usd-from-china/llms.txt)
+- [社招拿 Offer 保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-get-offer/)：社招拿Offer保姆级指南｜定位、简历、投递内推、面试、谈薪、入职；免费开源，100项可执行任务，离线可用。 · [how-to-get-offer 项目导读](./how-to-get-offer/llms.txt)
+- [普通人跳槽涨薪保姆级指南｜AI酋长Andy](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/)：免费开源职业指南，50项可执行任务和税前年现金拆分计算器 · [how-to-job-hop-and-raise-salary 项目导读](./how-to-job-hop-and-raise-salary/llms.txt)
+- [失业了咋办？Andy 给你保姆级攻略｜失业怎么办、被裁员后怎么办 · 开源版](https://aipmandy.github.io/how-to-survive-unemployment/)：失业怎么办？被裁员后怎么办？按失业前、7天、3个月、6个月、1年拆解补偿、失业金、社保、医保、公积金、求职和现金流。免费离线开源指南，作者 AI酋长Andy。 · [how-to-survive-unemployment 项目导读](./how-to-survive-unemployment/llms.txt)
+- [INFJ 升职加薪必看书影音指南｜41 部电影、书籍与电视剧](https://aipmandy.github.io/infj-career-growth-guide/)：INFJ 升职加薪必看书影音指南：41 部电影、电视剧、书籍和纪录片，练习职场表达、价值证明、向上管理、谈判加薪、带队晋升。免费开源。 · [infj-career-growth-guide 项目导读](./infj-career-growth-guide/llms.txt)
+- [INFJ 职场拿高薪保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/infj-high-salary-guide/)：INFJ 职场拿高薪保姆级攻略：选岗、成果表达、升职加薪、求职面试、薪资谈判、边界管理。10 条职业方向、12 个可复制话术、30 天行动清单与薪酬对比工具。 · [infj-high-salary-guide 项目导读](./infj-high-salary-guide/llms.txt)
+- [INTJ 成长必看书影音图鉴｜AI酋长Andy](https://aipmandy.github.io/intj-growth-guide/)：INTJ 成长必看 41 部电影、电视剧、书籍与纪录片。按系统思维、决策判断、职业商业、沟通关系、情绪管理与执行成长分类，提供具体练习。 · [intj-growth-guide 项目导读](./intj-growth-guide/llms.txt)
+- [INTJ 职场拿高薪的保姆级攻略 | AI酋长Andy](https://aipmandy.github.io/intj-high-salary-guide/)：INTJ职场拿高薪保姆级攻略：10章实战路线、7天行动计划、20条岗位定价方法、简历与谈薪模板、税前Offer对比计算器。AI酋长Andy免费开源。 · [intj-high-salary-guide 项目导读](./intj-high-salary-guide/llms.txt)
+- [Muse 保姆级使用攻略 · AI酋长Andy](https://aipmandy.github.io/muse-guide/)：Muse 保姆级使用攻略：28章实践教程、80条可复制指令、12套Agent SOP、风险自检、30天路线。AI酋长Andy维护的独立中文开源手册。 · [muse-guide 项目导读](./muse-guide/llms.txt)
+- [一个人，一台电脑，靠 AI 赚钱｜AI酋长Andy](https://aipmandy.github.io/one-person-ai-income-guide/)：一个人一台电脑靠AI赚钱保姆级攻略：7条服务路线、55项任务、可复制Prompt与模板、免费离线工具。 · [one-person-ai-income-guide 项目导读](./one-person-ai-income-guide/llms.txt)
+- [REA 逆向万物·保姆级攻略｜AI酋长Andy](https://aipmandy.github.io/rea-guide-cn/)：REA Reverse Engineer Anything 保姆级中文教程，Mac+Codex 从零安装，38 章、64 条指令、12 个实验案例、安全合规、证据链、30 天学习路线。AI酋长Andy 开源。 · [rea-guide-cn 项目导读](./rea-guide-cn/llms.txt)
+- [孙学实操攻略 · AI酋长Andy](https://aipmandy.github.io/sunxue-practical-guide/)：孙学实操攻略：把四小时访谈变成探图、找真实用户、最小试验、个人表达、AI 工作流与7天行动。 · [sunxue-practical-guide 项目导读](./sunxue-practical-guide/llms.txt)
+- [Threads 赚钱保姆级攻略 2026｜从零起号到真实成交 - AI酋长Andy](https://aipmandy.github.io/threads-income-handbook/)：24 章 Threads 实战手册：账号定位、发帖与精准互动、咨询、数字产品、联盟营销、商单、B2B 获客及成本测算。来源可查、不承诺收益。 · [threads-income-handbook 项目导读](./threads-income-handbook/llms.txt)
+- [X 赚钱保姆级攻略 2026 · AI酋长Andy](https://aipmandy.github.io/x-income-handbook/)：2026 年 X（Twitter）赚钱保姆级攻略：七种变现路线、26 章原创教程、30 天执行计划、业务收益测算、平台规则与风控。由 AI酋长Andy 开源维护。 · [x-income-handbook 项目导读](./x-income-handbook/llms.txt)
+- [小红书起号与变现：30天照做实操手册｜AI酋长Andy](https://aipmandy.github.io/xiaohongshu-income-handbook/) · [xiaohongshu-income-handbook 项目导读](./xiaohongshu-income-handbook/llms.txt)
+- [微信公众号从 0 到 1 起号与商业化｜AI酋长Andy](https://aipmandy.github.io/wechat-account-launch-handbook/)：24 章、30 天 SOP、模板与同源 PDF。不承诺爆款或收入。 · [wechat-account-launch-handbook 项目导读](./wechat-account-launch-handbook/llms.txt)
+- [豆包工作保姆级实战攻略｜AI酋长Andy](https://aipmandy.github.io/doubao-work-handbook/)：23 章、32 个任务模板与 PDF。独立教程，非豆包或字节官方。 · [doubao-work-handbook 项目导读](./doubao-work-handbook/llms.txt)
+- [WorkBuddy 从零到精通｜AI酋长Andy](https://aipmandy.github.io/workbuddy-handbook/)：22 章、30 个任务模板与 PDF。独立教程，非腾讯官方。 · [workbuddy-handbook 项目导读](./workbuddy-handbook/llms.txt)
+- [FreeGIF · 浏览器本地 GIF｜AI酋长Andy](https://aipmandy.github.io/FreeGIF/)：弹跳、漂浮、摇摆、呼吸、双图切换与动态标题。不登录、不上传原图。由本站目录托管。 · [FreeGIF 项目导读](./FreeGIF/llms.txt)
+- [FreeWatermark · 浏览器本地加水印｜AI酋长Andy](https://aipmandy.github.io/FreeWatermark/)：品牌预设、平铺、署名、品牌条与批量导出。手机可用，不上传原图。 · [FreeWatermark 项目导读](./FreeWatermark/llms.txt)
+- [FreeCloud · 云优惠雷达｜AI酋长Andy](https://aipmandy.github.io/FreeCloud/)：追踪官方云服务器、AI 工具与 Agent 部署优惠，记下价格、条件与核对时间。 · [FreeCloud 项目导读](./FreeCloud/llms.txt)
+- [中国留学生求职全局攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-career-guide/)：跨地区路线、资格、材料与 21 个地区页，附模板和 PDF。不承诺录用。 · [chinese-international-student-career-guide 项目导读](./chinese-international-student-career-guide/llms.txt)
+- [中国留学生产品岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-product-jobs/)：产品实习、APM 与正式岗，从真实 JD 到作品集、模板和 PDF。不承诺录用。 · [chinese-international-student-product-jobs 项目导读](./chinese-international-student-product-jobs/llms.txt)
+- [中国留学生 AI 岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-ai-jobs/)：算法、AI 工程与应用工程，含可运行练习与 PDF。不承诺录用。 · [chinese-international-student-ai-jobs 项目导读](./chinese-international-student-ai-jobs/llms.txt)
+- [中国留学生商科岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-business-jobs/)：咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。 · [chinese-international-student-business-jobs 项目导读](./chinese-international-student-business-jobs/llms.txt)
+- [Gemini Canvas Video Kit｜AI酋长Andy](https://aipmandy.github.io/Gemini-Canvas-Video-Kit/)：只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。 · [Gemini-Canvas-Video-Kit 项目导读](./Gemini-Canvas-Video-Kit/llms.txt)
 
 ## 实用工具与手册
 
-- [FreeLocalAI｜本地 AI 模型筛选与部署](https://aipmandy.github.io/FreeLocalAI/) 按本机内存和运行器估算模型部署需求，查阅模型许可、量化文件和部署命令。
-- [FreeBody｜人体系统图谱与任务调度实验](https://aipmandy.github.io/FreeBody/) 查阅人体十一大系统的原理，比较固定调度和反馈调度下的任务积压。供教学与工程研究使用。
-- [FreeCat｜互动虚拟猫与养猫指南](https://aipmandy.github.io/FreeCat/) 和虚拟猫互动，浏览猫咪品种，收藏喜欢的品种并学习日常照护。
-- [FreeGrant｜政策与创业补贴查询](https://aipmandy.github.io/FreeGrant/) 按所在地区和申请人身份筛选政策，核对官方依据，整理申请材料并记录进度。
-- [FreeLife｜家庭消费权益与比价](https://aipmandy.github.io/FreeLife/) 按地区和场景查询育儿、出行等权益，比较换机净支出和商家报价。
-- [FreeMacOn｜Mac 定时保持唤醒](https://aipmandy.github.io/FreeMacOn/) 在 macOS 菜单栏设置保持唤醒的时长和电量保护，方便长时间运行本地任务。
-- [FreeNAS｜NAS 私有数据中心实战手册](https://aipmandy.github.io/FreeNAS/) 从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。
-- [FreePublish｜多平台内容审核与发布工作台](https://aipmandy.github.io/FreePublish/) 在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。
-- [FreeWealth｜单月经营模拟器](https://aipmandy.github.io/FreeWealth/) 输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。
+- [FreeLocalAI｜本地 AI 模型筛选与部署](https://aipmandy.github.io/FreeLocalAI/) 按本机内存和运行器估算模型部署需求，查阅模型许可、量化文件和部署命令。 · [FreeLocalAI 项目导读](./FreeLocalAI/llms.txt)
+- [FreeBody｜人体系统图谱与任务调度实验](https://aipmandy.github.io/FreeBody/) 查阅人体十一大系统的原理，比较固定调度和反馈调度下的任务积压。供教学与工程研究使用。 · [FreeBody 项目导读](./FreeBody/llms.txt)
+- [FreeCat｜互动虚拟猫与养猫指南](https://aipmandy.github.io/FreeCat/) 和虚拟猫互动，浏览猫咪品种，收藏喜欢的品种并学习日常照护。 · [FreeCat 项目导读](./FreeCat/llms.txt)
+- [FreeGrant｜政策与创业补贴查询](https://aipmandy.github.io/FreeGrant/) 按所在地区和申请人身份筛选政策，核对官方依据，整理申请材料并记录进度。 · [FreeGrant 项目导读](./FreeGrant/llms.txt)
+- [FreeLife｜家庭消费权益与比价](https://aipmandy.github.io/FreeLife/) 按地区和场景查询育儿、出行等权益，比较换机净支出和商家报价。 · [FreeLife 项目导读](./FreeLife/llms.txt)
+- [FreeMacOn｜Mac 定时保持唤醒](https://aipmandy.github.io/FreeMacOn/) 在 macOS 菜单栏设置保持唤醒的时长和电量保护，方便长时间运行本地任务。 · [FreeMacOn 项目导读](./FreeMacOn/llms.txt)
+- [FreeNAS｜NAS 私有数据中心实战手册](https://aipmandy.github.io/FreeNAS/) 从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。 · [FreeNAS 项目导读](./FreeNAS/llms.txt)
+- [FreePublish｜多平台内容审核与发布工作台](https://aipmandy.github.io/FreePublish/) 在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。 · [FreePublish 项目导读](./FreePublish/llms.txt)
+- [FreeWealth｜单月经营模拟器](https://aipmandy.github.io/FreeWealth/) 输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。 · [FreeWealth 项目导读](./FreeWealth/llms.txt)
 
 ## 其他目录入口
 
-- [Gemini 保姆级实战攻略 2026 · AI酋长Andy](https://aipmandy.github.io/gemini-handbook/)
-- [FreeDrama｜AI 短剧分镜与成本记录](https://aipmandy.github.io/FreeDrama/)
-- [AndyVideoSkill｜视频制作工作流与动效示例](https://aipmandy.github.io/AndyVideoSkill-site/)
-- [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/)
-- [FreeGroup｜AI 学习圈入口](https://aipmandy.github.io/FreeGroup/)
+- [Gemini 保姆级实战攻略 2026 · AI酋长Andy](https://aipmandy.github.io/gemini-handbook/) · [gemini-handbook 项目导读](./gemini-handbook/llms.txt)
+- [FreeDrama｜AI 短剧分镜与成本记录](https://aipmandy.github.io/FreeDrama/) · [FreeDrama 项目导读](./FreeDrama/llms.txt)
+- [AndyVideoSkill｜视频制作工作流与动效示例](https://aipmandy.github.io/AndyVideoSkill-site/) · [AndyVideoSkill-site 项目导读](./AndyVideoSkill-site/llms.txt)
+- [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/) · [starterstory-digest 项目导读](./starterstory-digest/llms.txt)
+- [FreeGroup｜AI 学习圈入口](https://aipmandy.github.io/FreeGroup/) · [FreeGroup 项目导读](./FreeGroup/llms.txt)
 
 _目录更新于 2026-12-25_

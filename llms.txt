@@ -4,6 +4,7 @@
 
 - [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：59 个项目，可本地搜索、按领域筛选及导出 TXT。
 - [可点击的同源导航 PDF](https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf)：由门户 index.html 的 JSON-LD ItemList 自动生成。仅导航快照，不代表已核验每个项目最新可用性。
+- [按项目查使用方法与来源](https://aipmandy.github.io/llms-full.txt)：58 份项目导读。可搜索项目名，再看同一行的导读链接。
 - 作者：AI酋长Andy · 星觉科技；目录更新时间 2026-12-25。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
 
 > AI酋长Andy 在 GitHub Pages 上的开源手册与免费工具总目录。个人官网是 https://metaver.vip/，本页只做索引。
