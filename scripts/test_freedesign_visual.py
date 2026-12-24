@@ -23,7 +23,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (320, 360, 390, 1280):
         for theme in ("light", "dark"):
-            ctx = browser.new_context(viewport={"width":width,"height":900}, color_scheme=theme, reduced_motion="reduce")
+            ctx = browser.new_context(locale="zh-CN", viewport={"width":width,"height":900}, color_scheme=theme, reduced_motion="reduce")
             page = ctx.new_page()
             if before.exists():
                 page.goto(before.as_uri())
@@ -73,6 +73,17 @@ with sync_playwright() as p:
             assert not errors, errors
             ctx.close()
             print(f"PASS {width}px {theme}: gallery, hero category shortcut, dialog, favorites, keyboard, reduced motion, overflow")
+    # Confirm English deep links open the same catalog item on a fresh visit.
+    ctx = browser.new_context(locale="en-US")
+    page = ctx.new_page()
+    for item in catalog:
+        page.goto(f"{src.as_uri()}#ref-{item['id']}")
+        expect(page.locator("#detail")).to_be_visible()
+        expect(page.locator("#dname")).to_have_text(item["name"])
+        page.locator("#close").click()
+        page.wait_for_function("!location.hash")
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    ctx.close()
     ctx = browser.new_context(java_script_enabled=False)
     page = ctx.new_page()
     page.goto(src.as_uri())
