@@ -1,0 +1,76 @@
+# FreeDesign · 设计灵感索引
+
+> 先确定要解决的设计问题，再从 9 个分类的 37 个资源里选参考。每个链接都指向 FreeDesign 里对应的资源卡，卡片提供来源与用途。
+
+- [浏览全部设计资源](https://aipmandy.github.io/inspiration/)：搜索名称、场景或授权说明。关闭 JavaScript 时可直接浏览静态目录。
+- [图片加载时怎样避免按钮移位](https://aipmandy.github.io/inspiration/#layout-stability)：对比预留图片空间前后的布局变化。
+
+## 从一个具体问题开始
+
+设计手机注册页时，先用 Page Flows 看注册步骤，用 Mobbin 看每屏摆放的字段，再用 WebAIM 检查文字与背景的对比度。打开资源卡，填入自己的项目场景，就能得到一段可复制的设计提示词。把原案例里的品牌和文案换成自己的内容，再对照手机屏幕检查表单是否清楚。
+
+资源链接指向第三方。浏览案例和在项目里使用图片、字体或组件所需的授权可能不同，请到原站核对具体条款。
+
+## 方向
+
+- [Behance](https://aipmandy.github.io/inspiration/#ref-01-1)：完整品牌项目的视觉统一性。
+- [Dribbble](https://aipmandy.github.io/inspiration/#ref-01-2)：局部界面、构图和细节。
+- [Designspiration](https://aipmandy.github.io/inspiration/#ref-01-3)：按颜色与风格寻找灵感。
+- [Are.na](https://aipmandy.github.io/inspiration/#ref-01-4)：跨媒介主题和研究板。
+
+## 网页
+
+- [Awwwards](https://aipmandy.github.io/inspiration/#ref-02-1)：实验性网站与高完成度交互。
+- [Siteinspire](https://aipmandy.github.io/inspiration/#ref-02-2)：按风格和类型筛选网站。
+- [Land-book](https://aipmandy.github.io/inspiration/#ref-02-3)：落地页与页面段落。
+- [Lapa Ninja](https://aipmandy.github.io/inspiration/#ref-02-4)：营销页面结构和转化。
+- [One Page Love](https://aipmandy.github.io/inspiration/#ref-02-5)：单页网站的叙事。
+
+## 产品 UI
+
+- [Mobbin](https://aipmandy.github.io/inspiration/#ref-03-1)：真实产品界面与用户流程。
+- [Refero](https://aipmandy.github.io/inspiration/#ref-03-2)：产品页面与组件参考。
+- [Page Flows](https://aipmandy.github.io/inspiration/#ref-03-3)：完整操作流程。
+- [Figma Community](https://aipmandy.github.io/inspiration/#ref-03-4)：设计文件和 UI Kit。
+
+## 品牌
+
+- [Brand New](https://aipmandy.github.io/inspiration/#ref-04-1)：品牌识别与改版。
+- [It's Nice That](https://aipmandy.github.io/inspiration/#ref-04-2)：平面、插画与创意。
+- [BP&O](https://aipmandy.github.io/inspiration/#ref-04-3)：品牌识别与包装。
+- [Packaging of the World](https://aipmandy.github.io/inspiration/#ref-04-4)：包装和产品视觉。
+
+## 字体
+
+- [Fonts In Use](https://aipmandy.github.io/inspiration/#ref-05-1)：真实项目的字体使用。
+- [Typewolf](https://aipmandy.github.io/inspiration/#ref-05-2)：字体搭配与趋势。
+- [Fontshare](https://aipmandy.github.io/inspiration/#ref-05-3)：字体选择与风格。
+- [Google Fonts](https://aipmandy.github.io/inspiration/#ref-05-4)：字体预览和组合。
+
+## 配色
+
+- [Coolors](https://aipmandy.github.io/inspiration/#ref-06-1)：快速比较配色。
+- [Adobe Color](https://aipmandy.github.io/inspiration/#ref-06-2)：色轮与主题实验。
+- [Realtime Colors](https://aipmandy.github.io/inspiration/#ref-06-3)：把颜色放进实际 UI。
+- [WebAIM](https://aipmandy.github.io/inspiration/#ref-06-4)：文字与背景对比度。
+
+## 动效
+
+- [Motionographer](https://aipmandy.github.io/inspiration/#ref-07-1)：动态设计与广告。
+- [Art of the Title](https://aipmandy.github.io/inspiration/#ref-07-2)：片头与视觉叙事。
+- [Vimeo Staff Picks](https://aipmandy.github.io/inspiration/#ref-07-3)：精选短片与影像。
+- [LottieFiles](https://aipmandy.github.io/inspiration/#ref-07-4)：轻量 UI 动效。
+
+## 3D / 插画
+
+- [ArtStation](https://aipmandy.github.io/inspiration/#ref-08-1)：概念设计与 3D。
+- [Sketchfab](https://aipmandy.github.io/inspiration/#ref-08-2)：交互式 3D 结构。
+- [Poly Haven](https://aipmandy.github.io/inspiration/#ref-08-3)：材质、光照和场景。
+- [Spline](https://aipmandy.github.io/inspiration/#ref-08-4)：3D 网页视觉表达。
+
+## 组件
+
+- [Penpot](https://aipmandy.github.io/inspiration/#ref-09-1)：开源设计协作与原型。
+- [Figma](https://aipmandy.github.io/inspiration/#ref-09-2)：原型和组件协作。
+- [shadcn/ui](https://aipmandy.github.io/inspiration/#ref-09-3)：可组合 UI 组件。
+- [Magic UI](https://aipmandy.github.io/inspiration/#ref-09-4)：细节动效和组件。

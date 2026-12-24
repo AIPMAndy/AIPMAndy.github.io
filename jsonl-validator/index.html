@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0e1115">
   <title>FreeJSONL · JSONL 逐行校验与无损转换</title>
   <meta name="description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="转换示例与错行排查">
   <link rel="canonical" href="https://aipmandy.github.io/jsonl-validator/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Andy">
@@ -85,6 +86,7 @@
   </div>
   <section id="guide">
     <h2 data-en="Field notes">使用说明</h2>
+      <a href="./llms.txt" data-en="Conversion and debugging examples (Chinese) ↗">转换示例与错行排查 ↗</a>
     <div>
       <details><summary data-en="Which files can I check?">可以校验哪些文件？</summary>
         <p data-en="JSON Lines (NDJSON) contains one JSON value per line. Use UTF-8, with no blank lines or byte order mark. A single final newline is fine. Files and pasted data stay in this tab, with a 5 MiB limit.">JSON Lines（NDJSON）要求每行有一个完整的 JSON 值。请使用 UTF-8 编码，去掉空行和字节顺序标记（BOM）。末尾允许一个换行。文件或粘贴的内容上限为 5 MiB，只在当前页面处理。</p>
