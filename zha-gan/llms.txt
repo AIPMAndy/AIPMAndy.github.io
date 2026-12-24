@@ -1,0 +1,11 @@
+# 榨干系列
+
+> [AI酋长 Andy 的五篇工具使用笔记](https://aipmandy.github.io/zha-gan/)，原文发表于 2026 年 11 月 28 日至 12 月 1 日。文中的价格、赠送额度和领取条件仅反映作者写作时的情况，实际权益以服务商当前说明为准。
+
+## 按任务阅读
+
+- [如何榨干 GPT Pro 会员？](https://aipmandy.github.io/zha-gan/#a1) 了解作者怎样安排 Codex 编程任务和查看 API 额度。
+- [如何榨干 Claude Pro 会员？](https://aipmandy.github.io/zha-gan/#a2) 查阅 Claude Code、Cowork 和云端定时任务的使用场景。
+- [如何榨干 Muse？](https://aipmandy.github.io/zha-gan/#a3) 从视频生成入手，了解怎样在云电脑上用 FFmpeg 拼接和裁剪片段。
+- [如何榨干 Google AI Ultra？](https://aipmandy.github.io/zha-gan/#a4) 了解作者怎样用 Compute Engine 部署应用、用 Colab 运行 GPU 任务。
+- [如何榨干 Obsidian？](https://aipmandy.github.io/zha-gan/#a5) 用 Markdown 整理本地笔记，按收集、加工、归档的步骤建立知识库。
