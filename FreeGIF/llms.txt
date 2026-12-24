@@ -4,7 +4,14 @@
 
 Make a looping GIF from images and text. Scrub through the frames and export locally.
 
-- 网站：https://aipmandy.github.io/FreeGIF/
+## 制作与导出
+
+- [FreeGIF 在线编辑器](https://aipmandy.github.io/FreeGIF/)：可直接用示例小橘子试做。选动作、写标题、拖动时间轴检查画面，生成后在关闭标签页前保存 GIF。
+- [第一次做动图](https://aipmandy.github.io/FreeGIF/#how)：双图切换需要两张图片。支持 PNG、JPEG 和 WebP，每张不超过 18 MB 和 2400 万像素，画面居中裁成正方形。
+- [文件大小与图片处理常见问题](https://aipmandy.github.io/FreeGIF/#faq)：想减小文件，可以试试 240 px、2 秒、8 fps。逐帧绘制与编码均在本地浏览器中完成。
+
+## 项目信息
+
 - 源码：https://github.com/AIPMAndy/FreeGIF
 - 作者：Andy
 - 个人官网：https://metaver.vip/

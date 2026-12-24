@@ -4,7 +4,7 @@ const browser=await chromium.launch(process.env.PLAYWRIGHT_USE_SYSTEM_CHROME ? {
 const ORIGIN='http://127.0.0.1:8765/FreePublish/';
 try {
   for (const width of [360,390,1280]) {
-    const context=await browser.newContext({viewport:{width,height:844},colorScheme:'light',serviceWorkers:'block'});
+    const context=await browser.newContext({locale:'zh-CN',viewport:{width,height:844},colorScheme:'light',serviceWorkers:'block'});
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',e=>errors.push(String(e)));
@@ -41,13 +41,38 @@ try {
     await page.screenshot({path:'/tmp/freepublish-local-light-'+width+'.png',fullPage:false});
     await context.close();
   }
-  const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark',reducedMotion:'reduce',serviceWorkers:'block'});
+  const context=await browser.newContext({locale:'zh-CN',viewport:{width:390,height:844},colorScheme:'dark',reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   await page.goto(ORIGIN,{waitUntil:'domcontentloaded'});
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgb(13, 21, 32)','dark appearance');
   await page.locator('button[data-view="library"]').click();
   assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length),0,'reduced motion forbids view animation');
   await page.screenshot({path:'/tmp/freepublish-local-dark-reduced-390.png',fullPage:false});
+  // Test the English UI in a fresh context without a saved language preference.
+  const english=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},serviceWorkers:'block'});
+  const en=await english.newPage();
+  await en.goto(ORIGIN,{waitUntil:'domcontentloaded'});
+  await en.locator('h1.page-title').getByText('Publishing desk').waitFor();
+  const guide=en.getByRole('link',{name:'Usage guide',exact:true});
+  await guide.waitFor();
+  assert.equal(await guide.evaluate(a=>a.href),new URL('llms.txt',ORIGIN).href);
+  await en.locator('#language').click();
+  await en.getByRole('link',{name:'使用导读',exact:true}).waitFor();
+  await en.locator('#language').click();
+  await en.locator('button[data-action="new"]').first().click();
+  await en.locator('#post-title').fill('Sample post');
+  await en.locator('#post-source').fill('Local regression text for a sample post.');
+  await en.locator('button[data-action="generate-all"]').click();
+  const variants=()=>en.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('freepublish.v1')).posts[0].variants).sort());
+  assert.deepEqual(await variants(),['bilibili','channels','douyin','xiaohongshu']);
+  for(const platform of ['threads','x']){
+    await en.locator('button[data-action="choose-platform"][data-platform="'+platform+'"]').click();
+    await en.locator('button[data-action="add-platform"]').click();
+  }
+  assert.deepEqual(await variants(),['bilibili','channels','douyin','threads','x','xiaohongshu']);
+  assert.ok(await en.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await english.close();
+  console.log('PASS: English workspace, guide language switch, 4 batch drafts and 2 individual drafts');
   console.log('PASS: 360/390/1280 workflow, focus, receipt retention, no overflow; dark/reduced motion');
   await context.close();
 } finally {

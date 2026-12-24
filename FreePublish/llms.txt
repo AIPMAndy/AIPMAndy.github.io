@@ -1,50 +1,44 @@
 # FreePublish
 
-> 多平台视频发布的安全做法：规则边界、发布前审核、四平台流程、两种模式与失败复盘。文档许可 CC BY-NC 4.0。
+> FreePublish 是在浏览器本地运行的内容审核工作台。用一份主稿为不同平台准备文案，逐条审核、打包素材并记录人工发布的结果。
 
 - 作者：Andy（微信 AIPMAndy），官网 https://metaver.vip/
-- 开源仓库：https://github.com/AIPMAndy/FreePublish
-- 在线地址：https://aipmandy.github.io/FreePublish/
-- 许可：CC BY-NC 4.0
+- [项目许可](https://github.com/AIPMAndy/FreePublish/blob/main/LICENSE) 采用 CC BY-NC 4.0。
 - 工作台语言：中文（zh-CN）、英语（en）
-- 工作台更新：2026-12-12
 
 ## 这是什么
 
-在浏览器内起草并审核小红书、抖音、视频号、哔哩哔哩、Threads 和 X 的平台版本，导出带素材的 ZIP 与日历提醒。正式发布由使用者亲自在官方页面执行。
+支持六个平台。点击「生成四个平台初稿」会为小红书、抖音、视频号和哔哩哔哩创建版本。需要 Threads 或 X 时，在「平台版本」中选中对应标签并单独创建。
 
-FreePublish prepares platform drafts locally. Review each version, export media and record published links. Posting remains manual.
+The batch action creates four drafts for RedNote, Douyin, WeChat Channels and Bilibili. Create Threads and X drafts individually. Review each version and publish it manually.
 
-## 主要页面
+## 使用入口
 
-- [FreePublish · 安全多平台内容审核与发布工作台｜AI 酋长 Andy](https://aipmandy.github.io/FreePublish/)
+- [FreePublish 工作台](https://aipmandy.github.io/FreePublish/) 打开保存在当前浏览器中的工作区。
+- [中文工作台](https://aipmandy.github.io/FreePublish/?lang=zh) 新建内容，填写标题和正文，选择素材和使用权属。
+- [English workspace](https://aipmandy.github.io/FreePublish/?lang=en) Create a post, check each platform draft and export a ZIP. Calendar reminders never publish a post.
 
-## 内容目录
+## 从主稿到发布记录
 
-- 现在已支持
-- 启动（零依赖）
-- 新手 6 步
-- 运行测试
-- 我们借鉴了哪些开源产品
-- 我们不做的事
-- 许可证
-- 正式上线与发布方式
-- 尚未实现的企业级能力
+1. 生成平台版本，分别核对文案、目标账号、素材权属和 AI 或广告标识。预检只提供线索，平台保留最终审核权。
+2. 处理阻断项，确认提示，再逐条人工审核。修改文案或素材后需要重新审核。
+3. 导出 ZIP，核对账号、素材、声明和可见范围，亲自在官方创作页面完成上传和发布。排期和日历提醒不会自动发布。
+4. 把实际作品链接填回工作台。登记时只核对链接域名，请自行确认作品已公开可见。
 
-## 关键事实
+## 备份与恢复
 
-- 名称：FreePublish
-- 类型：本地多平台内容审核工作台
-- 许可：CC BY-NC 4.0
-- 工作台语言：中文、英语
-- 工作台更新：2026-12-12
-- 仓库：https://github.com/AIPMAndy/FreePublish
+主稿和平台版本保存在当前浏览器。JSON 备份不包含原始媒体文件，重新打开页面后需重新选择本地素材。导入前先导出现有内容库，导入会替换当前内容，旧审批和已发布标记不会恢复。
+
+## 项目资料
+
+- [项目说明与使用步骤](https://github.com/AIPMAndy/FreePublish)
+- [发布前审核清单](https://github.com/AIPMAndy/FreePublish/blob/main/02-发布前审核.md)
+- [失败模式与复盘](https://github.com/AIPMAndy/FreePublish/blob/main/05-失败模式库.md)
 
 ## 相关链接
 
 - [公司官网](https://www.a6no1.cn/)
 - [作者官网](https://metaver.vip/)
 - [X @AIPMAndy](https://x.com/AIPMAndy)
-- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [GitHub 主页](https://github.com/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
-- [机器可读摘要](https://aipmandy.github.io/FreePublish/llms.txt)
