@@ -1,0 +1,15 @@
+# FreeProfit
+
+> 免费开源的中文商业机会库，供创业者和独立开发者研究 SaaS 与 AI 产品的收费方式和公开收入记录。
+
+## 使用入口
+
+- [FreeProfit 首页](https://aipmandy.github.io/freeprofit/) 可按产品名或关键词搜索，无需登录。
+- [项目筛选与导出](https://aipmandy.github.io/freeprofit/#directory) 按赛道、收费模式、收入指标和来源类型筛选。收藏保存在当前浏览器，CSV 导出当前筛选结果。
+- [项目与收入来源](https://aipmandy.github.io/freeprofit/#sources) 展开清单可查看各项目采用的指标及来源类型。引用前请核对原文。
+- [数据说明](https://aipmandy.github.io/freeprofit/#method) MRR 表示月经常性收入，ARR 表示年经常性收入，Monthly run rate 采用披露方定义。榜单只比较 MRR。
+- [官方机会线索](https://aipmandy.github.io/freeprofit/#verified-leads) 这些线索未核实收入，不计入收入排行和 CSV。
+
+## 引用边界
+
+请同时注明项目、币种、指标、披露时间和来源。历史快照不能当作当前收入，收入也不能当作利润。检索日期与财务截止日可能不同。FreeProfit 未独立审计项目流水，商业拆解和最小可行产品方案仅供研究验证。
