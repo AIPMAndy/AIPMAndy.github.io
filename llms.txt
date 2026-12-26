@@ -2,10 +2,10 @@
 
 ## 全站导航下载
 
-- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：59 个项目，可本地搜索、按领域筛选及导出 TXT。
+- [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：65 个项目，可本地搜索、按领域筛选及导出 TXT。
 - [可点击的同源导航 PDF](https://aipmandy.github.io/pdf/andy-open-source-catalog.pdf)：由门户 index.html 的 JSON-LD ItemList 自动生成。仅导航快照，不代表已核验每个项目最新可用性。
-- [按项目查使用方法与来源](https://aipmandy.github.io/llms-full.txt)：58 份项目导读。可搜索项目名，再看同一行的导读链接。
-- 作者：AI酋长Andy · 星觉科技；目录更新时间 2026-12-25。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
+- [按项目查使用方法与来源](https://aipmandy.github.io/llms-full.txt)：64 份项目导读。可搜索项目名，再看同一行的导读链接。
+- 作者：AI酋长Andy · 星觉科技；目录更新时间 2026-12-26。微信 AIPMAndy；个人 https://metaver.vip/；公司 https://www.a6no1.cn/。
 
 > AI酋长Andy 在 GitHub Pages 上的开源手册与免费工具总目录。个人官网是 https://metaver.vip/，本页只做索引。
 
@@ -37,7 +37,7 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 
 ## 代表项目 / Key projects
 
-- [IPClaw 专家 Agent 网络](https://metaver.vip/ipclaw)：连接工作 Agent、专家 Agent 与已核验真人专家的网络
+- [IPClaw 专家 Agent 网络](https://metaver.vip/ipclaw)：先按问题查公开方案，或和专家的 AI 分身预聊。需要真人建议时，先看专家档案里的服务范围和费用。
 - [Grok Bot 保姆级中文使用攻略](https://aipmandy.github.io/grok-bot-handbook/)：26 章中文开源指南
 - [失业自救手册（失业了咋办）](https://aipmandy.github.io/how-to-survive-unemployment/)：被裁员后的补偿、社保、求职与现金流开源指南
 - [X 赚钱保姆级攻略](https://aipmandy.github.io/x-income-handbook/)：X（Twitter）变现开源手册
@@ -116,6 +116,12 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [FreeNAS｜NAS 私有数据中心实战手册](https://aipmandy.github.io/FreeNAS/) 从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。
 - [FreePublish｜多平台内容审核与发布工作台](https://aipmandy.github.io/FreePublish/) 在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。
 - [FreeWealth｜单月经营模拟器](https://aipmandy.github.io/FreeWealth/) 输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。
+- [FreeLaunch｜发售测算与 30 天日历](https://aipmandy.github.io/FreeLaunch/) 填入触达人数、成本和交付上限，估算能接多少单、还能剩多少钱，再导出发售计划。
+- [FreeProfit｜开源商业案例库](https://aipmandy.github.io/freeprofit/) 按产品名和收费方式查找案例，核对收入记录的来源和时间，区分公开数字与估算。
+- [FreeAcademia｜科研资助与算力申请目录](https://aipmandy.github.io/FreeAcademia/) 按学生或独立研究者等身份筛选项目，核对申请资格。现金、云算力和 API 额度分别列出。
+- [FreeESP32｜从开发板点灯开始学 ESP32](https://aipmandy.github.io/FreeESP32/) 从接线、编译和烧录入手，配合例程排查问题。编译通过后仍需在开发板上验证。
+- [FreeDesign｜按设计问题找参考](https://aipmandy.github.io/inspiration/) 查找配色、排版和界面参考，按使用场景查看资源卡及原始出处，使用前核对授权。
+- [FreeJSONL｜逐行校验 JSONL 并转成 JSON 数组](https://aipmandy.github.io/jsonl-validator/) 粘贴文本或打开不超过 5 MiB 的 UTF-8 文件，在浏览器中定位格式错误并转换数据。
 
 ## 其他目录入口
 

@@ -2,10 +2,10 @@
   "title": "AI酋长Andy 开源项目与免费工具导航册",
   "type": "portal directory; not a project audit",
   "source": "index.html / schema.org ItemList",
-  "source_last_modified_label": "2026-12-25",
-  "source_sha256": "2e9d53c5eaf2968e8e5de984d9900ee545da49aa72e4e48d54f1fae11543d012",
-  "pdf_sha256": "32f884e256595e4d4626dffb4194dd0d3c2e4ae13e8e1a45a8cf19482eedbe2a",
-  "item_count": 59,
+  "source_last_modified_label": "2026-12-26",
+  "source_sha256": "0ba482b6de0f3a2410f4d068887141f9a987fa3fb4475023f5ba38013d14740d",
+  "pdf_sha256": "5517c99c029953b9bb7c8356ce408d6b7a8f43fd800f791723a3e225797f0814",
+  "item_count": 65,
   "output": "pdf/andy-open-source-catalog.pdf",
   "no_unverified_claims": true
 }
