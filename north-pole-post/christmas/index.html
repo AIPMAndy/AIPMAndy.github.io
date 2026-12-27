@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="referrer" content="no-referrer">
+  <title>North Pole Post | Make a Christmas card</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="postcard.css?v=3">
+  <script defer src="artwork.js"></script>
+  <script defer src="postcard.js?v=3-clean"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="post-mark" aria-hidden="true">✦</span>
+      <span class="brand">North Pole Post</span>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <div class="intro">
+      <h1 id="page-title">Make a Christmas card</h1>
+      <p>Pick a portrait for the stamp and add your own Christmas wish.</p>
+    </div>
+
+    <figure class="preview">
+      <div class="preview-mat">
+        <canvas id="postcard" width="1080" height="1440" role="img"
+          aria-label="Snow Post Christmas card preview">Your card preview appears here.</canvas>
+      </div>
+      <figcaption><span>Snow Post</span><span>1080 × 1440 PNG</span></figcaption>
+    </figure>
+
+    <section class="editor" aria-label="Card editor">
+      <fieldset>
+        <legend>Pick a portrait</legend>
+        <div id="faces" class="face-grid"></div>
+      </fieldset>
+
+      <fieldset class="photo-field">
+        <legend>Or use your own photo</legend>
+        <label class="photo-picker" for="photo-input">
+          <span>Choose a photo</span>
+          <input id="photo-input" type="file" accept="image/*" aria-describedby="photo-privacy">
+        </label>
+        <p id="photo-privacy" class="privacy-note">Your photo stays on this device. Nothing is uploaded.</p>
+        <div id="crop-panel" class="crop-panel" hidden>
+          <div class="crop-frame">
+            <canvas id="crop-preview" width="298" height="298" aria-label="Crop preview"></canvas>
+          </div>
+          <label class="zoom-label" for="crop-zoom">Zoom</label>
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+          <button id="crop-reset" class="button button-secondary" type="button">Reset crop</button>
+          <p class="crop-help" id="crop-help">Drag the photo to position your face inside the stamp. Use the slider to zoom.</p>
+        </div>
+      </fieldset>
+
+      <label class="note-label" for="greeting">Your note</label>
+      <input id="greeting" name="greeting" type="text" maxlength="48" autocomplete="off"
+        value="Sending warm Christmas wishes!">
+
+      <div class="actions">
+        <button id="download" class="button button-primary" type="button" disabled>Download PNG</button>
+        <button id="copy-reply" class="button button-secondary" type="button">Copy reply link</button>
+      </div>
+      <p class="reply-help">The reply link opens a fresh card with the same template.</p>
+      <a id="reply-link" class="reply-link" href="?template=snow-post&amp;round=2">Open as recipient <span aria-hidden="true">↗</span></a>
+      <p id="status" class="status" role="status"></p>
+      <div id="manual-copy" class="manual-copy" hidden>
+        <label for="manual-link">Reply link</label>
+        <input id="manual-link" type="text" readonly>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
