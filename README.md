@@ -27,6 +27,12 @@
 
 <!-- andy-geo:end -->
 
+## 按任务查找
+
+从[任务入口](https://aipmandy.github.io/#tasks)进入。搜索「贺卡 PNG」可找到 [North Pole Post](./north-pole-post/llms.txt)，查 Muse 剪辑的出处可从[榨干系列的来源索引](./zha-gan/llms.txt)跳到第 3 篇。原始文章的发布日期限定了文中权益信息的适用时间。
+
+Agent 可以直接读取首页 JSON-LD 中的 `ItemList.itemListElement`，用名称、说明和网址查找，再打开相应的项目导读。无脚本时可从 HTML 分组浏览。没有结果时请缩短关键词或重置领域筛选。
+
 ## 门户目录与 PDF 出版
 
 根目录 `index.html` 的 **schema.org ItemList** 定义了门户展示的项目和顺序。网页列表按 Free 系列、实战手册、Skill 与 Agent 工具、在线工具分组，并以静态 HTML 列出全部公开仓库，项目导读和 PDF 的入口都按这份清单核对。项目总数见 PDF 版本记录 `pdf/edition.json`。可用 `python scripts/rebuild_portal_catalog.py` 按 GitHub 公开仓库列表重建目录。

@@ -1,5 +1,12 @@
 # AI酋长Andy（AIPMAndy）开源作品与官方信息
 
+## 按任务找入口 / Start with a task
+
+- [按问题找工具](https://aipmandy.github.io/#sites)。输入任务关键词或项目名，如「贺卡 PNG」，读取匹配的标题、用途和公开网址。用空格组合条件，没结果时重置领域、缩短关键词。搜索和 TXT 导出在浏览器中完成。
+- 无需登录或运行脚本。读取首页 JSON-LD 的 `@graph`，选择 `@type=ItemList`，按 `itemListElement` 中的 `name`、`description` 和 `url` 匹配，也可读 `#sites .catalog-list > li`。目录只提供入口，具体能力和限制请查项目原页。
+- [做一张不带年份的贺卡](https://aipmandy.github.io/north-pole-post/?theme=classic)。在浏览器中预览，再由用户选择是否下载 PNG。[输入限制与回赠说明](https://aipmandy.github.io/north-pole-post/llms.txt)
+- [查 Muse 视频剪辑的出处](https://aipmandy.github.io/zha-gan/#a3)。引用段落时保留作者、发表日期和原文链接。旧笔记无法确认当前权益。[五篇来源索引](https://aipmandy.github.io/zha-gan/llms.txt)
+
 ## 全站导航下载
 
 - [全部开源项目与免费工具目录（网页版）](https://aipmandy.github.io/)：166 个公开仓库，静态 HTML 分组列出，可本地搜索、按领域筛选及导出 TXT。
@@ -190,7 +197,7 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [中国留学生商科岗位求职攻略｜AI酋长Andy](https://aipmandy.github.io/chinese-international-student-business-jobs/)：咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。 · [GitHub](https://github.com/AIPMAndy/chinese-international-student-business-jobs)
 - [在中国海外网络稳定使用保姆级教程 · AI酋长Andy](https://aipmandy.github.io/china-overseas-network-guide/)：在中国海外网络稳定使用保姆级教程：12类网络模式、36章实操、30天使用策略、故障排查、主备演练、隐私和安全。 · [GitHub](https://github.com/AIPMAndy/china-overseas-network-guide)
 - [孙学实操攻略 · AI酋长Andy](https://aipmandy.github.io/sunxue-practical-guide/)：孙学实操攻略：把四小时访谈变成探图、找真实用户、最小试验、个人表达、AI 工作流与7天行动。 · [GitHub](https://github.com/AIPMAndy/sunxue-practical-guide)
-- [榨干系列｜5 个 AI 会员的完整用法](https://aipmandy.github.io/zha-gan/)：GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。
+- [榨干系列｜五篇 AI 工具使用笔记与原文出处](https://aipmandy.github.io/zha-gan/)：按任务找 GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的笔记，查编程、视频剪辑、云端计算和本地笔记的案例、原文与发表日期。
 - [豆包工作保姆级实战攻略｜AI酋长Andy](https://aipmandy.github.io/doubao-work-handbook/)：23 章、32 个任务模板与 PDF。独立教程，非豆包或字节官方。 · [GitHub](https://github.com/AIPMAndy/doubao-work-handbook)
 
 ## Skill 与 Agent 工具
@@ -255,7 +262,7 @@ English: AI酋长Andy (AI Chief Andy, handle @AIPMAndy, based in Beijing, China)
 - [FreeProfit｜开源商业案例库](https://aipmandy.github.io/freeprofit/)：按产品名和收费方式查找案例，核对收入记录的来源和时间，区分公开数字与估算。
 - [Gemini Canvas Video Kit｜AI酋长Andy](https://aipmandy.github.io/Gemini-Canvas-Video-Kit/)：只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。 · [GitHub](https://github.com/AIPMAndy/Gemini-Canvas-Video-Kit)
 - [ICE｜互动页面](https://aipmandy.github.io/ice/)：本站托管的互动页面。
-- [North Pole Post｜新年贺卡](https://aipmandy.github.io/north-pole-post/)：在浏览器里制作可分享的新年贺卡。
+- [North Pole Post｜新年贺卡](https://aipmandy.github.io/north-pole-post/)：用头像邮票和祝福制作元旦或不带年份的新年贺卡，本机预览，下载 PNG 或生成空白回赠链接。
 - [Starter Story 生意拆解库｜中文案例检索](https://aipmandy.github.io/starterstory-digest/)：按商业模式和获客方式筛选公开创业案例，查看来源并下载整理结果。 · [GitHub](https://github.com/AIPMAndy/starterstory-digest)
 - [中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy](https://aipmandy.github.io/chinese-x-creators/)：中文 X 创作者商业化研究库：用可追溯的公开来源研究 29 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。 · [GitHub](https://github.com/AIPMAndy/chinese-x-creators)
 

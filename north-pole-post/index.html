@@ -18,7 +18,8 @@
 </script>
 <meta name="theme-color" content="#f8f4ea">
 <title>新岁邮局 · 元旦与新年贺卡 | North Pole Post</title>
-<meta name="description" content="选一枚头像邮票，写下祝福和署名，送一张可以回赠的新年贺卡。照片只在本机处理。">
+<meta name="description" content="无需登录，选头像邮票，写祝福和署名，在本机预览并下载 1080 × 1440 PNG。选「新年通用」可去掉年份。回赠链接只保留款式与轮次。">
+<link rel="alternate" type="text/plain" title="新岁邮局使用说明与输入限制" href="https://aipmandy.github.io/north-pole-post/llms.txt">
 <link rel="canonical" href="https://aipmandy.github.io/north-pole-post/">
 <meta property="og:url" content="https://aipmandy.github.io/north-pole-post/">
 <meta property="og:locale" content="zh_CN">
@@ -129,6 +130,12 @@ fieldset{min-width:0;margin:0;padding:0;border:0}
 #status{color:#345e61;margin:9px 0 0;min-height:23px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 #status[data-fail=true]{color:#ad321f}
 .help{font-size:12px;color:#626a69;line-height:1.65;margin:5px 0 0}
+#guide{font-size:14px;line-height:1.75;color:#43565c}
+#guide p{margin:10px 0 0}
+#guide strong{color:var(--ink);font-weight:600}
+#guide a{color:#155c68;text-underline-offset:3px}
+#guide .guide-links{display:flex;flex-wrap:wrap;column-gap:18px}
+#guide .guide-links a{display:inline-flex;align-items:center;min-height:42px}
 .details{margin-top:15px;padding-top:14px;border-top:1px solid #d8d4c8}
 .details summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:4px 0;gap:10px;min-height:38px;font-size:14px;font-weight:550;color:#445760;list-style:none}
 .details summary::-webkit-details-marker{display:none}
@@ -167,7 +174,45 @@ main{display:flex;flex-direction:column;min-height:0}
 #reply-address:focus{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "新岁邮局 · 元旦与新年贺卡 | North Pole Post", "description": "从一枚头像邮票开始，把祝福寄给惦记的人。收到贺卡，也能动手回赠一张。", "url": "https://aipmandy.github.io/north-pole-post/", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "AI酋长Andy", "url": "https://metaver.vip/"}, "publisher": {"@type": "Organization", "name": "星觉科技", "url": "https://www.a6no1.cn/"}}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "新岁邮局 · 元旦与新年贺卡 | North Pole Post",
+  "description": "无需登录，选头像邮票，写祝福和署名，在本机预览并下载 1080 × 1440 PNG。选「新年通用」可去掉年份。回赠链接只保留款式与轮次。",
+  "url": "https://aipmandy.github.io/north-pole-post/",
+  "inLanguage": "zh-Hans",
+  "author": {
+    "@type": "Person",
+    "name": "AI酋长Andy",
+    "url": "https://metaver.vip/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "星觉科技",
+    "url": "https://www.a6no1.cn/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "新岁邮局 · North Pole Post",
+    "url": "https://aipmandy.github.io/north-pole-post/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "JavaScript, Canvas",
+    "inLanguage": "zh-Hans",
+    "featureList": [
+      "元旦贺卡可选 1000 至 9999 年",
+      "新年通用款不显示年份",
+      "祝福最多 180 字，署名最多 20 字",
+      "本机预览并下载 1080 × 1440 PNG",
+      "生成空白回赠链接"
+    ]
+  }
+}</script>
+<noscript><style>
+main{display:block;min-height:0}
+.stage,.editor> :not(h1,#intro,#guide,noscript),#guide .sample{display:none}
+.editor{margin:0 auto}
+</style></noscript>
 </head>
 <body>
 <main>
@@ -221,7 +266,15 @@ main{display:flex;flex-direction:column;min-height:0}
 <div class="action-group"><button id="copy-reply" type="button" class="minor">复制分享文案</button><button id="reply-link" type="button" class="minor">预览回赠</button><button id="reply-page" class="minor" type="button">下载回赠页</button></div>
 <div id="reply-actions"><button id="copy-address" type="button" class="minor">复制回赠链接</button>
 <input id="reply-address" aria-label="回赠链接" readonly type="text" spellcheck="false"></div>
-<p class="help">把下载的 PNG 和回赠链接一起发给朋友。链接只带款式、年份和轮次，朋友打开就能从空白卡开始。照片与祝福只留在你的设备上。</p>
+<p class="help">把下载的 PNG 和回赠链接一起发给朋友。链接只带款式、年份和轮次，朋友打开就能从空白卡开始。分享文案会带上祝福和署名，发送前请检查。</p>
+</details>
+<noscript><p>预览和下载贺卡需要启用 JavaScript，并使用支持画布的浏览器。下方可以直接阅读制作说明。</p></noscript>
+<details id="guide" class="details">
+<summary>怎么去掉年份？回赠会带上照片吗？</summary>
+<p><strong>只想写「新年快乐」？</strong> 选「新年通用」，卡片就不显示年份。选「元旦贺卡」时，年份要填 1000 至 9999 的四位数，填错后先更正再下载。</p>
+<p><strong>制作与保存</strong>　无需登录。选一枚头像邮票，或用本机照片。照片打不开时可换成 PNG 或 JPEG。祝福最多 180 字，署名选填，最多 20 字。预览后下载 1080 × 1440 PNG。</p>
+<p><strong>回赠链接</strong>　对方打开的是空白卡，只保留款式（含所选年份）和轮次。照片在本机处理。成品 PNG 会显示所选头像和文字，分享文案也含祝福和署名，发出前请检查。</p>
+<p class="guide-links"><a class="sample" href="?theme=classic&amp;round=2" target="_blank" rel="noopener noreferrer">另开空白回赠示例</a><a class="guide-text" href="./llms.txt">纯文本使用说明</a></p>
 </details>
 </section>
 </main>
@@ -610,7 +663,7 @@ function renderCard(){
  for(const x of [40,1040])for (const y of [40,1400])diamond(x,y,11);
  heading();portrait();greeting();
  const name=sender.value.trim(), words=note.value.trim();
- if(online) $('reply-address').value=returnURL();
+ if(online) $('reply-address').value=$('reply-address').disabled?'':returnURL();
  const title=(timeless.checked?'新年快乐':customYear+' 元旦快乐');
  card.setAttribute('aria-label',[title,words,name?'署名 '+name:'',chosen===customAvatar?'本机照片':'头像 '+chosen.name].filter(Boolean).join('。'));
  $('share-text').textContent=title+'！'+(words?'\n'+words:'')+(name?'\n—— '+name:'')+'\n\n也给我回一张吧。打开「新岁邮局」回赠页，选头像、写祝福，就能做一张自己的新年贺卡。'+(online?'\n'+returnURL():'');
@@ -640,7 +693,7 @@ cropPreview.addEventListener('keydown', event=>{
  cropState.offsetX+=step[0];cropState.offsetY+=step[1];
  renderCrop();
 });
-const controls=['download','save-big','share','reply-page','reply-link','copy-reply','view-card'];
+const controls=['copy-address','reply-address','download','save-big','share','reply-page','reply-link','copy-reply','view-card'];
 let photoBusy=false;
 function busy(flag){
  photoBusy=flag;
@@ -714,6 +767,7 @@ function returnURL(){
 }
 const online=['https:','http:'].includes(location.protocol);
 $('reply-actions').hidden=!online;
+if(!online) document.querySelector('#guide .guide-links').hidden=true;
 if(!online) document.querySelector('.help').textContent='离线时把 PNG 和下载的空白回赠页一起发给朋友。';
 $('reply-address').onclick=event=>event.target.select();
 $('copy-address').onclick=async()=>{

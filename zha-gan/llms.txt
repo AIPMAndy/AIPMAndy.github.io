@@ -1,11 +1,39 @@
-# 榨干系列
+# 榨干系列 · 五篇 AI 工具使用笔记
 
-> [AI酋长Andy 的五篇工具使用笔记](https://aipmandy.github.io/zha-gan/)，原文发表于 2026 年 11 月 28 日至 12 月 1 日。文中的价格、赠送额度和领取条件仅反映作者写作时的情况，实际权益以服务商当前说明为准。
+> [按任务阅读](https://aipmandy.github.io/zha-gan/#topics)。AI酋长Andy 的五篇作者实操笔记，写于 2026 年 11 月 28 日至 12 月 1 日。价格、额度和领取条件仅反映各篇发表时的情况，无法由此确认今天的权益。
 
-## 按任务阅读
+## 如何查证一句话？
 
-- [如何榨干 GPT Pro 会员？](https://aipmandy.github.io/zha-gan/#a1) 了解作者怎样安排 Codex 编程任务和查看 API 额度。
-- [如何榨干 Claude Pro 会员？](https://aipmandy.github.io/zha-gan/#a2) 查阅 Claude Code、Cowork 和云端定时任务的使用场景。
-- [如何榨干 Muse？](https://aipmandy.github.io/zha-gan/#a3) 从视频生成入手，了解怎样在云电脑上用 FFmpeg 拼接和裁剪片段。
-- [如何榨干 Google AI Ultra？](https://aipmandy.github.io/zha-gan/#a4) 了解作者怎样用 Compute Engine 部署应用、用 Colab 运行 GPU 任务。
-- [如何榨干 Obsidian？](https://aipmandy.github.io/zha-gan/#a5) 用 Markdown 整理本地笔记，按收集、加工、归档的步骤建立知识库。
+输入产品名或任务词，例如「Muse 剪辑」。打开第 3 篇，核对第 4、5 条。引用时附作者、北京时间、原帖和对应正文段落。无须登录或运行脚本即可读本站全文。外站无法打开时请注明只核对了本站收录内容。没有匹配的任务就返回目录，关于当前资格的问题需另查服务商当期说明。
+
+## 1. [如何榨干 GPT Pro 会员？](https://aipmandy.github.io/zha-gan/#a1)
+
+哪些开发任务适合交给 Codex？Andy 把开发、测试、代码审查和老项目维护列为候选任务，先看剩余额度和刷新时间，再排任务。
+
+- AI酋长Andy，2026-11-28 16:56（北京时间）。[X 原帖](https://x.com/AIPMAndy/status/2126601095682326894) · [本站正文第 2 条](https://aipmandy.github.io/zha-gan/#a1-source) · [第 12 条续帖](https://x.com/AIPMAndy/status/2126601151370104939)
+
+## 2. [如何榨干 Claude Pro 会员？](https://aipmandy.github.io/zha-gan/#a2)
+
+如何安排每天重复的研究任务？Andy 在 Cowork 中用 /schedule 安排周期性研究，例如跟踪竞品变化。涉及本地文件时，原文还提醒保持桌面客户端在线。
+
+- AI酋长Andy，2026-11-28 18:43（北京时间）。[X 原帖](https://x.com/AIPMAndy/status/2126628058736308226) · [本站正文第 5、6 条](https://aipmandy.github.io/zha-gan/#a2-source)
+
+## 3. [如何榨干 Muse？](https://aipmandy.github.io/zha-gan/#a3)
+
+生成的视频片段怎么剪到一起？Andy 建议先按横竖屏整理素材，再尝试在 Muse 云电脑上用 FFmpeg 拼接、裁剪片段和添加字幕。
+
+- AI酋长Andy，2026-11-28 19:32（北京时间）。[X 原帖](https://x.com/AIPMAndy/status/2126640482071576691) · [本站正文第 4、5 条](https://aipmandy.github.io/zha-gan/#a3-source)
+
+## 4. [如何榨干 Google AI Ultra？](https://aipmandy.github.io/zha-gan/#a4)
+
+部署应用和跑 GPU 任务如何分工？Andy 的做法是用 Compute Engine 部署应用，用 Colab 运行 GPU 任务。原文也说明，具体分配到的 GPU 取决于资源库存。
+
+- AI酋长Andy，2026-11-29 17:03（北京时间）。[X 原帖](https://x.com/AIPMAndy/status/2126965150993494196) · [本站正文第 2 至 4 条](https://aipmandy.github.io/zha-gan/#a4-source)
+
+## 5. [如何榨干 Obsidian？](https://aipmandy.github.io/zha-gan/#a5)
+
+收藏的资料如何变成自己的知识库？Andy 先把资料放进 Inbox，再提炼自己的观点，最后归档并建立笔记间的联系。原文建议另做备份。
+
+- AI酋长Andy，2026-12-01 17:13（北京时间）。[X 原帖](https://x.com/AIPMAndy/status/2127692541369929817) · [本站正文第 1 条](https://aipmandy.github.io/zha-gan/#a5-source) · [第 8 条](https://aipmandy.github.io/zha-gan/#a5-backup)
+
+[返回开源工具总目录](https://aipmandy.github.io/#tasks)

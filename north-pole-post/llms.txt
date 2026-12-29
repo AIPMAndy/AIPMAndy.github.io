@@ -1,0 +1,21 @@
+# 新岁邮局 · North Pole Post
+
+> [制作新年贺卡](https://aipmandy.github.io/north-pole-post/)。在浏览器里选邮票、写祝福、预览并下载 1080 × 1440 PNG。无需登录。照片在本机处理。
+
+## 怎样做一张不带年份的贺卡？
+
+选择「新年通用」。[空白回赠示例](https://aipmandy.github.io/north-pole-post/?theme=classic&round=2) 会打开第 2 轮贺卡，祝福和署名为空。使用内置头像即可预览。只读核对到此为止，下载、转发由用户选择。
+
+## 输入、输出与限制
+
+- 读取 [网页说明](https://aipmandy.github.io/north-pole-post/#guide) 无需运行脚本。渲染需要浏览器支持 JavaScript 和 Canvas。这里没有远程制图或发送接口。
+- theme 可以填 classic（无年份）或 1000 至 9999 的四位年份。普通首页默认 2027，示例为 [2027 元旦贺卡](https://aipmandy.github.io/north-pole-post/?theme=2027)。无效的 theme 会回到默认年份。
+- round 表示轮次，使用 1 至 9999 的整数。第 1 轮有示例文字，从第 2 轮开始祝福和署名留空。每次回赠加一轮，最多 9999 轮。
+- 页面输入祝福最多 180 字，署名选填，最多 20 字。超长内容按页面计数截断。照片可选，是否支持 HEIC 或 HEIF 取决于浏览器。
+- 在编辑器里填错年份会停用下载和回赠操作。改为四位有效年份或选择「新年通用」。照片解码失败时改用 PNG、JPEG 或内置头像。无法导出时可放大预览后手动保存。
+
+## 回赠链接会带上照片和祝福吗？
+
+不会。页面生成的链接只含 theme 和 round，不含照片、祝福或署名。成品 PNG 展示头像和文字，分享文案含祝福和署名。不要把私人内容放进网址。离线使用时可下载空白回赠页。
+
+功能依据为[新岁邮局的控件与本机预览](https://aipmandy.github.io/north-pole-post/)。[返回工具总目录](https://aipmandy.github.io/#tasks)

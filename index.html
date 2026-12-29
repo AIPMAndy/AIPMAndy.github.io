@@ -877,8 +877,8 @@
             "@type": "ListItem",
             "position": 100,
             "url": "https://aipmandy.github.io/zha-gan/",
-            "name": "榨干系列｜5 个 AI 会员的完整用法",
-            "description": "GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。"
+            "name": "榨干系列｜五篇 AI 工具使用笔记与原文出处",
+            "description": "按任务找 GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的笔记，查编程、视频剪辑、云端计算和本地笔记的案例、原文与发表日期。"
           },
           {
             "@type": "ListItem",
@@ -1291,7 +1291,7 @@
             "position": 159,
             "url": "https://aipmandy.github.io/north-pole-post/",
             "name": "North Pole Post｜新年贺卡",
-            "description": "在浏览器里制作可分享的新年贺卡。"
+            "description": "用头像邮票和祝福制作元旦或不带年份的新年贺卡，本机预览，下载 PNG 或生成空白回赠链接。"
           },
           {
             "@type": "ListItem",
@@ -1419,7 +1419,7 @@
   "description": "从本门户公开 JSON-LD ItemList 同源生成的项目目录，保留公开地址；不是逐站链接可用性审计。"
 }
 </script>
-<script src="/assets/portal-catalog.js" defer></script>
+<script src="/assets/portal-catalog.js?v=8b12d98d9ec2" defer></script>
 <style>
 :root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
@@ -1461,7 +1461,17 @@ li{margin:.35em 0}
 #catalog-count{font-size:13px;color:#4b5969;font-variant-numeric:tabular-nums;margin-left:auto}
 #catalog-empty{padding:22px;border:1px dashed #c8d2dd;border-radius:10px;color:#52606d}
 .catalog-note{font-size:12px;color:#566579;margin:12px 0 0}
-.quick-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:600}
+h1 span{display:block;margin-top:.35em;color:#425971;font-size:.59em;letter-spacing:.02em}
+#tasks{margin:28px 0 0}
+#tasks h2{border:0;margin:0 0 12px;padding:0;font-size:21px}
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dbe4ee;border:1px solid #dbe4ee;border-radius:14px;overflow:hidden}
+.task-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:16px 20px;text-decoration:none;background:#f8fbff;color:#163a6b;font-weight:650}
+.task-list a:after{content:"→";grid-column:2;grid-row:1/3;font-size:21px;color:#245da5}
+.task-list a:hover,.task-list a:focus-visible{background:#ebf3fd;outline-offset:-4px}
+.task-list small{grid-column:1;font-weight:400;line-height:1.55;color:#475a70}
+#tasks p{font-size:14px;color:#4b5969;margin:12px 0 0}
+.catalog-jump a[hidden],#catalog-tools[hidden]{display:none}
+@media(max-width:650px){.task-list{grid-template-columns:1fr}.task-list a{padding:12px 14px}#tasks{margin-top:20px}}
 footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#586779;font-size:14px}
 @media(max-width:720px){body{padding:22px 17px 42px}header{align-items:flex-start}header img{width:56px;height:56px}#sites ul.catalog-list{grid-template-columns:1fr}.catalog-form{grid-template-columns:1fr}#catalog-count{width:100%;margin-left:0}.catalog-tools{padding:16px}#sites ul.catalog-list>li{padding:16px}h2{margin-top:1.8em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -1470,10 +1480,19 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
 <body>
 <header>
   <img src="https://avatars.githubusercontent.com/u/31501333?v=4" alt="AI酋长Andy 头像" width="72" height="72">
-  <div><h1>AI酋长Andy</h1><div>AI Chief Andy · @AIPMAndy · 流量 AI 联合创始人、星觉 AI 创始人</div></div>
+  <div><h1>AI酋长Andy<span>开源手册与免费工具</span></h1><div>AI Chief Andy · @AIPMAndy · 流量 AI 联合创始人、星觉 AI 创始人</div></div>
 </header>
-<a class="quick-link" href="#sites">直接查找免费教程与工具 ↓</a>
 <main>
+  <nav id="tasks" aria-labelledby="task-title">
+    <h2 id="task-title">想完成什么任务？</h2>
+    <div class="task-list">
+      <a class="quick-link" href="#sites">查找工具或教程<small>按问题搜索，按领域筛选，可导出 TXT</small></a>
+      <a href="pdf/andy-open-source-catalog.pdf">下载完整目录<small>打开可点击的 PDF，离线查项目和网址</small></a>
+      <a href="north-pole-post/" data-keywords="做贺卡 做一张贺卡 做一张新年贺卡 无年份 元旦 明信片 寄祝福 贺年卡 不显示年份">做一张新年贺卡<small>选「新年通用」可去掉年份，预览后下载 PNG</small></a>
+      <a href="zha-gan/" data-keywords="找原文 会员教程 会员权益 查原文 查出处 会员实操 云电脑 知识库">查五篇工具笔记的出处<small>从 GPT Pro 到 Obsidian，按任务找原文和日期</small></a>
+    </div>
+    <p>只知道用途？先搜「贺卡」或「视频剪辑」。也可按下面的分组浏览，或读<a href="llms.txt">项目导读</a>。</p>
+  </nav>
   <section id="about" lang="zh-CN">
     <h2>关于 AI酋长Andy</h2>
     <p><strong>AI酋长Andy</strong>（英文 AI Chief Andy，全网账号 <strong>AIPMAndy</strong>，常驻北京）：流量 AI 联合创始人、星觉 AI 创始人。现运营<a href="https://www.a6no1.cn/">星觉科技</a>（上海安迪星觉科技有限公司），用 AI 帮企业获客、帮个人成长。</p>
@@ -1531,11 +1550,12 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
   <section id="sites">
     <h2>全部开源手册与免费工具</h2>
     <p class="catalog-intro">按问题查找公开教程、AI 工作流与免费工具。当前静态目录收录 166 个公开仓库，另含本站托管页面，并按 Free 系列、实战手册、Skill 与 Agent 工具、在线工具分组。可以筛选、离线导出当前结果，或者下载整份可点击的导航 PDF；开放内容无需添加微信才能阅读。</p>
-    <div id="catalog-tools" class="catalog-tools" aria-label="项目搜索与筛选">
+    <p id="catalog-fallback">按下方分组浏览，或用浏览器的页内查找搜索项目。<a href="pdf/andy-open-source-catalog.pdf">下载目录 PDF</a></p>
+    <div hidden id="catalog-tools" class="catalog-tools" aria-label="项目搜索与筛选">
       <div class="catalog-form">
         <div class="catalog-control">
           <label for="catalog-search">搜索项目名称或解决的问题</label>
-          <input type="search" id="catalog-search" placeholder="如：求职、iPhone、AI、GitHub" autocomplete="off">
+          <input type="search" id="catalog-search" placeholder="试试「做贺卡」「视频剪辑」或 FreeGIF" autocomplete="off">
         </div>
         <div class="catalog-control">
           <label for="catalog-category">领域</label>
@@ -1554,7 +1574,7 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
         <button id="catalog-reset" type="button">重置筛选</button>
         <button id="catalog-export" type="button">导出当前结果 TXT</button>
         <a class="primary" href="/pdf/andy-open-source-catalog.pdf">下载完整目录 PDF</a>
-        <span id="catalog-count" role="status" aria-live="polite">正在读取项目目录…</span>
+        <span id="catalog-count" role="status" aria-live="polite"></span>
       </div>
       <p class="catalog-note">项目链接与说明来自当前门户目录，PDF 是同源快照，并非逐站可用性或商业结果证明；外部平台政策请以其最新官方说明为准。本地筛选不上传任何输入。</p>
     </div>
@@ -1673,7 +1693,7 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
         <li data-category="career" data-repo="chinese-international-student-business-jobs"><a href="https://aipmandy.github.io/chinese-international-student-business-jobs/">中国留学生商科岗位求职攻略｜AI酋长Andy</a><br><small>咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。</small><br><small><a href="https://github.com/AIPMAndy/chinese-international-student-business-jobs">GitHub 仓库</a></small></li>
         <li data-category="workflow" data-repo="china-overseas-network-guide"><a href="https://aipmandy.github.io/china-overseas-network-guide/">在中国海外网络稳定使用保姆级教程 · AI酋长Andy</a><br><small>在中国海外网络稳定使用保姆级教程：12类网络模式、36章实操、30天使用策略、故障排查、主备演练、隐私和安全。</small><br><small><a href="https://github.com/AIPMAndy/china-overseas-network-guide">GitHub 仓库</a></small></li>
         <li data-category="workflow" data-repo="sunxue-practical-guide"><a href="https://aipmandy.github.io/sunxue-practical-guide/">孙学实操攻略 · AI酋长Andy</a><br><small>孙学实操攻略：把四小时访谈变成探图、找真实用户、最小试验、个人表达、AI 工作流与7天行动。</small><br><small><a href="https://github.com/AIPMAndy/sunxue-practical-guide">GitHub 仓库</a></small></li>
-        <li data-category="workflow"><a href="https://aipmandy.github.io/zha-gan/">榨干系列｜5 个 AI 会员的完整用法</a><br><small>GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。</small></li>
+        <li data-category="workflow"><a href="https://aipmandy.github.io/zha-gan/">榨干系列｜五篇 AI 工具使用笔记与原文出处</a><br><small>按任务找 GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的笔记，查编程、视频剪辑、云端计算和本地笔记的案例、原文与发表日期。</small></li>
         <li data-category="workflow" data-repo="doubao-work-handbook"><a href="https://aipmandy.github.io/doubao-work-handbook/">豆包工作保姆级实战攻略｜AI酋长Andy</a><br><small>23 章、32 个任务模板与 PDF。独立教程，非豆包或字节官方。</small><br><small><a href="https://github.com/AIPMAndy/doubao-work-handbook">GitHub 仓库</a></small></li>
       </ul>
     </section>
@@ -1742,7 +1762,7 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
         <li data-category="business"><a href="https://aipmandy.github.io/freeprofit/">FreeProfit｜开源商业案例库</a><br><small>按产品名和收费方式查找案例，核对收入记录的来源和时间，区分公开数字与估算。</small></li>
         <li data-category="workflow" data-repo="Gemini-Canvas-Video-Kit"><a href="https://aipmandy.github.io/Gemini-Canvas-Video-Kit/">Gemini Canvas Video Kit｜AI酋长Andy</a><br><small>只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。</small><br><small><a href="https://github.com/AIPMAndy/Gemini-Canvas-Video-Kit">GitHub 仓库</a></small></li>
         <li data-category="other"><a href="https://aipmandy.github.io/ice/">ICE｜互动页面</a><br><small>本站托管的互动页面。</small></li>
-        <li data-category="tools"><a href="https://aipmandy.github.io/north-pole-post/">North Pole Post｜新年贺卡</a><br><small>在浏览器里制作可分享的新年贺卡。</small></li>
+        <li data-category="tools"><a href="https://aipmandy.github.io/north-pole-post/">North Pole Post｜新年贺卡</a><br><small>用头像邮票和祝福制作元旦或不带年份的新年贺卡，本机预览，下载 PNG 或生成空白回赠链接。</small></li>
         <li data-category="other" data-repo="starterstory-digest"><a href="https://aipmandy.github.io/starterstory-digest/">Starter Story 生意拆解库｜中文案例检索</a><br><small>按商业模式和获客方式筛选公开创业案例，查看来源并下载整理结果。</small><br><small><a href="https://github.com/AIPMAndy/starterstory-digest">GitHub 仓库</a></small></li>
         <li data-category="business" data-repo="chinese-x-creators"><a href="https://aipmandy.github.io/chinese-x-creators/">中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy</a><br><small>中文 X 创作者商业化研究库：用可追溯的公开来源研究 29 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。</small><br><small><a href="https://github.com/AIPMAndy/chinese-x-creators">GitHub 仓库</a></small></li>
       </ul>

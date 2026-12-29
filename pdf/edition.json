@@ -3,8 +3,8 @@
   "type": "portal directory; not a project audit",
   "source": "index.html / schema.org ItemList",
   "source_last_modified_label": "2026-12-29",
-  "source_sha256": "17ed845e143c9ac9a61940ed5dbdde1201d14d4a1ec56362054725e50f70d126",
-  "pdf_sha256": "3716bad0db2e563ed49dc48fba7d15734a4d17df7a7ac094578435e731dd6de7",
+  "source_sha256": "e80efbbfec2b0dcbb74476dc94a046de89e2b7f070229374db27c541e8f0fa98",
+  "pdf_sha256": "573d37a1dc6d2cd66a1796da733e13f76ec02b20f42e0f99d95effab8826e2df",
   "item_count": 174,
   "output": "pdf/andy-open-source-catalog.pdf",
   "no_unverified_claims": true

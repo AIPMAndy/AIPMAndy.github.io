@@ -49,9 +49,9 @@ HOSTED_EXTRAS = [
         "repo": None,
     },
     {
-        "name": "榨干系列｜5 个 AI 会员的完整用法",
+        "name": "榨干系列｜五篇 AI 工具使用笔记与原文出处",
         "url": "https://aipmandy.github.io/zha-gan/",
-        "desc": "GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian，一篇讲透一个。",
+        "desc": "按任务找 GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的笔记，查编程、视频剪辑、云端计算和本地笔记的案例、原文与发表日期。",
         "group": "handbooks",
         "category": "workflow",
         "repo": None,
@@ -83,7 +83,7 @@ HOSTED_EXTRAS = [
     {
         "name": "North Pole Post｜新年贺卡",
         "url": "https://aipmandy.github.io/north-pole-post/",
-        "desc": "在浏览器里制作可分享的新年贺卡。",
+        "desc": "用头像邮票和祝福制作元旦或不带年份的新年贺卡，本机预览，下载 PNG 或生成空白回赠链接。",
         "group": "tools",
         "category": "tools",
         "repo": None,
@@ -130,19 +130,20 @@ def clean_text(value: str | None) -> str:
 
 
 def existing_catalog(html_text: str) -> dict[str, dict]:
+    # The visible cards now carry category and repository attributes. Read the
+    # same ordered records used by the PDF, without capturing the GitHub badge.
     found: dict[str, dict] = {}
-    for match in re.finditer(
-        r'<li><a href="([^"]+)">([^<]+)</a>(?:<br><small>(.*?)</small>)?</li>',
-        html_text,
-        flags=re.S,
-    ):
-        url, name, desc = match.group(1), match.group(2), match.group(3) or ""
-        found[url.rstrip("/").lower()] = {
-            "name": html.unescape(name),
-            "desc": html.unescape(re.sub("<[^>]+>", "", desc)).strip(),
-        }
-        slug = url.rstrip("/").split("/")[-1].lower()
-        found.setdefault(slug, found[url.rstrip("/").lower()])
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_text, re.S):
+        data = json.loads(block)
+        for entity in data.get("@graph", [data]):
+            if entity.get("@type") != "ItemList":
+                continue
+            for row in entity["itemListElement"]:
+                key = row["url"].rstrip("/").lower()
+                found[key] = {"name": row["name"], "desc": row.get("description", "")}
+                found.setdefault(key.rsplit("/", 1)[-1], found[key])
+    if not found:
+        raise ValueError("Missing portal JSON-LD ItemList")
     return found
 
 
@@ -318,7 +319,7 @@ def itemlist_json(items: list[dict]) -> str:
         "numberOfItems": len(items),
         "itemListElement": rows,
     }
-    dumped = json.dumps(payload, ensure_ascii=False, indent=2)
+    dumped = json.dumps(payload, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     return "\n".join(("      " + line if i else line) for i, line in enumerate(dumped.splitlines()))
 
 
@@ -362,7 +363,7 @@ def replace_itemlist(html_text: str, items: list[dict]) -> str:
         flags=re.S,
     )
     replacement = itemlist_json(items)
-    updated, count = pattern.subn(replacement, html_text, count=1)
+    updated, count = pattern.subn(lambda _: replacement, html_text, count=1)
     if count != 1:
         raise SystemExit("Could not replace JSON-LD ItemList")
     return updated
@@ -373,8 +374,8 @@ def replace_catalog(html_text: str, items: list[dict]) -> str:
         r'(<p id="catalog-empty"[^>]*>.*?</p>)\s*(?:<nav class="catalog-jump".*?</nav>\s*)?(?:<ul>.*?</ul>|<section class="catalog-group".*)\s*</section>\s*</main>',
         flags=re.S,
     )
-    replacement = r"\1\n" + catalog_html(items) + "\n  </section>\n</main>"
-    updated, count = pattern.subn(replacement, html_text, count=1)
+    replacement = "\n" + catalog_html(items) + "\n  </section>\n</main>"
+    updated, count = pattern.subn(lambda match: match[1] + replacement, html_text, count=1)
     if count != 1:
         raise SystemExit("Could not replace visible catalog markup")
     return updated
@@ -410,9 +411,10 @@ def update_index(html_text: str, items: list[dict]) -> str:
 #sites .catalog-group h3{margin:0 0 .7em;font-size:20px}
 .catalog-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .catalog-jump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #d5dee8;border-radius:999px;background:#f8fafc;text-decoration:none;font-size:14px;font-weight:600;color:#193a67}"""
-    if css_old not in html_text:
-        raise SystemExit("Could not update catalog CSS")
-    html_text = html_text.replace(css_old, css_new)
+    if css_old in html_text:
+        html_text = html_text.replace(css_old, css_new)
+    elif "#sites ul.catalog-list" not in html_text:
+        raise SystemExit("Could not find catalog CSS")
     html_text = html_text.replace(
         "@media(max-width:720px){body{padding:22px 17px 42px}header{align-items:flex-start}header img{width:56px;height:56px}#sites>ul{grid-template-columns:1fr}.catalog-form{grid-template-columns:1fr}#catalog-count{width:100%;margin-left:0}.catalog-tools{padding:16px}#sites>ul>li{padding:16px}h2{margin-top:1.8em}}",
         "@media(max-width:720px){body{padding:22px 17px 42px}header{align-items:flex-start}header img{width:56px;height:56px}#sites ul.catalog-list{grid-template-columns:1fr}.catalog-form{grid-template-columns:1fr}#catalog-count{width:100%;margin-left:0}.catalog-tools{padding:16px}#sites ul.catalog-list>li{padding:16px}h2{margin-top:1.8em}}",
@@ -422,6 +424,7 @@ def update_index(html_text: str, items: list[dict]) -> str:
         "按问题查找你需要的公开教程、AI 工作流与免费工具。可以筛选、离线导出当前结果，或者下载整份可点击的导航 PDF；开放内容无需添加微信才能阅读。",
         f"按问题查找公开教程、AI 工作流与免费工具。当前静态目录收录 {repo_count} 个公开仓库，另含本站托管页面，并按 Free 系列、实战手册、Skill 与 Agent 工具、在线工具分组。可以筛选、离线导出当前结果，或者下载整份可点击的导航 PDF；开放内容无需添加微信才能阅读。",
     )
+    html_text = re.sub(r"当前静态目录收录 \d+ 个公开仓库", f"当前静态目录收录 {repo_count} 个公开仓库", html_text, count=1)
     if "https://aipmandy.github.io/AndyVideoSkill-site" in html_text:
         raise SystemExit("AndyVideoSkill-site redirect links remain in index.html")
     return html_text
@@ -429,6 +432,11 @@ def update_index(html_text: str, items: list[dict]) -> str:
 
 def grouped_markdown(items: list[dict], with_guides: bool) -> str:
     lines: list[str] = []
+    # Some advertised guides live in separate Pages projects. Preserve their
+    # existing links when those directories are outside this checkout.
+    previous = LLMS_FULL.read_text(encoding="utf-8") if with_guides else ""
+    previous = previous.partition("## 全部公开仓库与本站页面 / All public repositories")[2]
+    known_guides = set(re.findall(r" 项目导读\]\(\./([^/]+)/llms\.txt\)", previous))
     for key, label in GROUP_ORDER:
         bucket = [item for item in items if item["group"] == key]
         if not bucket:
@@ -442,7 +450,7 @@ def grouped_markdown(items: list[dict], with_guides: bool) -> str:
             if with_guides and item["url"].startswith(PORTAL):
                 slug = item["url"][len(PORTAL) :].strip("/")
                 guide = ROOT / slug / "llms.txt"
-                if slug and guide.exists():
+                if slug and (guide.exists() or (slug in known_guides and not guide.parent.is_dir())):
                     line += f" · [{slug} 项目导读](./{slug}/llms.txt)"
             lines.append(line)
         lines.append("")
@@ -522,7 +530,9 @@ def update_llms(items: list[dict]) -> None:
     LLMS.write_text(head + key_projects + grouped_markdown(items, with_guides=False), encoding="utf-8")
 
     full = LLMS_FULL.read_text(encoding="utf-8")
-    full_head, _, _ = full.partition("## 全部在线站点 / All sites on aipmandy.github.io")
+    # Drop the previous generated list, including the original heading used before the rename.
+    full_head = full.partition("## 全部公开仓库与本站页面 / All public repositories")[0]
+    full_head = full_head.partition("## 全部在线站点 / All sites on aipmandy.github.io")[0]
     if "## 代表项目 / Key projects" not in full_head:
         raise SystemExit("llms-full.txt missing key projects section")
     LLMS_FULL.write_text(
