@@ -134,7 +134,7 @@ FAQ = [
 DATA = {
   "title":"Antigravity 保姆级实战攻略", "version":"1.0.0", "checked_at":"2026-11-23",
   "subtitle":"从安装、安全配置，到 AI 编程、网页上线和多 Agent 协作。每一步都有操作、验收和可复制提示词。",
-  "author":"AI 酋长 Andy", "wechat":"AIPMAndy", "site":"https://metaver.vip/", "company":"https://www.a6no1.cn/",
+  "author":"AI酋长Andy", "wechat":"AIPMAndy", "site":"https://metaver.vip/", "company":"https://www.a6no1.cn/",
   "chapters":CHAPTERS, "prompts":PROMPTS, "faq":FAQ, "sources":SOURCES,
   "notice":"独立中文学习资料，非 Google 官方出品。界面、模型、额度与权限可能更新；动态信息请以官方产品文档为准。",
   "license":"教程文字 CC BY 4.0（署名）；网站代码 MIT。第三方产品名称归原权利人所有。",

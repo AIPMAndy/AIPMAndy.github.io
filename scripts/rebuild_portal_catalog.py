@@ -126,7 +126,7 @@ def clean_text(value: str | None) -> str:
     text = (value or "").replace("\n", " ").strip()
     text = re.sub(r"\s*[｜|]\s*微信 AIPMAndy.*$", "", text)
     text = re.sub(r"\s+", " ", text).strip(" ｜|")
-    return text.replace("AI 酋长 Andy", "AI酋长Andy").replace("AI酋长 Andy", "AI酋长Andy")
+    return text.replace("AI酋长Andy", "AI酋长Andy").replace("AI酋长Andy", "AI酋长Andy")
 
 
 def existing_catalog(html_text: str) -> dict[str, dict]:

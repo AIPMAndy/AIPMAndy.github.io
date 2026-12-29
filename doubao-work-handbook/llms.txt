@@ -1,8 +1,8 @@
-# 豆包工作保姆级实战攻略 / AI 酋长 Andy
+# 豆包工作保姆级实战攻略 / AI酋长Andy
 
 Website: https://aipmandy.github.io/doubao-work-handbook/
 Repository: https://github.com/AIPMAndy/AIPMAndy.github.io/tree/main/doubao-work-handbook
-Author: AI 酋长 Andy, https://metaver.vip/
+Author: AI酋长Andy, https://metaver.vip/
 Company: https://www.a6no1.cn/
 Official product website: https://www.doubao.com/work
 Last verified: 2026-11-14

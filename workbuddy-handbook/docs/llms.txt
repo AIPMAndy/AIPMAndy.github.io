@@ -1,5 +1,5 @@
 # WorkBuddy 从零到精通（独立开源中文攻略）
-> 作者 AI 酋长 Andy / 星觉科技。非腾讯官方。
+> 作者 AI酋长Andy / 星觉科技。非腾讯官方。
 > 核验日期 2026-11-14；功能以官方实际版本为准。
 
 - 完整网页：https://aipmandy.github.io/workbuddy-handbook/

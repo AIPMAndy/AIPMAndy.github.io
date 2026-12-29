@@ -6,7 +6,7 @@
 
 [📖 完整完整在线教程](https://aipmandy.github.io/workbuddy-handbook/) · [📄 精美 PDF](downloads/workbuddy-handbook.pdf) · [🧰 30 个可复制任务](content/prompts.json) · [✅ 验收模板](templates/acceptance-checklist.csv)
 
-作者：**AI 酋长 Andy / 星觉科技** · 文档核验日期：**2026-11-14** · 许可：**MIT**
+作者：**AI酋长Andy / 星觉科技** · 文档核验日期：**2026-11-14** · 许可：**MIT**
 
 > 独立开源教程，**不是腾讯官方产品**，没有官方授权、背书或赞助。开源的是本仓库代码、文档与教学数据，不是 WorkBuddy 客户端。
 
@@ -106,7 +106,7 @@ PDF 与站点取自 **同一个 `content/guide.md`** 和 `content/prompts.json`�
 
 ## 作者与联系
 
-教程**完全免费阅读、无需加微信**。更多 AI 产品与企业实战内容：[个人官网 metaver.vip](https://metaver.vip/) · [星觉科技 www.a6no1.cn](https://www.a6no1.cn/) · 公众号搜索 **AI 酋长 Andy** · 个人微信 **`AIPMAndy`**。
+教程**完全免费阅读、无需加微信**。更多 AI 产品与企业实战内容：[个人官网 metaver.vip](https://metaver.vip/) · [星觉科技 www.a6no1.cn](https://www.a6no1.cn/) · 公众号搜索 **AI酋长Andy** · 个人微信 **`AIPMAndy`**。
 
 本项目采用 [MIT License](LICENSE)，不涉及腾讯产品商标和服务许可的授权。
 

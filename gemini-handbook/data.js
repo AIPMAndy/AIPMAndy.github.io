@@ -3,7 +3,7 @@ window.GEMINI_GUIDE = {
   "subtitle": "从第一次提问，到研究、内容、数据、自动化与真实交付",
   "version": "1.0.0",
   "verified": "2026-11-23",
-  "author": "AI 酋长 Andy · 星觉科技",
+  "author": "AI酋长Andy · 星觉科技",
   "wechat": "AIPMAndy",
   "home": "https://metaver.vip/",
   "company": "https://www.a6no1.cn/",
@@ -1068,7 +1068,7 @@ window.GEMINI_GUIDE = {
     ],
     [
       "为什么这是独立教程？",
-      "由 AI 酋长 Andy/星觉科技整理，非 Google 官方出品，未使用官方品牌标识作为背书。事实以链接的 Google 官方资料为准。"
+      "由 AI酋长Andy/星觉科技整理，非 Google 官方出品，未使用官方品牌标识作为背书。事实以链接的 Google 官方资料为准。"
     ]
   ],
   "resources": [

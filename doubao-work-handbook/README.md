@@ -6,7 +6,7 @@
 
 [📘 在线免费阅读](https://aipmandy.github.io/doubao-work-handbook/) · [📄 PDF（40 页）](https://aipmandy.github.io/doubao-work-handbook/downloads/doubao-work-handbook.pdf) · [🛠 32 个任务模板](content/prompts.json) · [🔗 豆包工作官方入口](https://www.doubao.com/work)
 
-**版本** v1.0（2026-11-14） · **作者** AI 酋长 Andy / 星觉科技 · **原创独立第三方开源教程，非豆包、字节跳动或飞书官方资料**
+**版本** v1.0（2026-11-14） · **作者** AI酋长Andy / 星觉科技 · **原创独立第三方开源教程，非豆包、字节跳动或飞书官方资料**
 
 </div>
 
@@ -103,7 +103,7 @@ python tests/browser_smoke.py
 
 ## 作者 / 免费教程 / 合作入口
 
-本开源攻略由 **AI 酋长 Andy（前腾讯/百度 AI 产品专家、前大模型公司 VP）**维护，持续分享个人 AI 产品化和企业 AI 获客的实操方法。**不加微信也能看完整教程和下载模板。**
+本开源攻略由 **AI酋长Andy（前腾讯/百度 AI 产品专家、前大模型公司 VP）**维护，持续分享个人 AI 产品化和企业 AI 获客的实操方法。**不加微信也能看完整教程和下载模板。**
 
 - 微信：**`AIPMAndy`**（添加时请说明来自“豆包工作开源攻略”）
 - 个人官网：<https://metaver.vip/>

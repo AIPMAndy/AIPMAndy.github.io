@@ -1,4 +1,4 @@
-# Gemini 保姆级实战攻略 · AI 酋长 Andy
+# Gemini 保姆级实战攻略 · AI酋长Andy
 
 > 不是学会聊天，是学会交付。独立免费中文教程，**非 Google 官方**。
 
@@ -63,11 +63,11 @@ node --check gemini-handbook/site.js
 
 ## 重要免责
 
-Gemini 及其衍生产品名称归各自权利人所有。本项目由 AI 酋长 Andy 独立编写，非 Google 官方、非授权培训。版权、隐私和服务条款请以 Google 官方为准。关于 Skills、Deep Research、Canvas 和 API 的可用性不能保证对所有账户一致。
+Gemini 及其衍生产品名称归各自权利人所有。本项目由 AI酋长Andy 独立编写，非 Google 官方、非授权培训。版权、隐私和服务条款请以 Google 官方为准。关于 Skills、Deep Research、Canvas 和 API 的可用性不能保证对所有账户一致。
 
 ## 作者与业务联系
 
-**AI 酋长 Andy**｜星觉科技  
+**AI酋长Andy**｜星觉科技  
 个人官网：[metaver.vip](https://metaver.vip/) · 企业与项目：[www.a6no1.cn](https://www.a6no1.cn/) · 微信：`AIPMAndy`
 
 网站代码 MIT；教程文字及模板 CC BY-NC-SA 4.0。详见 `LICENSE.md`。

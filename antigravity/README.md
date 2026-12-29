@@ -1,6 +1,6 @@
 # Google Antigravity 保姆级实战攻略
 
-> 由 **AI 酋长 Andy** 独立整理，非 Google 官方。官方网站和价格、功能、权限以 [Google Antigravity](https://antigravity.google/docs/getting-started) 最新说明为准。
+> 由 **AI酋长Andy** 独立整理，非 Google 官方。官方网站和价格、功能、权限以 [Google Antigravity](https://antigravity.google/docs/getting-started) 最新说明为准。
 
 **[在线网站](https://aipmandy.github.io/antigravity/) · [官方下载安装](https://antigravity.google/download) · [个人官网](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/)**
 
