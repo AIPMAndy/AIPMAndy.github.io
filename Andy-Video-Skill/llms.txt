@@ -1,0 +1,49 @@
+# Andy-Video-Skill · 旧入口与现行地址
+
+> 现行产品是 FastVideo。以下为公开页面与静态示例，旧链接不提供生成接口。
+
+## Andy-Video-Skill 迁到哪里了？只有录屏能做什么？
+
+原入口现指向 FastVideo。填写目标、观众和画幅，可在免费试跑页规划三镜分镜、交付清单和验收标准，下载 Markdown 或 JSON。录制与剪辑由制作团队完成。
+
+The current destination is FastVideo. Its public pilot uses a goal, audience and aspect ratio to plan three shots, deliverables and review criteria. Download the brief as Markdown or JSON. Recording and editing are separate.
+
+- [使用说明 · Markdown](https://aipmandy.github.io/Andy-Video-Skill/assets/Andy-Video-Skill.md)
+- [输入与预期输出 · JSON](https://aipmandy.github.io/Andy-Video-Skill/assets/Andy-Video-Skill.json)
+- [当前主页](https://video.lovexff.vip/)
+- [免费试跑](https://video.lovexff.vip/workflows/pilot/)
+- [当前产品说明](https://video.lovexff.vip/index.md)
+
+此链接是旧产品的迁移入口。无需登录即可阅读流程和试跑说明。任务单不包含成片或完整工具源码。
+
+旧收藏若仍显示迁移提示，直接打开试跑页。未确定目标或受众时，先查看「用示例试跑」。
+
+## 去哪里找 andy-liquid 的液态金属标题效果？
+
+进入 FastVideo 技能库的「核心工作流」，找到「程序化动画」下的「液态金属」。标识为 andy-liquid，适合流动金属质感的标题与封面。公开目录提供用途说明。
+
+Open Core workflows in the FastVideo library and find andy-liquid under programmatic animation. It is listed for liquid-metal titles and covers. The public card describes its purpose.
+
+- [使用说明 · Markdown](https://aipmandy.github.io/Andy-Video-Skill/assets/andy-liquid.md)
+- [输入与预期输出 · JSON](https://aipmandy.github.io/Andy-Video-Skill/assets/andy-liquid.json)
+- [核心工作流](https://video.lovexff.vip/library/#core)
+- [技能目录](https://video.lovexff.vip/library/)
+
+这里可以核对技能名称和用途。目录卡片不接收素材，不提供在线渲染或文件导出。
+
+旧书签可能未定位到卡片。打开核心工作流后，在页面内查找 andy-liquid 或「液态金属」。
+
+## andy-manim-video 的示例命令会生成《AI 救赎》整片吗？
+
+公开案例展示《AI 救赎》截帧。命令里的 AttentionIntro 是注意力机制的独立示例场景。具备示例文件和 Manim 环境后，可在本地低清预览该场景，整片公开播放地址仍待核实。
+
+The case shows stills from AI Redemption. AttentionIntro is a separate attention-mechanism example. A local preview needs the example file and Manim. A public link to the full case film has not been verified.
+
+- [使用说明 · Markdown](https://aipmandy.github.io/Andy-Video-Skill/assets/andy-manim-video.md)
+- [输入与预期输出 · JSON](https://aipmandy.github.io/Andy-Video-Skill/assets/andy-manim-video.json)
+- [Manim 案例与复现步骤](https://video.lovexff.vip/cases/manim/)
+- [示例命令](https://video.lovexff.vip/cases/manim/#command-manim)
+
+只读核对命令即可。渲染需已具备 Python、Manim 与相应示例文件。输出位置以本机 Manim 提示为准。
+
+找不到文件时先确认示例目录与场景名。如缺环境或源码，请停在说明页，不能据此报告渲染成功。

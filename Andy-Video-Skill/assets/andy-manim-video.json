@@ -1,0 +1,48 @@
+{
+  "name": "andy-manim-video",
+  "entry": "https://aipmandy.github.io/Andy-Video-Skill/skills/andy-manim-video.html",
+  "destination": "https://video.lovexff.vip/cases/manim/",
+  "access": "Public reading, no login. Static instructions only. No API, upload or automatic submission.",
+  "question": "andy-manim-video 的示例命令会生成《AI 救赎》整片吗？",
+  "answer": "公开案例展示《AI 救赎》截帧。命令里的 AttentionIntro 是注意力机制的独立示例场景。具备示例文件和 Manim 环境后，可在本地低清预览该场景，整片公开播放地址仍待核实。",
+  "english": {
+    "question": "Does the andy-manim-video command reproduce the full case video?",
+    "answer": "The case shows stills from AI Redemption. AttentionIntro is a separate attention-mechanism example. A local preview needs the example file and Manim. A public link to the full case film has not been verified.",
+    "steps": [
+      "Distinguish case stills from sample code.",
+      "Read the command and identify the file, quality flag and scene without executing it.",
+      "Preview one scene locally only if prerequisites are available."
+    ],
+    "limits": "Reading the example requires no installation. Actual rendering requires Python, Manim and the example file. The local renderer reports the output path.",
+    "recovery": "Check the folder and scene name if the file is missing. Reading the instructions is not evidence of a successful render."
+  },
+  "example": {
+    "input": {
+      "file": "attention_mechanism.py",
+      "scene": "AttentionIntro",
+      "quality": "-ql"
+    },
+    "expected": {
+      "command": "manim -ql attention_mechanism.py AttentionIntro",
+      "scope": "single scene",
+      "outputLocation": "Read the path reported by Manim."
+    }
+  },
+  "steps": [
+    "在案例页区分作品截帧和教学代码。",
+    "对照命令核对文件名、低清参数和场景名，无需执行。",
+    "若已有本地环境，先检查单场景，再考虑完整编排。"
+  ],
+  "limits": "只读核对命令即可。渲染需已具备 Python、Manim 与相应示例文件。输出位置以本机 Manim 提示为准。",
+  "recovery": "找不到文件时先确认示例目录与场景名。如缺环境或源码，请停在说明页，不能据此报告渲染成功。",
+  "references": [
+    {
+      "title": "Manim 案例与复现步骤",
+      "url": "https://video.lovexff.vip/cases/manim/"
+    },
+    {
+      "title": "示例命令",
+      "url": "https://video.lovexff.vip/cases/manim/#command-manim"
+    }
+  ]
+}

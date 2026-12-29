@@ -1,0 +1,61 @@
+{
+  "name": "Andy-Video-Skill",
+  "entry": "https://aipmandy.github.io/Andy-Video-Skill/",
+  "destination": "https://video.lovexff.vip/",
+  "access": "Public reading, no login. Static instructions only. No API, upload or automatic submission.",
+  "question": "Andy-Video-Skill 迁到哪里了？只有录屏能做什么？",
+  "answer": "原入口现指向 FastVideo。填写目标、观众和画幅，可在免费试跑页规划三镜分镜、交付清单和验收标准，下载 Markdown 或 JSON。录制与剪辑由制作团队完成。",
+  "english": {
+    "question": "Where did Andy-Video-Skill move? What can I plan from a screen recording?",
+    "answer": "The current destination is FastVideo. Its public pilot uses a goal, audience and aspect ratio to plan three shots, deliverables and review criteria. Download the brief as Markdown or JSON. Recording and editing are separate.",
+    "steps": [
+      "Check the listed deliverables and formats.",
+      "Prepare a goal, one audience and a frame size. Source notes are optional.",
+      "Use the pilot if you want a brief to hand to the production team."
+    ],
+    "limits": "This legacy address redirects to the current product. The public brief describes production, without supplying a rendered video or source bundle.",
+    "recovery": "If you see the migration notice, open the pilot directly. Try its example first if the goal or audience is unclear."
+  },
+  "example": {
+    "input": {
+      "goal": "让同事学会按标签筛选笔记",
+      "audience": "新同事",
+      "format": "9:16",
+      "resources": "一段公开示例录屏"
+    },
+    "expected": {
+      "shots": 3,
+      "artifacts": [
+        "分镜",
+        "交付清单",
+        "验收标准"
+      ],
+      "formats": [
+        "Markdown",
+        "JSON"
+      ],
+      "page": "/workflows/pilot/"
+    }
+  },
+  "steps": [
+    "核对试跑页上的输出格式与三个交付项。",
+    "准备一个目标、一类观众和一个画幅，素材说明可留空。",
+    "需要实际任务单时在试跑页输入并下载，交给制作团队。"
+  ],
+  "limits": "此链接是旧产品的迁移入口。无需登录即可阅读流程和试跑说明。任务单不包含成片或完整工具源码。",
+  "recovery": "旧收藏若仍显示迁移提示，直接打开试跑页。未确定目标或受众时，先查看「用示例试跑」。",
+  "references": [
+    {
+      "title": "当前主页",
+      "url": "https://video.lovexff.vip/"
+    },
+    {
+      "title": "免费试跑",
+      "url": "https://video.lovexff.vip/workflows/pilot/"
+    },
+    {
+      "title": "当前产品说明",
+      "url": "https://video.lovexff.vip/index.md"
+    }
+  ]
+}
