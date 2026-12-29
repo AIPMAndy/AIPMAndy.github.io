@@ -1,0 +1,99 @@
+{
+  "name": "FreeGIF",
+  "url": "https://aipmandy.github.io/FreeGIF/",
+  "kind": "static browser task guide",
+  "loginRequired": false,
+  "uploadRequired": false,
+  "guide": "https://aipmandy.github.io/FreeGIF/llms.txt",
+  "cite": "https://aipmandy.github.io/FreeGIF/#example",
+  "ui": {
+    "zh": "https://aipmandy.github.io/FreeGIF/?lang=zh#example",
+    "en": "https://aipmandy.github.io/FreeGIF/?lang=en#example"
+  },
+  "safeRun": "Use an empty local workspace and the supplied sample. Keep existing filters and drafts safe. Stop at the preview. No save, clipboard, account, external site or publish action needed.",
+  "zh": {
+    "question": "没有照片，怎么做一张 16 帧的 GIF？",
+    "answer": "用内置小橘子，选弹跳、1:1、240 px、2 秒和 8 fps。点「生成 GIF」就能预览 16 帧、240 × 240 像素的循环动图。",
+    "method": "保存前可以拖动进度条逐帧检查。修改文案后请重新生成。",
+    "limits": "自选 PNG、JPEG 或 WebP，每张上限 18 MiB、2400 万像素。",
+    "privacy": "照片和文字在本机处理，关页前记得保存。",
+    "repair": "双图切换要两张照片。只用示例时选弹跳。导出提示超限时，先把宽度降到 240 px。"
+  },
+  "en": {
+    "question": "How do I make a 16-frame GIF without a photo?",
+    "answer": "Keep the sample orange and choose Bounce, 1:1, 240 px, 2 seconds and 8 fps. Select Generate GIF to preview a looping 240 × 240 GIF with 16 frames.",
+    "method": "Scrub the timeline to check each frame. Generate again after editing the caption.",
+    "limits": "You can also use PNG, JPEG or WebP, up to 18 MiB and 24 megapixels per image.",
+    "privacy": "Images and text stay in this browser. Save your GIF before closing the tab.",
+    "repair": "A crossfade needs two photos. Choose Bounce for the sample. If the export exceeds the memory limit, reduce the width to 240 px."
+  },
+  "example": {
+    "input": {
+      "source": "built-in sample",
+      "mode": "bounce",
+      "ratio": "1:1",
+      "size": 240,
+      "duration": 2,
+      "fps": 8
+    },
+    "expected": {
+      "preview": "#result-gif",
+      "type": "image/gif",
+      "width": 240,
+      "height": 240,
+      "frames": 16,
+      "file": "FreeGIF-bounce-240x240.gif"
+    },
+    "failure": {
+      "input": {
+        "mode": "flip",
+        "selectedPhotos": 0
+      },
+      "expected": "双图切换需要两张照片。",
+      "retry": "Select bounce or add both images.",
+      "expected_en": "Add both photos to export a crossfade."
+    },
+    "limits": {
+      "maxBytesPerImage": 18874368,
+      "maxPixelsPerImage": 24000000,
+      "maxFrames": 80,
+      "maxPixelsPerFrame": 500000,
+      "maxPixelsAcrossFrames": 12000000
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "[data-mode=\"bounce\"]"
+      },
+      {
+        "action": "select",
+        "target": "#ratio",
+        "value": "1:1"
+      },
+      {
+        "action": "select",
+        "target": "#size",
+        "value": "240"
+      },
+      {
+        "action": "select",
+        "target": "#duration",
+        "value": "2"
+      },
+      {
+        "action": "select",
+        "target": "#fps",
+        "value": "8"
+      },
+      {
+        "action": "click",
+        "target": "#export-btn"
+      }
+    ]
+  },
+  "entry": "https://aipmandy.github.io/FreeGIF/#studio",
+  "factSources": [
+    "https://aipmandy.github.io/FreeGIF/#faq",
+    "https://aipmandy.github.io/FreeGIF/#studio"
+  ]
+}

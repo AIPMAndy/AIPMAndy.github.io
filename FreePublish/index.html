@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#103a35">
   <title>FreePublish · 多平台内容审核与发布工作台</title>
   <meta name="description" content="本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。">
+  <link rel="alternate" type="application/json" href="./agent.json" title="FreePublish · 输入与输出示例 / Input and output">
   <link rel="canonical" href="https://aipmandy.github.io/FreePublish/">
   <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreePublish/llms.txt" title="FreePublish 使用导读 / Usage guide">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -27,7 +28,7 @@
   <meta name="twitter:description" content="本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。">
   <meta name="twitter:image" content="https://aipmandy.github.io/FreePublish/preview.png">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreePublish","url":"https://aipmandy.github.io/FreePublish/","description":"本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。","image":"https://aipmandy.github.io/FreePublish/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreePublish","url":"https://aipmandy.github.io/FreePublish/","description":"本地管理主稿、平台版本、素材与排期。逐条检查发布要求，打包文件，人工发布后登记作品链接。","image":"https://aipmandy.github.io/FreePublish/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"subjectOf":{"@type":"Question","name":"一份主稿能生成几个版本？会自动发布吗？","url":"https://aipmandy.github.io/FreePublish/#example","inLanguage":"zh-CN","acceptedAnswer":{"@type":"Answer","text":"批量生成会创建小红书、抖音、视频号和哔哩哔哩四份初稿。你可以分别改稿、审核和导出 ZIP，最后由你在各平台手动发布。"}}}</script>
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GCEeUU/zU5qGZEaVi7LB8q1EgaCiLbI7m/1BFLnSn3s='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -58,7 +59,21 @@
           <button class="btn btn-primary" data-action="new" type="button" data-en="+ New post">＋ 新建内容</button>
         </div>
       </header>
-      <main id="workspace" class="workspace" tabindex="-1"><h1>FreePublish · 多平台内容审核与发布工作台</h1><noscript>请启用 JavaScript 来编辑本地内容。 Enable JavaScript to edit local drafts.</noscript></main>
+      <main id="workspace" class="workspace" tabindex="-1"><h1>FreePublish · 多平台内容审核与发布工作台</h1><p>在这个浏览器里整理主稿、审核各平台版本，导出发布包后手动发布。</p><a href="#example">查看主稿预检示例</a><noscript>请启用 JavaScript 来编辑本地内容。 Enable JavaScript to edit local drafts.</noscript></main>
+<section id="example" aria-labelledby="example-title">
+  <div>
+    <h2 id="example-title" data-en="How many drafts does one post create? Does it publish them?">一份主稿能生成几个版本？会自动发布吗？</h2>
+  </div>
+  <div>
+    <p data-en="Batch generation creates four drafts for RedNote, Douyin, WeChat Channels and Bilibili. Edit and review each draft, export a ZIP and publish manually on each platform.">批量生成会创建小红书、抖音、视频号和哔哩哔哩四份初稿。你可以分别改稿、审核和导出 ZIP，最后由你在各平台手动发布。</p>
+    <p data-en="Run the check on “Weekend walk”, a sample draft with unconfirmed rights. See what blocks approval.">试试虚构稿《周末散步》。素材权属还没确认，看看哪一步会被拦下。</p>
+    <div class="examples"><button type="button" class="btn btn-primary" id="check-sample" hidden data-en="Check the sample draft">用虚构稿试跑预检</button><a href="./agent.json" data-en="Example data · JSON">示例数据 · JSON</a></div>
+    <p role="status" id="sample-result"></p>
+    <p data-en="Verify ownership or permission, then review all remaining issues. Calendar entries are reminders only.">正式审核前，确认素材为原创或已获授权，再逐条核对提示。排期只做提醒。</p>
+    <p data-en="Each file can be up to 180 MiB. The ZIP must also fit within 180 MiB. Backups must be 2 MiB or smaller.">单个素材和整个 ZIP 各限 180 MiB，导入备份限 2 MiB。</p>
+    <p data-en="The test runs in memory. The browser stores real drafts and media metadata locally. Reselect the files after reopening.">试跑只在内存中计算。正式稿件和素材信息保存在当前浏览器，重新打开后要再选原文件。</p>
+  </div>
+</section>
       <footer>
         <div class="contacts"><b>Andy</b><span>微信 / WeChat <strong id="wechat">AIPMAndy</strong></span><button id="copy-wechat" data-en="Copy ID">复制微信号</button></div>
         <div class="links">

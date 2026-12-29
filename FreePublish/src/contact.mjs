@@ -16,6 +16,15 @@ function translate(){
   document.title=en?enTitle:pageTitle;
   document.querySelector('meta[name="description"]').content=en?enDesc:pageDesc;
   for (const [node,zh] of labels) node.textContent=t(zh,node.dataset.en);
+  const linkedData=document.querySelector('script[type="application/ld+json"]');
+  if (linkedData && document.getElementById('example-title')) {
+    const product=JSON.parse(linkedData.textContent);
+    product.description=document.querySelector('meta[name="description"]').content;
+    product.subjectOf.inLanguage=document.documentElement.lang;
+    product.subjectOf.name=document.getElementById('example-title').textContent;
+    product.subjectOf.acceptedAnswer.text=document.querySelector('#example p[data-en]').textContent;
+    linkedData.textContent=JSON.stringify(product);
+  }
   for (const [node,key,zh,eng] of attributes) node.setAttribute(key,t(zh,eng));
   const button=document.getElementById('language');
   button.textContent=t('English','中文');

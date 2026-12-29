@@ -8,6 +8,7 @@
   <title>FreeGIF · 图片和文字制作循环 GIF</title>
   <meta name="description" content="用照片和文字制作循环 GIF。六种动效，逐帧预览，选择画幅、时长与帧率，直接在浏览器本地导出。">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="FreeGIF · AI 导读 / AI guide">
+  <link rel="alternate" type="application/json" href="./agent.json" title="FreeGIF · 输入与输出示例 / Input and output">
   <link rel="canonical" href="https://aipmandy.github.io/FreeGIF/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Andy">
@@ -27,7 +28,7 @@
   <meta name="twitter:description" content="用照片和文字制作循环 GIF。六种动效，逐帧预览，选择画幅、时长与帧率，直接在浏览器本地导出。">
   <meta name="twitter:image" content="https://aipmandy.github.io/FreeGIF/preview.png">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeGIF","url":"https://aipmandy.github.io/FreeGIF/","description":"用照片和文字制作循环 GIF。六种动效，逐帧预览，选择画幅、时长与帧率，直接在浏览器本地导出。","image":"https://aipmandy.github.io/FreeGIF/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeGIF","url":"https://aipmandy.github.io/FreeGIF/","description":"用照片和文字制作循环 GIF。六种动效，逐帧预览，选择画幅、时长与帧率，直接在浏览器本地导出。","image":"https://aipmandy.github.io/FreeGIF/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"subjectOf":{"@type":"Question","name":"没有照片，怎么做一张 16 帧的 GIF？","url":"https://aipmandy.github.io/FreeGIF/#example","inLanguage":"zh-CN","acceptedAnswer":{"@type":"Answer","text":"用内置小橘子，选弹跳、1:1、240 px、2 秒和 8 fps。点「生成 GIF」就能预览 16 帧、240 × 240 像素的循环动图。"}}}</script>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fffbf4;--paper:#fff;--ink:#261e1a;--muted:#6a6058;--line:#ded8ce;--accent:#c53c0e;--tint:#fff1e5;--stage:#f8f3eb;--dot:#dcd3c4;--focus:#3159dc}
@@ -180,6 +181,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px}
  .make a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;white-space:nowrap;padding:10px 8px;min-height:46px;color:var(--accent)}
  #player{scroll-margin-top:10px}
 }
+
+#example{display:grid;gap:clamp(1.1rem,4vw,4rem);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;padding-block:32px;scroll-margin-block:16px}
+#example h2{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.35;margin:0;letter-spacing:-.025em;text-wrap:balance}
+#example p{font-size:15px;line-height:1.65;margin:0 0 .65rem;max-width:68ch;text-wrap:pretty}
+#example a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#example .examples{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;margin-bottom:.8rem}
+#example .examples a{margin:0}
+@media(max-width:760px){#example{grid-template-columns:minmax(0,1fr);padding-block:22px;gap:14px}}
+#example{border-top:1px solid var(--line)}#example .start{color:var(--accent);font-weight:bold}
 </style>
 </head>
 <body id="top">
@@ -214,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px}
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M3 20v4h22v-4M14 19V4M7 11l7-7 7 7"/></svg></span>
           <img id="image-a" hidden alt="已选图片" data-alt="Selected image">
           <span><strong data-en="Choose a photo">选择图片</strong><small id="state-a">点击上传或拖拽图片</small></span>
-          <small class="formats">PNG, JPG, WebP<br>≤ 18 MB</small>
+          <small class="formats">PNG, JPG, WebP<br>≤ 18 MiB</small>
         </label>
         <div id="flip-upload" hidden>
           <label class="drop" id="drop-b"><input type="file" id="file-b" accept="image/png,image/jpeg,image/webp">
@@ -252,11 +262,24 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px}
     </section>
   </div>
 </section>
+<section id="example" aria-labelledby="example-title">
+  <div>
+    <h2 id="example-title" data-en="How do I make a 16-frame GIF without a photo?">没有照片，怎么做一张 16 帧的 GIF？</h2>
+  </div>
+  <div>
+    <p data-en="Keep the sample orange and choose Bounce, 1:1, 240 px, 2 seconds and 8 fps. Select Generate GIF to preview a looping 240 × 240 GIF with 16 frames.">用内置小橘子，选弹跳、1:1、240 px、2 秒和 8 fps。点「生成 GIF」就能预览 16 帧、240 × 240 像素的循环动图。</p>
+    <p data-en="Scrub the timeline to check each frame. Generate again after editing the caption.">保存前可以拖动进度条逐帧检查。修改文案后请重新生成。</p>
+    <div class="examples"><a class="start" href="#studio" data-en="Open editor ↑">回到制作器 ↑</a><a href="./agent.json" data-en="Example data · JSON">示例数据 · JSON</a></div>
+    <p data-en="A crossfade needs two photos. Choose Bounce for the sample. If the export exceeds the memory limit, reduce the width to 240 px.">双图切换要两张照片。只用示例时选弹跳。导出提示超限时，先把宽度降到 240 px。</p>
+    <p data-en="You can also use PNG, JPEG or WebP, up to 18 MiB and 24 megapixels per image.">自选 PNG、JPEG 或 WebP，每张上限 18 MiB、2400 万像素。</p>
+    <p data-en="Images and text stay in this browser. Save your GIF before closing the tab.">照片和文字在本机处理，关页前记得保存。</p>
+  </div>
+</section>
 <section id="how">
   <h2 data-en="Make your first loop">第一次做动图</h2>
   <div id="faq">
     <details><summary data-en="Can I use the little orange?">没有照片也能做吗？</summary><p data-en="Yes. Choose a motion and type a caption. Drag the slider to pause on a frame. Generate the GIF, then save or share it. Crossfade needs two photos.">可以。给小橘子选个动作，写一句话，拖动进度条检查每一帧。点生成后保存文件，支持的设备上也能直接分享。双图切换需要两张自己的图片。</p></details>
-    <details><summary data-en="Which photos work?">可以用哪些图片？</summary><p data-en="Use a PNG, JPEG or WebP up to 18 MB and 24 megapixels. Images are cropped to a square in the center. For a smaller GIF, try 240 px, 2 seconds and 8 fps.">支持 PNG、JPEG 和 WebP，每张不超过 18 MB 和 2400 万像素，画面会居中裁成正方形。想让文件小一点，可以试试 240 px、2 秒、8 fps。</p></details>
+    <details><summary data-en="Which photos work?">可以用哪些图片？</summary><p data-en="Use a PNG, JPEG or WebP up to 18 MiB and 24 megapixels. Images are cropped to a square in the center. For a smaller GIF, try 240 px, 2 seconds and 8 fps.">支持 PNG、JPEG 和 WebP，每张不超过 18 MiB 和 2400 万像素，画面会居中裁成正方形。想让文件小一点，可以试试 240 px、2 秒、8 fps。</p></details>
     <details><summary data-en="Where are photos processed?">图片会被上传吗？</summary><p data-en="Your browser draws and encodes every frame locally. Save your file before closing the tab. FreeGIF animates photos without AI video generation. Sticker platforms have their own review rules.">绘制与编码都在浏览器本地完成，请在关页前保存文件。FreeGIF 给图片加动效，不生成 AI 视频。表情平台有各自的审核要求。</p></details>
     <details><summary data-en="Where is the source?">在哪能看到源码？</summary><p><span data-en="This editor runs on GitHub Pages on desktop and mobile. The repository also includes a Python CLI that uses Pillow.">网页版托管在 GitHub Pages，手机和电脑都能用。仓库还提供依赖 Pillow 的 Python 命令行工具。</span> <a href="https://github.com/AIPMAndy/FreeGIF">GitHub ↗</a></p></details>
   </div>
@@ -288,6 +311,15 @@ function translate(){
   document.title=en?enTitle:pageTitle;
   document.querySelector('meta[name="description"]').content=en?enDesc:pageDesc;
   for (const [node,zh] of labels) node.textContent=t(zh,node.dataset.en);
+  const linkedData=document.querySelector('script[type="application/ld+json"]');
+  if (linkedData && document.getElementById('example-title')) {
+    const product=JSON.parse(linkedData.textContent);
+    product.description=document.querySelector('meta[name="description"]').content;
+    product.subjectOf.inLanguage=document.documentElement.lang;
+    product.subjectOf.name=document.getElementById('example-title').textContent;
+    product.subjectOf.acceptedAnswer.text=document.querySelector('#example p[data-en]').textContent;
+    linkedData.textContent=JSON.stringify(product);
+  }
   for (const [node,key,zh,eng] of attributes) node.setAttribute(key,t(zh,eng));
   const button=document.getElementById('language');
   button.textContent=t('English','中文');
@@ -813,7 +845,7 @@ function controls(){
 }
 async function loadImage(file) {
   if (!file || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error(t('请选择 PNG、JPG 或 WebP 图片','Choose a PNG, JPG or WebP image.'));
-  if (file.size > 18 * 1024 * 1024) throw new Error(t('单张图片请控制在 18 MB 以内','Choose an image up to 18 MB.'));
+  if (file.size > 18 * 1024 * 1024) throw new Error(t('单张图片请控制在 18 MiB 以内','Choose an image up to 18 MiB.'));
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();

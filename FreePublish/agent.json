@@ -1,0 +1,80 @@
+{
+  "name": "FreePublish",
+  "url": "https://aipmandy.github.io/FreePublish/",
+  "kind": "static browser task guide",
+  "loginRequired": false,
+  "uploadRequired": false,
+  "guide": "https://aipmandy.github.io/FreePublish/llms.txt",
+  "cite": "https://aipmandy.github.io/FreePublish/#example",
+  "ui": {
+    "zh": "https://aipmandy.github.io/FreePublish/?lang=zh#example",
+    "en": "https://aipmandy.github.io/FreePublish/?lang=en#example"
+  },
+  "safeRun": "Use an empty local workspace and the supplied sample. Keep existing filters and drafts safe. Stop at the preview. No save, clipboard, account, external site or publish action needed.",
+  "zh": {
+    "question": "一份主稿能生成几个版本？会自动发布吗？",
+    "answer": "批量生成会创建小红书、抖音、视频号和哔哩哔哩四份初稿。你可以分别改稿、审核和导出 ZIP，最后由你在各平台手动发布。",
+    "method": "试试虚构稿《周末散步》。素材权属还没确认，看看哪一步会被拦下。",
+    "limits": "单个素材和整个 ZIP 各限 180 MiB，导入备份限 2 MiB。",
+    "privacy": "试跑只在内存中计算。正式稿件和素材信息保存在当前浏览器，重新打开后要再选原文件。",
+    "repair": "正式审核前，确认素材为原创或已获授权，再逐条核对提示。排期只做提醒。"
+  },
+  "en": {
+    "question": "How many drafts does one post create? Does it publish them?",
+    "answer": "Batch generation creates four drafts for RedNote, Douyin, WeChat Channels and Bilibili. Edit and review each draft, export a ZIP and publish manually on each platform.",
+    "method": "Run the check on “Weekend walk”, a sample draft with unconfirmed rights. See what blocks approval.",
+    "limits": "Each file can be up to 180 MiB. The ZIP must also fit within 180 MiB. Backups must be 2 MiB or smaller.",
+    "privacy": "The test runs in memory. The browser stores real drafts and media metadata locally. Reselect the files after reopening.",
+    "repair": "Verify ownership or permission, then review all remaining issues. Calendar entries are reminders only."
+  },
+  "example": {
+    "input": {
+      "title": "周末散步",
+      "source": "沿河走一圈。",
+      "rights": "unknown",
+      "platforms": "batch defaults",
+      "source_en": "A walk along the river.",
+      "title_en": "Weekend walk"
+    },
+    "expected": {
+      "drafts": [
+        "xiaohongshu",
+        "douyin",
+        "channels",
+        "bilibili"
+      ],
+      "block": "rights",
+      "approvable": 0,
+      "saved": false,
+      "published": false
+    },
+    "failure": {
+      "code": "rights",
+      "severity": "block",
+      "retry": "Only select owned or licensed after verifying the rights. Review each version again."
+    },
+    "limits": {
+      "mediaBytes": 188743680,
+      "archiveBytes": 188743680,
+      "backupImportBytes": 2097152
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "#check-sample"
+      },
+      {
+        "action": "read",
+        "target": "#sample-result"
+      }
+    ],
+    "filesIncludedInSimulation": false
+  },
+  "entry": "https://aipmandy.github.io/FreePublish/#example",
+  "factSources": [
+    "https://aipmandy.github.io/FreePublish/src/core.mjs",
+    "https://aipmandy.github.io/FreePublish/src/zip.mjs",
+    "https://aipmandy.github.io/FreePublish/src/media.mjs",
+    "https://aipmandy.github.io/FreePublish/src/app.mjs"
+  ]
+}

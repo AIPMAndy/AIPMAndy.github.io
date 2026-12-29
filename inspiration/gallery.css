@@ -128,3 +128,12 @@ dialog small{display:block;margin-top:8px}
 }
 @media(max-width:364px){.brand{font-size:18px}nav{font-size:12px;gap:9px}#language{padding-left:8px}.wrap{width:calc(100% - 24px)}.meta,#sort,#saved{font-size:12px}.meta{gap:8px}#saved{padding-inline:8px;gap:5px}#tabs button{padding-inline:9px}.contacts,.links{font-size:13px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.poster{transition:none}.art:hover .poster{transform:none}}
+
+#example{display:grid;gap:clamp(1.1rem,4vw,4rem);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;padding-block:32px;scroll-margin-block:16px}
+#example h2{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.35;margin:0;letter-spacing:-.025em;text-wrap:balance}
+#example p{font-size:15px;line-height:1.65;margin:0 0 .65rem;max-width:68ch;text-wrap:pretty}
+#example a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#example .examples{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;margin-bottom:.8rem}
+#example .examples a{margin:0}
+@media(max-width:760px){#example{grid-template-columns:minmax(0,1fr);padding-block:22px;gap:14px}}
+#example{border-bottom:1px solid var(--ink);margin-bottom:40px}#example .start{color:var(--pop);font-weight:bold}.fallback li[id]{scroll-margin-block-start:1.5rem}.fallback li:target{outline:2px solid var(--pop);outline-offset:3px}

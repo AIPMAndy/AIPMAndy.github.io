@@ -2,12 +2,29 @@
 
 > 浏览器本地 GIF 制作工具。支持漂浮、弹跳、摇摆、呼吸、双图切换和打字标题。可拖动时间轴逐帧查看，无需登录，原图留在本机。
 
+## 没有照片，怎么做一张 16 帧的 GIF？
+
+用内置小橘子，选弹跳、1:1、240 px、2 秒和 8 fps。点「生成 GIF」就能预览 16 帧、240 × 240 像素的循环动图。
+
+保存前可以拖动进度条逐帧检查。修改文案后请重新生成。
+
+双图切换要两张照片。只用示例时选弹跳。导出提示超限时，先把宽度降到 240 px。
+
+自选 PNG、JPEG 或 WebP，每张上限 18 MiB、2400 万像素。照片和文字在本机处理，关页前记得保存。
+
+Keep the sample orange and choose Bounce, 1:1, 240 px, 2 seconds and 8 fps. Select Generate GIF to preview a looping 240 × 240 GIF with 16 frames. A crossfade needs two photos. Choose Bounce for the sample. If the export exceeds the memory limit, reduce the width to 240 px. You can also use PNG, JPEG or WebP, up to 18 MiB and 24 megapixels per image. Images and text stay in this browser. Save your GIF before closing the tab.
+
+- [页面示例与依据](https://aipmandy.github.io/FreeGIF/#example)
+- [可解析的输入、预期输出和错误示例](https://aipmandy.github.io/FreeGIF/agent.json)，静态 JSON 文件，供读取。
+- [English UI](https://aipmandy.github.io/FreeGIF/?lang=en#example)
+- [English guide · JSON](https://aipmandy.github.io/FreeGIF/agent.json) · Scrub the timeline to check each frame. Generate again after editing the caption.
+
 Make a looping GIF from images and text. Scrub through the frames and export locally.
 
 ## 制作与导出
 
 - [FreeGIF 在线编辑器](https://aipmandy.github.io/FreeGIF/)：可直接用示例小橘子试做。选动作、写标题、拖动时间轴检查画面，生成后在关闭标签页前保存 GIF。
-- [第一次做动图](https://aipmandy.github.io/FreeGIF/#how)：双图切换需要两张图片。支持 PNG、JPEG 和 WebP，每张不超过 18 MB 和 2400 万像素，画面居中裁成正方形。
+- [第一次做动图](https://aipmandy.github.io/FreeGIF/#how)：双图切换需要两张图片。支持 PNG、JPEG 和 WebP，每张不超过 18 MiB 和 2400 万像素，画面居中裁成正方形。
 - [文件大小与图片处理常见问题](https://aipmandy.github.io/FreeGIF/#faq)：想减小文件，可以试试 240 px、2 秒、8 fps。逐帧绘制与编码均在本地浏览器中完成。
 
 ## 项目信息

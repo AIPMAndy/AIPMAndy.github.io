@@ -185,3 +185,12 @@ footer button{min-height:40px;font-weight:600;color:var(--brand)}
 @media(max-width:480px){:lang(en) .top-actions .btn{padding-inline:3px}}
 @media(max-width:365px){.nav-button{gap:5px}.navigation .nav-button{font-size:12.5px}.type-buttons button{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+#example{display:grid;gap:clamp(1.1rem,4vw,4rem);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;padding-block:32px;scroll-margin-block:16px}
+#example h2{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.35;margin:0;letter-spacing:-.025em;text-wrap:balance}
+#example p{font-size:15px;line-height:1.65;margin:0 0 .65rem;max-width:68ch;text-wrap:pretty}
+#example a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#example .examples{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;margin-bottom:.8rem}
+#example .examples a{margin:0}
+@media(max-width:760px){#example{grid-template-columns:minmax(0,1fr);padding-block:22px;gap:14px}}
+#example{margin-inline:var(--pad);border-top:1px solid var(--line)}#sample-result:not(:empty){margin-bottom:1rem;padding:.8rem;border-inline-start:3px solid var(--brand);background:var(--panel)}#check-sample[hidden]{display:none}

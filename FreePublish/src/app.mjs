@@ -151,7 +151,7 @@ function renderDashboard(){
     <div class="type-buttons" role="group" aria-label="${t('素材类型','Post format')}">
       ${Object.entries(types()).map(([key,label])=>`<button data-format="${key}" aria-pressed="${key===startKind}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>${label}</button>`).join('')}
     </div>
-    <div class="btn-group">${btn('new',t('开始写主稿 →','Open editor →'),true)}${btn('demo',t('载入体验示例','Try a sample'))}</div></div>
+    <div class="btn-group">${btn('new',t('开始写主稿 →','Open editor →'),true)}${btn('demo',t('载入示例到内容库','Load example into library'))}<a class="btn" href="#example">${t('只看预检示例','Preview sample checks')}</a></div></div>
     <img src="./sheet.svg" width="410" height="310" alt="">
   </section>
   <section class="journey">
@@ -698,7 +698,7 @@ importInput.addEventListener('change', async function() {
   const file = importInput.files && importInput.files[0];
   importInput.value = '';
   if (!file) return;
-  if (file.size > 2 * 1024 * 1024) { showToast(t('备份超过 2MB，请拆分后导入。','Backup exceeds 2 MB. Split the file before importing.')); return; }
+  if (file.size > 2 * 1024 * 1024) { showToast(t('备份超过 2 MiB，请拆分后导入。','Backup exceeds 2 MiB. Split the file before importing.')); return; }
   try {
     const incoming = importState(JSON.parse(await file.text()));
     if (!confirm(t('导入将替换此浏览器中的整个内容库，同时清空导入数据的审批/发布状态。确定吗？请先导出旧库备份。','Replace this library? Prior approvals, publication markers and activity will be cleared. Back up first.'))) return;
@@ -728,6 +728,30 @@ document.addEventListener('localechange',()=>{
   toastNode.classList.remove('show');
   render(false);
 });
+// An isolated example uses the editor's rules without touching the active library.
+const sampleButton = document.getElementById('check-sample');
+const sampleResult = document.getElementById('sample-result');
+function checkSample() {
+  const sample = createPost('sample-walk');
+  sample.title = t('周末散步', 'Weekend walk');
+  sample.source = t('沿河走一圈。', 'A walk along the river.');
+  const count = ensureVariants(sample);
+  const blocked = Object.keys(sample.variants).filter(platform =>
+    review(sample, platform).some(issue => issue.code === 'rights' && issue.severity === 'block')
+  );
+  sampleResult.textContent = t(
+    '生成 ' + count + ' 份初稿，' + blocked.length + ' 份因权属待确认而无法通过审核。内容库没有新增稿件。',
+    count + ' drafts generated. ' + blocked.length + ' blocked by unconfirmed rights. Your library has no new posts.'
+  );
+}
+if (sampleButton && sampleResult) {
+  sampleButton.hidden = false;
+  sampleButton.addEventListener('click', checkSample);
+  document.addEventListener('localechange', () => {
+    if (sampleResult.textContent) checkSample();
+  });
+}
+
 setView('dashboard');
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('./sw.js').catch(function() { /* offline support is optional */ });
@@ -744,7 +768,7 @@ function localizedError(message){
     '内容 ID 缺失或重复。':'A post ID is missing or repeated.',
     '无效的素材文件。':'Invalid media file.',
     '不接受空文件':'Empty file',
-    '单个素材超过 180MB 当前浏览器处理上限':'A media file exceeds the 180 MB limit',
+    '单个素材超过 180 MiB 当前浏览器处理上限':'A media file exceeds the 180 MiB limit',
     '暂不支持此素材类型':'Unsupported media type'
   };
   return errors[message]||errors[message.split('：')[0]]||message;

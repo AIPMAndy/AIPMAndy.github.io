@@ -85,7 +85,7 @@ export async function buildZip(entries) {
         : null;
     if (!data) throw new Error('无法读取发布包文件：' + name);
     if (data.byteLength > MAX_ARCHIVE_BYTES || offset + 30 + nameBytes.length + data.byteLength > MAX_ARCHIVE_BYTES)
-      throw new Error('发布包超过 180MB 安全上限，请选择较小素材或只下载文字发布说明。');
+      throw new Error('发布包超过 180 MiB 安全上限，请选择较小素材或只下载文字发布说明。');
     const crc = crc32(data);
     const header = localHeader(nameBytes.length, data.byteLength, crc, t);
     const central = centralHeader(nameBytes.length, data.byteLength, crc, t, offset);
@@ -95,6 +95,6 @@ export async function buildZip(entries) {
     centralBytes += central.length + nameBytes.length;
   }
   if (offset + centralBytes + 22 > MAX_ARCHIVE_BYTES)
-    throw new Error('发布包超过 180MB 安全上限。');
+    throw new Error('发布包超过 180 MiB 安全上限。');
   return new Blob([...locals, ...centers, endOfCentral(entries.length, centralBytes, offset)], { type: 'application/zip' });
 }

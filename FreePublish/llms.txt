@@ -2,6 +2,24 @@
 
 > FreePublish 是在浏览器本地运行的内容审核工作台。用一份主稿为不同平台准备文案，逐条审核、打包素材并记录人工发布的结果。
 
+## 一份主稿能生成几个版本？会自动发布吗？
+
+批量生成会创建小红书、抖音、视频号和哔哩哔哩四份初稿。你可以分别改稿、审核和导出 ZIP，最后由你在各平台手动发布。
+
+试试虚构稿《周末散步》。素材权属还没确认，看看哪一步会被拦下。
+
+正式审核前，确认素材为原创或已获授权，再逐条核对提示。排期只做提醒。
+
+单个素材和整个 ZIP 各限 180 MiB，导入备份限 2 MiB。试跑只在内存中计算。正式稿件和素材信息保存在当前浏览器，重新打开后要再选原文件。
+
+Batch generation creates four drafts for RedNote, Douyin, WeChat Channels and Bilibili. Edit and review each draft, export a ZIP and publish manually on each platform. Verify ownership or permission, then review all remaining issues. Calendar entries are reminders only. Each file can be up to 180 MiB. The ZIP must also fit within 180 MiB. Backups must be 2 MiB or smaller. The test runs in memory. The browser stores real drafts and media metadata locally. Reselect the files after reopening.
+
+- [页面示例与依据](https://aipmandy.github.io/FreePublish/#example)
+- [可解析的输入、预期输出和错误示例](https://aipmandy.github.io/FreePublish/agent.json)，静态 JSON 文件，供读取。
+- [English UI](https://aipmandy.github.io/FreePublish/?lang=en#example)
+- [English guide · JSON](https://aipmandy.github.io/FreePublish/agent.json) · Run the check on “Weekend walk”, a sample draft with unconfirmed rights. See what blocks approval.
+- [核心审核规则](https://aipmandy.github.io/FreePublish/src/core.mjs) · [导出上限](https://aipmandy.github.io/FreePublish/src/zip.mjs)
+
 - 作者：Andy（微信 AIPMAndy），官网 https://metaver.vip/
 - [项目许可](https://github.com/AIPMAndy/FreePublish/blob/main/LICENSE) 采用 CC BY-NC 4.0。
 - 工作台语言：中文（zh-CN）、英语（en）

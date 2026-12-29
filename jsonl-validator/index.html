@@ -8,6 +8,7 @@
   <title>FreeJSONL · JSONL 逐行校验与无损转换</title>
   <meta name="description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="转换示例与错行排查">
+  <link rel="alternate" type="application/json" href="./agent.json" title="FreeJSONL · 输入与输出示例 / Input and output">
   <link rel="canonical" href="https://aipmandy.github.io/jsonl-validator/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Andy">
@@ -27,7 +28,7 @@
   <meta name="twitter:description" content="在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。">
   <meta name="twitter:image" content="https://aipmandy.github.io/jsonl-validator/preview.png">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeJSONL","url":"https://aipmandy.github.io/jsonl-validator/","description":"在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。","image":"https://aipmandy.github.io/jsonl-validator/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeJSONL","url":"https://aipmandy.github.io/jsonl-validator/","description":"在本地检查 JSON Lines 和 NDJSON，跳到出错的行，导出 JSON 数组。保留原始大整数、字符串和键名。","image":"https://aipmandy.github.io/jsonl-validator/preview.png","isAccessibleForFree":true,"inLanguage":["zh-CN","en"],"author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"subjectOf":{"@type":"Question","name":"JSONL 转成数组时，大整数会被改写吗？","url":"https://aipmandy.github.io/jsonl-validator/#example","inLanguage":"zh-CN","acceptedAnswer":{"@type":"Answer","text":"FreeJSONL 逐行检查语法，去掉每行首尾空白后把原文拼成 JSON 数组。点击「加载示例」，输出里仍能看到 9007199254740993，第三项是 null。"}}}</script>
   <link rel="stylesheet" href="./editor.css">
 </head>
 <body>
@@ -84,6 +85,24 @@
       </div>
     </section>
   </div>
+<section id="example" aria-labelledby="example-title">
+  <div>
+    <h2 id="example-title" data-en="Will conversion change a large integer in JSONL?">JSONL 转成数组时，大整数会被改写吗？</h2>
+    <pre><code>[
+{"id":9007199254740993,"text":"Large integer"},
+{"id":2,"text":"Hello"},
+null
+]</code></pre>
+  </div>
+  <div>
+    <p data-en="FreeJSONL checks each line, trims outer whitespace and joins the original text into a JSON array. Choose “Try example” to keep 9007199254740993 in the output and null as the third value.">FreeJSONL 逐行检查语法，去掉每行首尾空白后把原文拼成 JSON 数组。点击「加载示例」，输出里仍能看到 9007199254740993，第三项是 null。</p>
+    <p data-en="Download the result as converted.json. A later parser may round large numbers. Use strings for identifiers that must survive across systems.">可把结果下载为 converted.json。下游软件读取时仍可能舍入，跨系统传递的长编号可以用字符串保存。</p>
+    <div class="examples"><a class="start" href="#sample" data-en="Return to the example button">回到「加载示例」</a><a href="./examples/input.jsonl" download>input.jsonl</a><a href="./examples/expected.json" download>expected.json</a><a href="./agent.json" data-en="Example data · JSON">示例数据 · JSON</a></div>
+    <p data-en="Choose “Try an error”, select line 2, remove the comma before the closing brace, then choose “Validate &amp; convert”.">点「试试错行」后选第 2 行，删掉右花括号前的逗号，再点「校验并转换」。</p>
+    <p data-en="Use UTF-8 without a BOM, one JSON value per line, up to 5 MiB. This is a syntax check and lists at most 100 issues.">输入限 5 MiB，使用无 BOM 的 UTF-8，每行一个 JSON 值。仅检查语法，最多列出 100 处错误。</p>
+    <p data-en="Pasted text and opened files are processed in this tab.">粘贴的文本和打开的文件在当前标签页处理。</p>
+  </div>
+</section>
   <section id="guide">
     <h2 data-en="Field notes">使用说明</h2>
       <a href="./llms.txt" data-en="Conversion and debugging examples (Chinese) ↗">转换示例与错行排查 ↗</a>
@@ -122,6 +141,15 @@ function translate(){
   document.title=en?enTitle:pageTitle;
   document.querySelector('meta[name="description"]').content=en?enDesc:pageDesc;
   for (const [node,zh] of labels) node.textContent=t(zh,node.dataset.en);
+  const linkedData=document.querySelector('script[type="application/ld+json"]');
+  if (linkedData && document.getElementById('example-title')) {
+    const product=JSON.parse(linkedData.textContent);
+    product.description=document.querySelector('meta[name="description"]').content;
+    product.subjectOf.inLanguage=document.documentElement.lang;
+    product.subjectOf.name=document.getElementById('example-title').textContent;
+    product.subjectOf.acceptedAnswer.text=document.querySelector('#example p[data-en]').textContent;
+    linkedData.textContent=JSON.stringify(product);
+  }
   for (const [node,key,zh,eng] of attributes) node.setAttribute(key,t(zh,eng));
   const button=document.getElementById('language');
   button.textContent=t('English','中文');

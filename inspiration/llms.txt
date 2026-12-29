@@ -2,6 +2,24 @@
 
 > 先确定要解决的设计问题，再从 9 个分类的 37 个资源里选参考。每个链接都指向 FreeDesign 里对应的资源卡，卡片提供来源与用途。
 
+## 做注册页，怎样把参考案例变成设计提示词？
+
+打开 Page Flows 卡片，在「你打算设计什么？」填入「阅读 App 注册页」。页面会生成一段提示词，请 AI 研究完整操作流程并给出三种原创方案。
+
+想看单屏布局可对照 Mobbin。访问第三方网站前，先看卡片里的使用条件和原站授权。
+
+搜不到时，重置筛选后搜索 Page Flows。复制受限时手动选取提示词。
+
+场景最多 80 个字符，搜索范围是本页收录的 37 个资源。提示词在本页生成。分享卡片只带资源编号，收藏保存在当前浏览器。访问原站会离开本站。
+
+Open the Page Flows card and enter “Reading app sign-up” in the design brief. The generated prompt asks an AI to study a complete flow and suggest three original directions. If there are no matches, reset filters and search for Page Flows. Select the prompt manually if copying is blocked. The brief accepts up to 80 characters. Search covers the 37 resources in this index. The prompt is built locally. Card links share only the resource ID. Favorites stay in this browser. Visiting the source opens a third-party site.
+
+- [页面示例与依据](https://aipmandy.github.io/inspiration/#example)
+- [可解析的输入、预期输出和错误示例](https://aipmandy.github.io/inspiration/agent.json)，静态 JSON 文件，供读取。
+- [English UI](https://aipmandy.github.io/inspiration/?lang=en#example)
+- [English guide · JSON](https://aipmandy.github.io/inspiration/agent.json) · Compare individual screens on Mobbin. Check the card’s access notes and the original site’s terms before using any work.
+- 资源卡片链接仅含资源编号。页面下方附全部 37 个入口。
+
 - [浏览全部设计资源](https://aipmandy.github.io/inspiration/)：搜索名称、场景或授权说明。关闭 JavaScript 时可直接浏览静态目录。
 - [图片加载时怎样避免按钮移位](https://aipmandy.github.io/inspiration/#layout-stability)：对比预留图片空间前后的布局变化。
 

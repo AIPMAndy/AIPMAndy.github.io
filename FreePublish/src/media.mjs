@@ -16,7 +16,7 @@ export function validateMedia(file) {
   if (!file || typeof file.name !== 'string' || typeof file.size !== 'number')
     throw new Error('无效的素材文件。');
   if (file.size === 0) throw new Error('不接受空文件：' + file.name);
-  if (file.size > MAX_SIZE) throw new Error('单个素材超过 180MB 当前浏览器处理上限：' + file.name);
+  if (file.size > MAX_SIZE) throw new Error('单个素材超过 180 MiB 当前浏览器处理上限：' + file.name);
   const kind = maybeType(file);
   if (kind === 'unsupported') throw new Error('暂不支持此素材类型：' + file.name);
   return kind;

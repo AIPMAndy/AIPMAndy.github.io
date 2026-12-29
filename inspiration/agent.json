@@ -1,0 +1,347 @@
+{
+  "name": "FreeDesign",
+  "url": "https://aipmandy.github.io/inspiration/",
+  "kind": "static browser task guide",
+  "loginRequired": false,
+  "uploadRequired": false,
+  "guide": "https://aipmandy.github.io/inspiration/llms.txt",
+  "cite": "https://aipmandy.github.io/inspiration/#example",
+  "ui": {
+    "zh": "https://aipmandy.github.io/inspiration/?lang=zh#example",
+    "en": "https://aipmandy.github.io/inspiration/?lang=en#example"
+  },
+  "safeRun": "Use an empty local workspace and the supplied sample. Keep existing filters and drafts safe. Stop at the preview. No save, clipboard, account, external site or publish action needed.",
+  "zh": {
+    "question": "做注册页，怎样把参考案例变成设计提示词？",
+    "answer": "打开 Page Flows 卡片，在「你打算设计什么？」填入「阅读 App 注册页」。页面会生成一段提示词，请 AI 研究完整操作流程并给出三种原创方案。",
+    "method": "想看单屏布局可对照 Mobbin。访问第三方网站前，先看卡片里的使用条件和原站授权。",
+    "limits": "场景最多 80 个字符，搜索范围是本页收录的 37 个资源。",
+    "privacy": "提示词在本页生成。分享卡片只带资源编号，收藏保存在当前浏览器。访问原站会离开本站。",
+    "repair": "搜不到时，重置筛选后搜索 Page Flows。复制受限时手动选取提示词。"
+  },
+  "en": {
+    "question": "How do I turn a reference into a prompt for a sign-up screen?",
+    "answer": "Open the Page Flows card and enter “Reading app sign-up” in the design brief. The generated prompt asks an AI to study a complete flow and suggest three original directions.",
+    "method": "Compare individual screens on Mobbin. Check the card’s access notes and the original site’s terms before using any work.",
+    "limits": "The brief accepts up to 80 characters. Search covers the 37 resources in this index.",
+    "privacy": "The prompt is built locally. Card links share only the resource ID. Favorites stay in this browser. Visiting the source opens a third-party site.",
+    "repair": "If there are no matches, reset filters and search for Page Flows. Select the prompt manually if copying is blocked."
+  },
+  "example": {
+    "input": {
+      "resource": "03-3",
+      "brief": "阅读 App 注册页",
+      "brief_en": "Reading app sign-up"
+    },
+    "expected": {
+      "name": "Page Flows",
+      "fragment": "#ref-03-3",
+      "prompt_contains": [
+        "阅读 App 注册页",
+        "Page Flows",
+        "https://pageflows.com/",
+        "三种原创方案"
+      ],
+      "en_contains": [
+        "Reading app sign-up",
+        "Page Flows",
+        "https://pageflows.com/",
+        "three original"
+      ]
+    },
+    "failure": {
+      "input": {
+        "search": "zz-no-resource-921"
+      },
+      "expected": "#empty",
+      "retry": "Reset filters with #resetFilters. Search for Page Flows.",
+      "action": "#q"
+    },
+    "limits": {
+      "briefMaxUTF16Units": 80,
+      "categories": 9,
+      "resources": 37
+    },
+    "steps": [
+      {
+        "action": "open-fragment",
+        "target": "#ref-03-3"
+      },
+      {
+        "action": "fill",
+        "target": "#brief",
+        "value": "阅读 App 注册页"
+      },
+      {
+        "action": "read",
+        "target": "#prompt"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "name": "Behance",
+      "category": "方向",
+      "use": "完整品牌项目的视觉统一性",
+      "card": "https://aipmandy.github.io/inspiration/#ref-01-1",
+      "source": "https://www.behance.net/"
+    },
+    {
+      "name": "Dribbble",
+      "category": "方向",
+      "use": "局部界面、构图和细节",
+      "card": "https://aipmandy.github.io/inspiration/#ref-01-2",
+      "source": "https://dribbble.com/"
+    },
+    {
+      "name": "Designspiration",
+      "category": "方向",
+      "use": "按颜色与风格寻找灵感",
+      "card": "https://aipmandy.github.io/inspiration/#ref-01-3",
+      "source": "https://www.designspiration.com/"
+    },
+    {
+      "name": "Are.na",
+      "category": "方向",
+      "use": "跨媒介主题和研究板",
+      "card": "https://aipmandy.github.io/inspiration/#ref-01-4",
+      "source": "https://www.are.na/"
+    },
+    {
+      "name": "Awwwards",
+      "category": "网页",
+      "use": "实验性网站与高完成度交互",
+      "card": "https://aipmandy.github.io/inspiration/#ref-02-1",
+      "source": "https://www.awwwards.com/"
+    },
+    {
+      "name": "Siteinspire",
+      "category": "网页",
+      "use": "按风格和类型筛选网站",
+      "card": "https://aipmandy.github.io/inspiration/#ref-02-2",
+      "source": "https://www.siteinspire.com/"
+    },
+    {
+      "name": "Land-book",
+      "category": "网页",
+      "use": "落地页与页面段落",
+      "card": "https://aipmandy.github.io/inspiration/#ref-02-3",
+      "source": "https://land-book.com/"
+    },
+    {
+      "name": "Lapa Ninja",
+      "category": "网页",
+      "use": "营销页面结构和转化",
+      "card": "https://aipmandy.github.io/inspiration/#ref-02-4",
+      "source": "https://www.lapa.ninja/"
+    },
+    {
+      "name": "One Page Love",
+      "category": "网页",
+      "use": "单页网站的叙事",
+      "card": "https://aipmandy.github.io/inspiration/#ref-02-5",
+      "source": "https://onepagelove.com/"
+    },
+    {
+      "name": "Mobbin",
+      "category": "产品 UI",
+      "use": "真实产品界面与用户流程",
+      "card": "https://aipmandy.github.io/inspiration/#ref-03-1",
+      "source": "https://mobbin.com/"
+    },
+    {
+      "name": "Refero",
+      "category": "产品 UI",
+      "use": "产品页面与组件参考",
+      "card": "https://aipmandy.github.io/inspiration/#ref-03-2",
+      "source": "https://refero.design/"
+    },
+    {
+      "name": "Page Flows",
+      "category": "产品 UI",
+      "use": "完整操作流程",
+      "card": "https://aipmandy.github.io/inspiration/#ref-03-3",
+      "source": "https://pageflows.com/"
+    },
+    {
+      "name": "Figma Community",
+      "category": "产品 UI",
+      "use": "设计文件和 UI Kit",
+      "card": "https://aipmandy.github.io/inspiration/#ref-03-4",
+      "source": "https://www.figma.com/community"
+    },
+    {
+      "name": "Brand New",
+      "category": "品牌",
+      "use": "品牌识别与改版",
+      "card": "https://aipmandy.github.io/inspiration/#ref-04-1",
+      "source": "https://www.underconsideration.com/brandnew/"
+    },
+    {
+      "name": "It's Nice That",
+      "category": "品牌",
+      "use": "平面、插画与创意",
+      "card": "https://aipmandy.github.io/inspiration/#ref-04-2",
+      "source": "https://www.itsnicethat.com/"
+    },
+    {
+      "name": "BP&O",
+      "category": "品牌",
+      "use": "品牌识别与包装",
+      "card": "https://aipmandy.github.io/inspiration/#ref-04-3",
+      "source": "https://bpando.org/"
+    },
+    {
+      "name": "Packaging of the World",
+      "category": "品牌",
+      "use": "包装和产品视觉",
+      "card": "https://aipmandy.github.io/inspiration/#ref-04-4",
+      "source": "https://packagingoftheworld.com/"
+    },
+    {
+      "name": "Fonts In Use",
+      "category": "字体",
+      "use": "真实项目的字体使用",
+      "card": "https://aipmandy.github.io/inspiration/#ref-05-1",
+      "source": "https://fontsinuse.com/"
+    },
+    {
+      "name": "Typewolf",
+      "category": "字体",
+      "use": "字体搭配与趋势",
+      "card": "https://aipmandy.github.io/inspiration/#ref-05-2",
+      "source": "https://www.typewolf.com/"
+    },
+    {
+      "name": "Fontshare",
+      "category": "字体",
+      "use": "字体选择与风格",
+      "card": "https://aipmandy.github.io/inspiration/#ref-05-3",
+      "source": "https://www.fontshare.com/"
+    },
+    {
+      "name": "Google Fonts",
+      "category": "字体",
+      "use": "字体预览和组合",
+      "card": "https://aipmandy.github.io/inspiration/#ref-05-4",
+      "source": "https://fonts.google.com/"
+    },
+    {
+      "name": "Coolors",
+      "category": "配色",
+      "use": "快速比较配色",
+      "card": "https://aipmandy.github.io/inspiration/#ref-06-1",
+      "source": "https://coolors.co/"
+    },
+    {
+      "name": "Adobe Color",
+      "category": "配色",
+      "use": "色轮与主题实验",
+      "card": "https://aipmandy.github.io/inspiration/#ref-06-2",
+      "source": "https://color.adobe.com/"
+    },
+    {
+      "name": "Realtime Colors",
+      "category": "配色",
+      "use": "把颜色放进实际 UI",
+      "card": "https://aipmandy.github.io/inspiration/#ref-06-3",
+      "source": "https://www.realtimecolors.com/"
+    },
+    {
+      "name": "WebAIM",
+      "category": "配色",
+      "use": "文字与背景对比度",
+      "card": "https://aipmandy.github.io/inspiration/#ref-06-4",
+      "source": "https://webaim.org/resources/contrastchecker/"
+    },
+    {
+      "name": "Motionographer",
+      "category": "动效",
+      "use": "动态设计与广告",
+      "card": "https://aipmandy.github.io/inspiration/#ref-07-1",
+      "source": "https://motionographer.com/"
+    },
+    {
+      "name": "Art of the Title",
+      "category": "动效",
+      "use": "片头与视觉叙事",
+      "card": "https://aipmandy.github.io/inspiration/#ref-07-2",
+      "source": "https://www.artofthetitle.com/"
+    },
+    {
+      "name": "Vimeo Staff Picks",
+      "category": "动效",
+      "use": "精选短片与影像",
+      "card": "https://aipmandy.github.io/inspiration/#ref-07-3",
+      "source": "https://vimeo.com/channels/staffpicks"
+    },
+    {
+      "name": "LottieFiles",
+      "category": "动效",
+      "use": "轻量 UI 动效",
+      "card": "https://aipmandy.github.io/inspiration/#ref-07-4",
+      "source": "https://lottiefiles.com/"
+    },
+    {
+      "name": "ArtStation",
+      "category": "3D / 插画",
+      "use": "概念设计与 3D",
+      "card": "https://aipmandy.github.io/inspiration/#ref-08-1",
+      "source": "https://www.artstation.com/"
+    },
+    {
+      "name": "Sketchfab",
+      "category": "3D / 插画",
+      "use": "交互式 3D 结构",
+      "card": "https://aipmandy.github.io/inspiration/#ref-08-2",
+      "source": "https://sketchfab.com/"
+    },
+    {
+      "name": "Poly Haven",
+      "category": "3D / 插画",
+      "use": "材质、光照和场景",
+      "card": "https://aipmandy.github.io/inspiration/#ref-08-3",
+      "source": "https://polyhaven.com/"
+    },
+    {
+      "name": "Spline",
+      "category": "3D / 插画",
+      "use": "3D 网页视觉表达",
+      "card": "https://aipmandy.github.io/inspiration/#ref-08-4",
+      "source": "https://spline.design/"
+    },
+    {
+      "name": "Penpot",
+      "category": "组件",
+      "use": "开源设计协作与原型",
+      "card": "https://aipmandy.github.io/inspiration/#ref-09-1",
+      "source": "https://penpot.app/"
+    },
+    {
+      "name": "Figma",
+      "category": "组件",
+      "use": "原型和组件协作",
+      "card": "https://aipmandy.github.io/inspiration/#ref-09-2",
+      "source": "https://www.figma.com/"
+    },
+    {
+      "name": "shadcn/ui",
+      "category": "组件",
+      "use": "可组合 UI 组件",
+      "card": "https://aipmandy.github.io/inspiration/#ref-09-3",
+      "source": "https://ui.shadcn.com/"
+    },
+    {
+      "name": "Magic UI",
+      "category": "组件",
+      "use": "细节动效和组件",
+      "card": "https://aipmandy.github.io/inspiration/#ref-09-4",
+      "source": "https://magicui.design/"
+    }
+  ],
+  "entry": "https://aipmandy.github.io/inspiration/#ref-03-3",
+  "factSources": [
+    "https://aipmandy.github.io/inspiration/#ref-03-3",
+    "https://aipmandy.github.io/inspiration/#ref-03-1"
+  ]
+}
