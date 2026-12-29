@@ -23,7 +23,7 @@ def main():
         assert marker in html, f"source missing {marker}"
 
     doc = fitz.open(OUT)
-    assert 2 <= len(doc) <= 20, f"unexpected PDF page count: {len(doc)}"
+    assert 2 <= len(doc) <= 40, f"unexpected PDF page count: {len(doc)}"
     urls, extracted_chars = [], 0
     qa_dir = ROOT / "pdf" / "qa"
     qa_dir.mkdir(parents=True, exist_ok=True)

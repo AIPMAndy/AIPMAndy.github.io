@@ -29,7 +29,7 @@
 
 ## 门户目录与 PDF 出版
 
-根目录 `index.html` 的 **schema.org ItemList** 定义了门户展示的项目和顺序。网页列表、项目导读和 PDF 的入口都按这份清单核对。项目总数见 PDF 版本记录 `pdf/edition.json`。
+根目录 `index.html` 的 **schema.org ItemList** 定义了门户展示的项目和顺序。网页列表按 Free 系列、实战手册、Skill 与 Agent 工具、在线工具分组，并以静态 HTML 列出全部公开仓库，项目导读和 PDF 的入口都按这份清单核对。项目总数见 PDF 版本记录 `pdf/edition.json`。可用 `python scripts/rebuild_portal_catalog.py` 按 GitHub 公开仓库列表重建目录。
 
 - 在线筛选：`assets/portal-catalog.js` 在浏览器本地执行搜索、分类、重置与 TXT 导出，用户输入不上传。
 - 正式 PDF：`pdf/andy-open-source-catalog.pdf`。由 `scripts/build_portal_pdf.py` 从 `index.html` 自动读取项目名、链接和顺序，按目录版式生成，**不是独立编造的项目成果**。

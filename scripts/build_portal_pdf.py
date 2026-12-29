@@ -45,13 +45,14 @@ def source_items(html: str):
                 if positions != list(range(1, len(items) + 1)):
                     raise ValueError("ItemList positions have gaps or duplicates")
                 for row in items:
-                    if not row["url"].startswith(BASE) or not row.get("name"):
-                        raise ValueError("Invalid title or non-portal URL")
+                    url = row.get("url") or ""
+                    if not row.get("name") or not url.startswith("https://"):
+                        raise ValueError("Invalid title or non-https URL")
                 return items
     raise ValueError("Missing JSON-LD ItemList: authoritative PDF source")
 
 def group(row):
-    slug = row["url"][len(BASE):].lower()
+    slug = row["url"].replace(BASE, "").replace("https://github.com/AIPMAndy/", "").lower()
     title = row["name"].lower()
     if any(x in slug for x in ("student", "job", "career", "offer", "salary", "unemployment", "executive")):
         return "职业与求职"
