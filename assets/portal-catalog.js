@@ -11,7 +11,7 @@
   const empty = document.getElementById('catalog-empty');
   const reset = document.getElementById('catalog-reset');
   const exportButton = document.getElementById('catalog-export');
-  const rows = Array.from(section.querySelectorAll(':scope > ul > li'));
+  const rows = Array.from(section.querySelectorAll('ul.catalog-list > li'));
   const groups = [
     ['career', /student|career|job|offer|salary|unemployment|executive|求职|职场/],
     ['tools', /free|photo|watermark|cover|gif|token|iptest|paper|工具/],
@@ -24,8 +24,9 @@
     const title = link ? link.textContent.trim() : '';
     const href = link ? link.href : '';
     const hay = (node.textContent + ' ' + href).toLocaleLowerCase('zh-CN');
+    const declared = node.getAttribute('data-category');
     const group = groups.find(([, re]) => re.test(hay));
-    return {node, title, href, hay, category: group ? group[0] : 'other'};
+    return {node, title, href, hay, category: declared || (group ? group[0] : 'other')};
   });
   let shown = data;
 
@@ -41,6 +42,10 @@
     count.textContent = '显示 ' + shown.length + ' / ' + data.length + ' 个项目';
     empty.hidden = shown.length !== 0;
     exportButton.disabled = shown.length === 0;
+    section.querySelectorAll('.catalog-group').forEach((group) => {
+      const visible = Array.from(group.querySelectorAll('ul.catalog-list > li')).some((node) => !node.hidden);
+      group.hidden = !visible;
+    });
   }
   search.addEventListener('input', update);
   category.addEventListener('change', update);

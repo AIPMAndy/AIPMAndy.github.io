@@ -11,15 +11,20 @@ try {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto('http://127.0.0.1:8123/', {waitUntil:'domcontentloaded'});
-    const rows = page.locator('#sites > ul > li');
+    const rows = page.locator('#sites ul.catalog-list > li');
     const original = await rows.count();
-    assert.ok(original >= 44, 'portal should retain all original directory items');
+    assert.ok(original >= 160, 'portal should list the full public repository catalog');
     await page.locator('#catalog-count').getByText(`${original} / ${original}`).waitFor();
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const entities = blocks.flatMap(block => { const data = JSON.parse(block); return data['@graph'] || [data]; });
     const entries = entities.find(x => x['@type'] === 'ItemList').itemListElement;
     assert.equal(entries.length, original);
-    assert.deepEqual(entries.map(x => x.url), await page.locator('#sites > ul > li > a').evaluateAll(links => links.map(a => a.href)));
+    assert.deepEqual(entries.map(x => x.url), await page.locator('#sites ul.catalog-list > li > a:first-of-type').evaluateAll(links => links.map(a => a.href)));
+    const html = await page.content();
+    for (const repo of ['awesome-openclaw-skills-CN','AndySoul','FreeDesign','LivePPT','youzi-trading-skill','PPTskill','goskill','dna-memory','MDskill-Web','FreeToken','FreeCloud','FreeDeal','FreePassword','FreeRemake','FreeBuilder','FreeDrama','FreeKit']) {
+      assert.match(html, new RegExp(repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'missing flagship repo ' + repo);
+    }
+    assert.equal(html.includes('https://aipmandy.github.io/AndyVideoSkill-site'), false, 'empty AndyVideoSkill-site redirects should be removed');
     await page.locator('#catalog-search').fill('FreeGIF');
     await page.locator('#catalog-count').getByText(`1 / ${original}`).waitFor();
     assert.equal(await rows.filter({ visible:true }).count(), 1);
