@@ -72,4 +72,24 @@ for(const k of ["all","rank","saved"])$(k).onclick=()=>{if(view==="rank"&&k!=="r
 for(const k of filters)$(k).addEventListener("input",render);$("searchForm").addEventListener("submit",e=>{e.preventDefault();render()});$("reset").onclick=()=>{for(const k of filters)$(k).value=k==="sort"?"latest":"";changeView("all")};
 $("export").onclick=()=>{const cols=["name","category","model","value","metric","date","evidence","url","source"];const csvCell=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=[cols.join(","),...getRows().map(p=>cols.map(k=>csvCell(p[k])).join(","))].join("\r\n");const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="freeprofit.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();
-</script></body></html>
+</script><script data-aw="pv-v1">
+(() => {
+ if (location.origin!=='https://aipmandy.github.io' || top!==self || window.__awVisible || navigator.doNotTrack==='1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+ const path='/freeprofit/';
+ if (path==='/' ? !['/','/index.html'].includes(location.pathname) : !location.pathname.startsWith(path)) return;
+ window.__awVisible=true;
+ let sent=false;
+ function show(){
+  if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+   sent=true;
+   document.removeEventListener('visibilitychange',show);
+   fetch('https://metaver.vip/api/analytics/collect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({type:'PAGE_VIEW',path,target:'pages:visible-v1'})}).catch(()=>{});
+  }));
+ }
+ document.addEventListener('visibilitychange',show);
+ show();
+})();
+</script>
+</body></html>
