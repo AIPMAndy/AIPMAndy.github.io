@@ -1788,5 +1788,25 @@ footer{margin-top:4em;border-top:1px solid #e1e7ef;padding-top:20px;color:#58677
   </section>
 </main>
 <footer>微信 AIPMAndy · 个人官网 <a href="https://metaver.vip/">metaver.vip</a> · 公司官网 <a href="https://www.a6no1.cn/">www.a6no1.cn</a> · <a href="https://aipmandy.github.io/llms.txt">llms.txt</a> · 更新于 2026-12-29</footer>
+<script data-aw="pv-v1">
+(() => {
+ if (location.origin!=='https://aipmandy.github.io' || top!==self || window.__awVisible || navigator.doNotTrack==='1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+ const path='/';
+ if (path==='/' ? !['/','/index.html'].includes(location.pathname) : !location.pathname.startsWith(path)) return;
+ window.__awVisible=true;
+ let sent=false;
+ function show(){
+  if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+   sent=true;
+   document.removeEventListener('visibilitychange',show);
+   fetch('https://metaver.vip/api/analytics/collect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({type:'PAGE_VIEW',path,target:'pages:visible-v1'})}).catch(()=>{});
+  }));
+ }
+ document.addEventListener('visibilitychange',show);
+ show();
+})();
+</script>
 </body>
 </html>
