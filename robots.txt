@@ -26,8 +26,10 @@ User-agent: MistralAI-User
 User-agent: cohere-ai
 User-agent: KimiBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://aipmandy.github.io/sitemap-index.xml

@@ -1,0 +1,325 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "aipmandy.github.io 公开目录数据（静态只读）",
+    "version": "1.0.0",
+    "summary": "AI酋长Andy GitHub Pages 目录的只读 JSON 资源。",
+    "description": "本站是 GitHub Pages 上的静态站点，没有后端与登录。下面每个路径都是公开的静态 JSON 文件：GET 即可，无需鉴权，没有查询参数、分页或写入。用于让 AI Agent 发现和读取 174 个开源手册与免费工具入口。",
+    "contact": {
+      "name": "AI酋长Andy（AIPMAndy）",
+      "url": "https://metaver.vip/"
+    },
+    "license": {
+      "name": "站点内容与各开源仓库的许可见各自仓库 LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://aipmandy.github.io",
+      "description": "GitHub Pages（静态）"
+    }
+  ],
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "全部开源手册与免费工具目录",
+        "description": "174 个入口（88 个本站页面 + 86 个 GitHub 仓库）。可按 items[].name / description 关键词匹配，按 group / category 过滤；hosted=true 表示在本站直接可用，repo 指向 GitHub 仓库。",
+        "responses": {
+          "200": {
+            "description": "完整目录（静态文件，无分页、无服务端筛选）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ai-catalog.json": {
+      "get": {
+        "operationId": "getAiCatalog",
+        "summary": "AI 可引用资源目录（ai-catalog）",
+        "description": "本站文档与 88 个本站页面的资源条目（specVersion 1.0）。",
+        "responses": {
+          "200": {
+            "description": "资源目录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mcp/server-card": {
+      "get": {
+        "operationId": "getMcpServerCard",
+        "summary": "MCP 只读资源卡",
+        "description": "说明本站没有远程 MCP RPC 端点，只提供静态 JSON / 文本资源；resources 列出可直接 GET 的地址。",
+        "responses": {
+          "200": {
+            "description": "MCP server card",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServerCard"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "type": "object",
+        "required": [
+          "specVersion",
+          "url",
+          "count",
+          "items"
+        ],
+        "properties": {
+          "specVersion": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "language": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "description": "目录更新日期 YYYY-MM-DD"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "free",
+              "handbooks",
+              "skills",
+              "tools",
+              "other"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "hosted": {
+            "type": "boolean",
+            "description": "true = 在 aipmandy.github.io 本站可直接使用"
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "对应的 GitHub 仓库"
+          }
+        }
+      },
+      "AiCatalog": {
+        "type": "object",
+        "required": [
+          "specVersion",
+          "host",
+          "entries"
+        ],
+        "properties": {
+          "specVersion": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "host": {
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              },
+              "identifier": {
+                "type": "string"
+              }
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "identifier",
+                "displayName",
+                "type",
+                "url"
+              ],
+              "properties": {
+                "identifier": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "McpServerCard": {
+        "type": "object",
+        "required": [
+          "name",
+          "serverInfo",
+          "description",
+          "resources"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "serverInfo": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          },
+          "protocolVersion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "transport": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "capabilities": {
+            "type": "object"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "documentation": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

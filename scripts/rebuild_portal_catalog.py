@@ -545,6 +545,80 @@ def update_llms(items: list[dict]) -> None:
     )
 
 
+MACHINE_GROUPS = [
+    ("free", "Free 系列"),
+    ("handbooks", "实战手册"),
+    ("skills", "Skill 与 Agent 工具"),
+    ("tools", "在线工具"),
+    ("other", "其他开源项目"),
+]
+
+MACHINE_DOC_ENTRIES = [
+    {"identifier": "urn:air:aipmandy.github.io:docs:agents", "displayName": "aipmandy.github.io · AGENTS.md", "type": "text/markdown", "url": PORTAL + "AGENTS.md", "description": "Agent guide: how to use this static catalog, key facts about the author and citation rules."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:llms", "displayName": "aipmandy.github.io · llms.txt", "type": "text/plain", "url": PORTAL + "llms.txt", "description": "Curated index of AI Chief Andy's open-source handbooks and free tools."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:llms-full", "displayName": "aipmandy.github.io · llms-full.txt", "type": "text/plain", "url": PORTAL + "llms-full.txt", "description": "Full text directory of every public repository and hosted page on this site."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:catalog", "displayName": "aipmandy.github.io · catalog.json", "type": "application/json", "url": PORTAL + "catalog.json", "description": "Machine-readable catalog of hosted tools and open-source handbooks (name, url, description, group, category)."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:openapi", "displayName": "aipmandy.github.io · OpenAPI", "type": "application/json", "url": PORTAL + "openapi.json", "description": "OpenAPI 3.1 description of the static read-only JSON endpoints."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:mcp-card", "displayName": "aipmandy.github.io · MCP server card", "type": "application/json", "url": PORTAL + "api/mcp/server-card", "description": "Read-only resource card for agents; static site, no remote RPC."},
+    {"identifier": "urn:air:aipmandy.github.io:docs:sitemap", "displayName": "aipmandy.github.io · sitemap", "type": "application/xml", "url": PORTAL + "sitemap.xml", "description": "All indexable URLs published on this site."},
+]
+
+
+def machine_slug(item: dict) -> str:
+    url = item["url"]
+    if url.startswith(PORTAL):
+        path = url[len(PORTAL):].strip("/")
+        return re.sub(r"[^a-z0-9]+", "-", path.split("/")[0].lower()).strip("-") or "index"
+    name = item.get("repo") or url.rstrip("/").split("/")[-1]
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def update_machine_catalog(items: list[dict]) -> None:
+    """Keep catalog.json and .well-known/ai-catalog.json in sync with the portal."""
+    catalog_items = []
+    for item in items:
+        catalog_items.append({
+            "id": machine_slug(item),
+            "name": item["name"],
+            "url": item["url"],
+            "description": item.get("desc") or "",
+            "group": item["group"],
+            "category": item.get("category") or "",
+            "hosted": item["url"].startswith(PORTAL),
+            "repo": item.get("github") or None,
+        })
+    catalog = {
+        "specVersion": "1.0",
+        "name": "AI酋长Andy（AIPMAndy）开源手册与免费工具目录",
+        "description": "AI酋长Andy 在 GitHub Pages 与 GitHub 上公开的开源手册、免费工具与 Agent 技能入口。",
+        "url": PORTAL,
+        "language": "zh-CN",
+        "updated": DATE,
+        "count": len(catalog_items),
+        "groups": [{"id": key, "label": label} for key, label in MACHINE_GROUPS],
+        "items": catalog_items,
+    }
+    (ROOT / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    entries = [dict(entry) for entry in MACHINE_DOC_ENTRIES]
+    for item in catalog_items:
+        if item["hosted"]:
+            entries.append({
+                "identifier": f"urn:air:aipmandy.github.io:site:{item['id']}",
+                "displayName": item["name"],
+                "type": "text/html",
+                "url": item["url"],
+                "description": item["description"],
+            })
+    ai = {
+        "specVersion": "1.0",
+        "host": {"displayName": "AI酋长Andy · aipmandy.github.io", "identifier": "aipmandy.github.io"},
+        "entries": entries,
+    }
+    well_known = ROOT / ".well-known"
+    well_known.mkdir(exist_ok=True)
+    (well_known / "ai-catalog.json").write_text(json.dumps(ai, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def update_sitemap(items: list[dict]) -> None:
     urls = [
         (PORTAL, DATE),
@@ -601,6 +675,7 @@ def main() -> None:
     INDEX.write_text(update_index(html_text, items), encoding="utf-8")
     update_llms(items)
     update_sitemap(items)
+    update_machine_catalog(items)
     print(
         json.dumps(
             {

@@ -1,0 +1,1773 @@
+{
+  "specVersion": "1.0",
+  "name": "AI酋长Andy（AIPMAndy）开源手册与免费工具目录",
+  "description": "AI酋长Andy 在 GitHub Pages 与 GitHub 上公开的开源手册、免费工具与 Agent 技能入口。",
+  "url": "https://aipmandy.github.io/",
+  "language": "zh-CN",
+  "updated": "2026-12-30",
+  "count": 174,
+  "groups": [
+    {
+      "id": "free",
+      "label": "Free 系列"
+    },
+    {
+      "id": "handbooks",
+      "label": "实战手册"
+    },
+    {
+      "id": "skills",
+      "label": "Skill 与 Agent 工具"
+    },
+    {
+      "id": "tools",
+      "label": "在线工具"
+    },
+    {
+      "id": "other",
+      "label": "其他开源项目"
+    }
+  ],
+  "items": [
+    {
+      "id": "freetoken",
+      "name": "FreeToken｜免费 AI API Token 资源库 2026：Gemini、OpenRouter、Groq、DeepSeek、Qwen",
+      "url": "https://aipmandy.github.io/FreeToken/",
+      "description": "FreeToken 整理免费 AI API Key 与 Token 获取指南，涵盖 Gemini、OpenRouter、Groq、Cloudflare、DeepSeek、Qwen。官方核验、额度限制、使用步骤，一站查询。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeToken"
+    },
+    {
+      "id": "freedesign",
+      "name": "FreeDesign｜开发者设计资源大全：120+ 精选 UI 组件库、设计系统、3D 与 AI 设…",
+      "url": "https://github.com/AIPMAndy/FreeDesign",
+      "description": "开发者设计资源大全：120+ 精选 UI 组件库、设计系统、3D 与 AI 设计工具（2026）｜Awesome design resources for developers",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freefound",
+      "name": "FreeFound — 先做产品，再谈融资",
+      "url": "https://aipmandy.github.io/FreeFound/",
+      "description": "FreeFound：从想法到第一个真实用户。查找黑客松、开发者社区、创业学习资源与孵化机构，先做 Demo，再验证需求。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeFound"
+    },
+    {
+      "id": "freeapi",
+      "name": "FreeAPI｜免费公共 API 精选目录：按分类整理，JSON + Markdown",
+      "url": "https://github.com/AIPMAndy/FreeAPI",
+      "description": "免费公共 API 精选目录：按分类整理，JSON + Markdown｜A curated collection of free public APIs, organized by category.",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freedocs",
+      "name": "FreeDocs｜飞书知识库自托管平替：一个 Codex Skill 搭建、迁移、验收并备份 O…",
+      "url": "https://github.com/AIPMAndy/FreeDocs",
+      "description": "飞书知识库自托管平替：一个 Codex Skill 搭建、迁移、验收并备份 Outline｜Self-hosted Outline knowledge base in one Codex Skill",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freenas",
+      "name": "FreeNAS｜NAS 私有数据中心实战手册",
+      "url": "https://aipmandy.github.io/FreeNAS/",
+      "description": "从设备选购和存储规划读起，查阅备份、Docker 部署和 AI 智能体接入教程。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeNAS"
+    },
+    {
+      "id": "freephoto",
+      "name": "FreePhoto｜免费在线图片压缩、格式转换、调整尺寸 · 本地处理不上传",
+      "url": "https://aipmandy.github.io/FreePhoto/",
+      "description": "📷 FreePhoto：免费开源的本地图片工具箱，压缩 / 调尺寸 / 格式转换 / 去 EXIF，图片不上传服务器，支持批量与 PWA",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreePhoto"
+    },
+    {
+      "id": "freecityfilm",
+      "name": "FreeCityFilm：开源 AI 电影级城市/家乡宣传片制作引擎（50.5…",
+      "url": "https://github.com/AIPMAndy/FreeCityFilm",
+      "description": "🎬 FreeCityFilm：开源 AI 电影级城市/家乡宣传片制作引擎（50.5% 弧线硬切锁帧 + 35mm 胶片调色 + 行楷书法朱印 + 地标铭牌 + 广电混音 + Agent 工作流）。特别献给醒觉社社员。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freecover",
+      "name": "FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图",
+      "url": "https://aipmandy.github.io/FreeCover/",
+      "description": "FreeCover 是免费开源的社交媒体封面制作工具。无需登录与付费，在浏览器本地编辑小红书、Threads、X、YouTube、公众号等平台封面，一键导出高清 PNG。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeCover"
+    },
+    {
+      "id": "freeesp32",
+      "name": "FreeESP32｜从开发板点灯开始学 ESP32",
+      "url": "https://aipmandy.github.io/FreeESP32/",
+      "description": "从接线、编译和烧录入手，配合例程排查问题。编译通过后仍需在开发板上验证。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeESP32"
+    },
+    {
+      "id": "freeredact",
+      "name": "FreeRedact｜免费在线截图打码工具 · 截图隐私遮挡，本地处理不上传",
+      "url": "https://aipmandy.github.io/FreeRedact/",
+      "description": "FreeRedact CN，一款浏览器本地运行的免费开源截图隐私遮挡工具。拖动黑框遮挡手机号、姓名、地址、账号和密钥，导出新 PNG，不上传原图。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeRedact"
+    },
+    {
+      "id": "freecloud",
+      "name": "FreeCloud · 云优惠雷达｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/FreeCloud/",
+      "description": "追踪官方云服务器、AI 工具与 Agent 部署优惠，记下价格、条件与核对时间。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeCloud"
+    },
+    {
+      "id": "freegeo",
+      "name": "FreeGEO｜AI 搜索引用核查",
+      "url": "https://aipmandy.github.io/FreeGEO/",
+      "description": "记录同一个问题在改版前后的回答和引文，逐条核对 AI 引用了哪个页面。工作台在本地浏览器运行。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeGEO"
+    },
+    {
+      "id": "freewatermark",
+      "name": "FreeWatermark · 浏览器本地加水印｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/FreeWatermark/",
+      "description": "品牌预设、平铺、署名、品牌条与批量导出。手机可用，不上传原图。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeWatermark"
+    },
+    {
+      "id": "freeacademia",
+      "name": "FreeAcademia｜科研资助与算力申请目录",
+      "url": "https://aipmandy.github.io/FreeAcademia/",
+      "description": "按学生或独立研究者等身份筛选项目，核对申请资格。现金、云算力和 API 额度分别列出。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeAcademia"
+    },
+    {
+      "id": "freeaiworld",
+      "name": "FreeAIWorld — 免费开源 AI 世界与工具探索项目（Free 系列）",
+      "url": "https://github.com/AIPMAndy/FreeAIWorld",
+      "description": "FreeAIWorld — 免费开源 AI 世界与工具探索项目（Free 系列）",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freebody",
+      "name": "FreeBody｜人体系统图谱与任务调度实验",
+      "url": "https://aipmandy.github.io/FreeBody/",
+      "description": "查阅人体十一大系统的原理，比较固定调度和反馈调度下的任务积压。供教学与工程研究使用。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeBody"
+    },
+    {
+      "id": "freebuffett",
+      "name": "FreeBuffett｜Free, bilingual, source-linked research…",
+      "url": "https://github.com/AIPMAndy/FreeBuffett",
+      "description": "Free, bilingual, source-linked research toolkit for learning from Warren Buffett's published work (no investment advice).",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freebuilder",
+      "name": "FreeBuilder：从一句想法做出本地能跑的产品，并让你看懂它离生产还差什么",
+      "url": "https://github.com/AIPMAndy/FreeBuilder",
+      "description": "FreeBuilder：从一句想法做出本地能跑的产品，并让你看懂它离生产还差什么。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freecat",
+      "name": "FreeCat｜互动虚拟猫与养猫指南",
+      "url": "https://aipmandy.github.io/FreeCat/",
+      "description": "和虚拟猫互动，浏览猫咪品种，收藏喜欢的品种并学习日常照护。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeCat"
+    },
+    {
+      "id": "freecite",
+      "name": "freecite｜Audit how AI answer engines see your si…",
+      "url": "https://github.com/AIPMAndy/freecite",
+      "description": "Audit how AI answer engines see your site: crawlers, renderability, answer-readiness, citations.",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freedankoe",
+      "name": "FreeDanKoe：一人商业实验室，独立研究 Dan Koe 的公开思想，提…",
+      "url": "https://github.com/AIPMAndy/FreeDanKoe",
+      "description": "FreeDanKoe：一人商业实验室，独立研究 Dan Koe 的公开思想，提供个人品牌定位、服务产能测算与经营实验工具。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freedeal",
+      "name": "FreeDeal 生活羊毛雷达：汇总公开线报源，按生活场景分类，附原文链接与核对时间",
+      "url": "https://github.com/AIPMAndy/FreeDeal",
+      "description": "FreeDeal 生活羊毛雷达：汇总公开线报源，按生活场景分类，附原文链接与核对时间。Open-source life deals radar.",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freedrama",
+      "name": "FreeDrama｜AI 短剧分镜与成本记录",
+      "url": "https://aipmandy.github.io/FreeDrama/",
+      "description": "把剧本拆成分镜，逐镜记录角色、字幕、生成费用和人工验收结果。项目保存在当前浏览器里，换设备前请导出备份。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeDrama"
+    },
+    {
+      "id": "freefootage",
+      "name": "FreeFootage｜Open, license-aware stock video discove…",
+      "url": "https://github.com/AIPMAndy/FreeFootage",
+      "description": "Open, license-aware stock video discovery MCP server and CLI for AI agents (no paid API key required).",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freegif",
+      "name": "FreeGIF · 浏览器本地 GIF｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/FreeGIF/",
+      "description": "弹跳、漂浮、摇摆、呼吸、双图切换与动态标题。不登录、不上传原图。由本站目录托管。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeGIF"
+    },
+    {
+      "id": "freegrant",
+      "name": "FreeGrant｜政策与创业补贴查询",
+      "url": "https://aipmandy.github.io/FreeGrant/",
+      "description": "按所在地区和申请人身份筛选政策，核对官方依据，整理申请材料并记录进度。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeGrant"
+    },
+    {
+      "id": "freegroup",
+      "name": "FreeGroup｜AI 学习圈入口",
+      "url": "https://aipmandy.github.io/FreeGroup/",
+      "description": "查看飞书学习群的实时空位和加入方式。管理员可用开源代码维护自己的学习群入口。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeGroup"
+    },
+    {
+      "id": "freeinvite-card",
+      "name": "FreeInvite-Card｜Bilingual, offline HTML invitation card…",
+      "url": "https://invite.a6no1.cn/",
+      "description": "Bilingual, offline HTML invitation card generator · 免费中英文产品邀请卡生成器",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/FreeInvite-Card"
+    },
+    {
+      "id": "freekit",
+      "name": "FreeKit · 星觉科技与 AI酋长Andy 的免费网页工具箱与中英双语开…",
+      "url": "https://k.a6no1.cn/",
+      "description": "FreeKit · 星觉科技与 AI酋长Andy 的免费网页工具箱与中英双语开源导航站（k.a6no1.cn）。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/FreeKit"
+    },
+    {
+      "id": "freelaunch",
+      "name": "FreeLaunch｜发售测算与 30 天日历",
+      "url": "https://aipmandy.github.io/FreeLaunch/",
+      "description": "填入触达人数、成本和交付上限，估算能接多少单、还能剩多少钱，再导出发售计划。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeLaunch"
+    },
+    {
+      "id": "freelife",
+      "name": "FreeLife｜家庭消费权益与比价",
+      "url": "https://aipmandy.github.io/FreeLife/",
+      "description": "按地区和场景查询育儿、出行等权益，比较换机净支出和商家报价。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeLife"
+    },
+    {
+      "id": "freelocalai",
+      "name": "FreeLocalAI｜本地 AI 模型筛选与部署",
+      "url": "https://aipmandy.github.io/FreeLocalAI/",
+      "description": "按本机内存和运行器估算模型部署需求，查阅模型许可、量化文件和部署命令。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeLocalAI"
+    },
+    {
+      "id": "freemacon",
+      "name": "FreeMacOn｜Mac 定时保持唤醒",
+      "url": "https://aipmandy.github.io/FreeMacOn/",
+      "description": "在 macOS 菜单栏设置保持唤醒的时长和电量保护，方便长时间运行本地任务。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeMacOn"
+    },
+    {
+      "id": "freepassword",
+      "name": "FreePassword｜自建密码库：Vaultwarden + Cloudflare Tunnel +…",
+      "url": "https://github.com/AIPMAndy/FreePassword",
+      "description": "自建密码库：Vaultwarden + Cloudflare Tunnel + 每日 AES-256 加密备份。零订阅费，不用公网 IP，不开端口，手机/电脑/浏览器全同步。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freepqc",
+      "name": "FreePQC｜Open-source Post-Quantum Cryptography R…",
+      "url": "https://github.com/AIPMAndy/FreePQC",
+      "description": "Open-source Post-Quantum Cryptography Readiness Scanner and Migration Assistant",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freepublish",
+      "name": "FreePublish｜多平台内容审核与发布工作台",
+      "url": "https://aipmandy.github.io/FreePublish/",
+      "description": "在本地整理主稿、平台版本和排期，检查要求并打包素材，手动发布后登记作品链接。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreePublish"
+    },
+    {
+      "id": "freeremake",
+      "name": "FreeRemake：开源社媒爆款视频与图文复刻工具，解析参考链接或本地素材，…",
+      "url": "https://github.com/AIPMAndy/FreeRemake",
+      "description": "FreeRemake：开源社媒爆款视频与图文复刻工具，解析参考链接或本地素材，拆解结构，换成自己的内容，交付可编辑工程与对照图",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freeriemann",
+      "name": "FreeRiemann：开源商业机会研究工具，用历史样本建立基线、发现异常，用…",
+      "url": "https://github.com/AIPMAndy/FreeRiemann",
+      "description": "FreeRiemann：开源商业机会研究工具，用历史样本建立基线、发现异常，用实验和 CSV 台账验证净收益，可在本地浏览器运行。",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freesitefactory",
+      "name": "FreeSiteFactory — 开源零成本海外网页工具工厂 / Zero-…",
+      "url": "https://github.com/AIPMAndy/FreeSiteFactory",
+      "description": "FreeSiteFactory — 开源零成本海外网页工具工厂 / Zero-incremental-cash website factory for useful global web tools.",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freestack",
+      "name": "FreeStack — MIT-licensed AI product sta…",
+      "url": "https://github.com/AIPMAndy/FreeStack",
+      "description": "FreeStack — MIT-licensed AI product starter for Cloudflare (community fork of A7s Builder v1.3.0)",
+      "group": "free",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "freewealth",
+      "name": "FreeWealth｜单月经营模拟器",
+      "url": "https://aipmandy.github.io/FreeWealth/",
+      "description": "输入曝光量、价格、成本与可用工时，试算订单量和经营结余。示例数据仅供模拟。",
+      "group": "free",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/FreeWealth"
+    },
+    {
+      "id": "how-to-survive-unemployment",
+      "name": "失业了咋办？Andy 给你保姆级攻略｜失业怎么办、被裁员后怎么办 · 开源版",
+      "url": "https://aipmandy.github.io/how-to-survive-unemployment/",
+      "description": "失业怎么办？被裁员后怎么办？按失业前、7天、3个月、6个月、1年拆解补偿、失业金、社保、医保、公积金、求职和现金流。免费离线开源指南，作者 AI酋长Andy。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/how-to-survive-unemployment"
+    },
+    {
+      "id": "how-to-get-offer",
+      "name": "社招拿 Offer 保姆级指南｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/how-to-get-offer/",
+      "description": "社招拿Offer保姆级指南｜定位、简历、投递内推、面试、谈薪、入职；免费开源，100项可执行任务，离线可用。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/how-to-get-offer"
+    },
+    {
+      "id": "how-to-job-hop-and-raise-salary",
+      "name": "普通人跳槽涨薪保姆级指南｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/",
+      "description": "免费开源职业指南，50项可执行任务和税前年现金拆分计算器",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/how-to-job-hop-and-raise-salary"
+    },
+    {
+      "id": "wechat-account-launch-handbook",
+      "name": "微信公众号从 0 到 1 起号与商业化｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/wechat-account-launch-handbook/",
+      "description": "24 章、30 天 SOP、模板与同源 PDF。不承诺爆款或收入。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/wechat-account-launch-handbook"
+    },
+    {
+      "id": "howtobeanaicreator",
+      "name": "人人都能成为 AI 博主 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/HowToBeAnAICreator/",
+      "description": "普通人从零开始做 AI 博主的可执行开源手册：选题、实测、视频、图文、数据复盘、商单及30天计划。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/HowToBeAnAICreator"
+    },
+    {
+      "id": "muse-guide",
+      "name": "Muse 保姆级使用攻略 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/muse-guide/",
+      "description": "Muse 保姆级使用攻略：28章实践教程、80条可复制指令、12套Agent SOP、风险自检、30天路线。AI酋长Andy维护的独立中文开源手册。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/muse-guide"
+    },
+    {
+      "id": "one-person-ai-income-guide",
+      "name": "一个人，一台电脑，靠 AI 赚钱｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/one-person-ai-income-guide/",
+      "description": "一个人一台电脑靠AI赚钱保姆级攻略：7条服务路线、55项任务、可复制Prompt与模板、免费离线工具。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/one-person-ai-income-guide"
+    },
+    {
+      "id": "rea-guide-cn",
+      "name": "REA 逆向万物·保姆级攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/rea-guide-cn/",
+      "description": "REA Reverse Engineer Anything 保姆级中文教程，Mac+Codex 从零安装，38 章、64 条指令、12 个实验案例、安全合规、证据链、30 天学习路线。AI酋长Andy 开源。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/rea-guide-cn"
+    },
+    {
+      "id": "ai-era-survival-guide",
+      "name": "AI时代不被淘汰保姆级攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/ai-era-survival-guide/",
+      "description": "AI酋长Andy的中国职场2027—2029年职业指南。看未来三年市场变化、30种岗位的AI用法、主业升级与第二收入。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/ai-era-survival-guide"
+    },
+    {
+      "id": "threads-income-handbook",
+      "name": "Threads 赚钱保姆级攻略 2026｜从零起号到真实成交 - AI酋长Andy",
+      "url": "https://aipmandy.github.io/threads-income-handbook/",
+      "description": "24 章 Threads 实战手册：账号定位、发帖与精准互动、咨询、数字产品、联盟营销、商单、B2B 获客及成本测算。来源可查、不承诺收益。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/threads-income-handbook"
+    },
+    {
+      "id": "how-to-earn-usd-from-china",
+      "name": "中国人赚美金保姆级攻略｜海外获客、接单、收美元与税务｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/how-to-earn-usd-from-china/",
+      "description": "中国人赚美金保姆级攻略｜8 种海外收入路线、获客、报价、交付、合规收款与税务",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/how-to-earn-usd-from-china"
+    },
+    {
+      "id": "chatgpt-income-handbook",
+      "name": "ChatGPT 商业实践手册｜从第一份服务到完整交付 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/chatgpt-income-handbook/",
+      "description": "34 章免费实战教程、10 种可验收服务、64 套工作提示词，以及成本核算和交付模板。AI酋长Andy 开源的 ChatGPT 商业实践手册。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chatgpt-income-handbook"
+    },
+    {
+      "id": "github-income-handbook",
+      "name": "用 GitHub 赚钱 · 从 0 到第一笔收入的保姆级攻略 | AI酋长Andy",
+      "url": "https://aipmandy.github.io/github-income-handbook/",
+      "description": "一套更真实的 GitHub 赚钱教程：20章课程、7条变现路线、30天行动表、对抗式审核、红队审查和在线交互工具。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/github-income-handbook"
+    },
+    {
+      "id": "ai-cross-border-ecommerce-playbook",
+      "name": "ai-cross-border-ecommerce-playbook｜AI 跨境电商从零实战开源手册：24 章、96 张操作卡、25 个可追溯案例、…",
+      "url": "https://aipmandy.github.io/ai-cross-border-ecommerce-playbook/",
+      "description": "🌏 AI 跨境电商从零实战开源手册：24 章、96 张操作卡、25 个可追溯案例、30 天计划，覆盖市场选择、选品、供应商、收款物流、AI 内容与第一笔订单；附路线诊断、利润与现金压力测试。免费开源，可离线使用。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/ai-cross-border-ecommerce-playbook"
+    },
+    {
+      "id": "x-income-handbook",
+      "name": "X 赚钱保姆级攻略 2026 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/x-income-handbook/",
+      "description": "2026 年 X（Twitter）赚钱保姆级攻略：七种变现路线、26 章原创教程、30 天执行计划、业务收益测算、平台规则与风控。由 AI酋长Andy 开源维护。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/x-income-handbook"
+    },
+    {
+      "id": "grok-bot-handbook",
+      "name": "Grok Bot 保姆级使用攻略｜26 章中文开源指南 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/grok-bot-handbook/",
+      "description": "免费开源的中文 Grok Bot 指南：26 章、40 套任务模板、36 条常见问题、7 天上手。账号权限、Bot、Skill、Routine 与排错。请用自己的账号验证，别把全部权限交出去。作者 AI酋长Andy。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/grok-bot-handbook"
+    },
+    {
+      "id": "intj-growth-guide",
+      "name": "INTJ 成长必看书影音图鉴｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/intj-growth-guide/",
+      "description": "INTJ 成长必看 41 部电影、电视剧、书籍与纪录片。按系统思维、决策判断、职业商业、沟通关系、情绪管理与执行成长分类，提供具体练习。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/intj-growth-guide"
+    },
+    {
+      "id": "how-to-become-an-executive",
+      "name": "普通人成为高管保姆级指南｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/how-to-become-an-executive/",
+      "description": "免费开源职业指南，50项可执行任务和六维能力证据自评",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/how-to-become-an-executive"
+    },
+    {
+      "id": "aitoken",
+      "name": "aitoken｜AI 会员选购指南 · 2026 年 12 月",
+      "url": "https://aipmandy.github.io/aitoken/",
+      "description": "AI 会员选购指南 · 2026 年 12 月｜按用途比较 ChatGPT 会员、Codex 点数、Gemini 订阅和 API 额度。附 AI酋长Andy 实测笔记、官方计费说明与链动小铺会员入口。微信 AIPMAndy",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/aitoken"
+    },
+    {
+      "id": "aipmandy",
+      "name": "AIPMAndy｜AI酋长Andy 的 GitHub 主页：前腾讯/百度 AI 产品负责人 → …",
+      "url": "https://metaver.vip/",
+      "description": "👤 AI酋长Andy 的 GitHub 主页：前腾讯/百度 AI 产品负责人 → 大模型公司 VP → AI 创业者。面向企业做 AI 获客、面向个人做高管 AI 陪跑，并把实战经验开源成免费中文手册与工具。",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/AIPMAndy"
+    },
+    {
+      "id": "teach-rd-product-handbook",
+      "name": "teach-rd-product-handbook｜让研发具备产品意识的开源训练体系",
+      "url": "https://github.com/AIPMAndy/teach-rd-product-handbook",
+      "description": "让研发具备产品意识的开源训练体系",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ai-china-content-commerce-handbook",
+      "name": "ai-china-content-commerce-handbook｜AI 中国内容电商保姆级实战教程：30 章教程、37 个真实案例、26 套 A…",
+      "url": "https://aipmandy.github.io/ai-china-content-commerce-handbook/",
+      "description": "🛒 AI 中国内容电商保姆级实战教程：30 章教程、37 个真实案例、26 套 AI 提示词与三种利润计算器，覆盖抖音、快手、小红书、视频号与淘宝直播；从选品、SKU 经济账到直播脚本、退货与现金流，强调真实成交验证。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/ai-china-content-commerce-handbook"
+    },
+    {
+      "id": "geo-handbook",
+      "name": "geo-handbook｜GEO Handbook：生成式 AI 搜索实战开源指南",
+      "url": "https://aipmandy.github.io/geo-handbook/",
+      "description": "🤖 GEO Handbook：生成式 AI 搜索实战开源指南。26 章课程、16 个手把手实验、6 种行业演练、25 套模板与 30 天执行计划，让内容被 AI 找到并转化为可核验的商业结果；附官方依据、提示词库与对抗式审核。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/geo-handbook"
+    },
+    {
+      "id": "openandy",
+      "name": "OpenAndy｜把我自己开源：经历、判断、错和代价",
+      "url": "https://aipmandy.github.io/OpenAndy/",
+      "description": "🧭 把我自己开源：经历、判断、错和代价。10 个条目（我是谁 / 时间线 / 九条认知公理 / 决策清单 / 5 份手册）+ 零依赖 CLI 与 llms.txt；所有数字为本人自述、未审计，不承诺收益。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/OpenAndy"
+    },
+    {
+      "id": "ai-awareness-club",
+      "name": "AI醒觉社（AI Awareness Club）｜让 AI 成为利人利己的力量",
+      "url": "https://aipmandy.github.io/AI-Awareness-Club/",
+      "description": "AI醒觉社公开学习站：AI 入门、职业转型、AI 副业、个人 IP、管理者 AI、MBTI 成长。免费开源教程、路径与实际交付模板。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/AI-Awareness-Club"
+    },
+    {
+      "id": "andyyoung",
+      "name": "AndyYoung：90 天护肤与健康习惯手册，支持离线记录睡眠、步数和运动、…",
+      "url": "https://aipmandy.github.io/AndyYoung/",
+      "description": "AndyYoung：90 天护肤与健康习惯手册，支持离线记录睡眠、步数和运动、回顾最近 7 天，并导出 CSV / JSON。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/AndyYoung"
+    },
+    {
+      "id": "embodied-ai-product-manager-guide",
+      "name": "embodied-ai-product-manager-guide｜具身智能产品经理保姆级攻略：从看懂机器人到定义产品、验证能力、做出作品集（中文…",
+      "url": "https://aipmandy.github.io/embodied-ai-product-manager-guide/",
+      "description": "具身智能产品经理保姆级攻略：从看懂机器人到定义产品、验证能力、做出作品集（中文开源手册）｜Embodied AI Product Manager Playbook",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/embodied-ai-product-manager-guide"
+    },
+    {
+      "id": "howtomakemoneyonyoutube",
+      "name": "HowToMakeMoneyOnYouTube｜YouTube 不露脸赚钱保姆级教程：36 章实操指南、90 天带证据任务、5…",
+      "url": "https://aipmandy.github.io/HowToMakeMoneyOnYouTube/",
+      "description": "▶️ YouTube 不露脸赚钱保姆级教程：36 章实操指南、90 天带证据任务、5 个频道案例、36 个原创选题，附数据诊断与收入情景测算。开源可复现、无需强制付费工具，重点是原创价值交付而非 AI 批量洗稿。",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube"
+    },
+    {
+      "id": "infj-career-growth-guide",
+      "name": "INFJ 升职加薪必看书影音指南｜41 部电影、书籍与电视剧",
+      "url": "https://aipmandy.github.io/infj-career-growth-guide/",
+      "description": "INFJ 升职加薪必看书影音指南：41 部电影、电视剧、书籍和纪录片，练习职场表达、价值证明、向上管理、谈判加薪、带队晋升。免费开源。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/infj-career-growth-guide"
+    },
+    {
+      "id": "infj-high-salary-guide",
+      "name": "INFJ 职场拿高薪保姆级攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/infj-high-salary-guide/",
+      "description": "INFJ 职场拿高薪保姆级攻略：选岗、成果表达、升职加薪、求职面试、薪资谈判、边界管理。10 条职业方向、12 个可复制话术、30 天行动清单与薪酬对比工具。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/infj-high-salary-guide"
+    },
+    {
+      "id": "local-business-ai-growth-handbook",
+      "name": "local-business-ai-growth-handbook｜本地实体店 AI 获客开源手册：26 章、104 个动作、30 天计划、18 …",
+      "url": "https://aipmandy.github.io/local-business-ai-growth-handbook/",
+      "description": "本地实体店 AI 获客开源手册：26 章、104 个动作、30 天计划、18 套提示词与线索测算；免费开源，作者 AI酋长Andy",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/local-business-ai-growth-handbook"
+    },
+    {
+      "id": "seo-handbook",
+      "name": "seo-handbook｜SEO Handbook V2：从客户需求、页面建设到抓取、索引、搜索点击、有…",
+      "url": "https://aipmandy.github.io/seo-handbook/",
+      "description": "🔍 SEO Handbook V2：从客户需求、页面建设到抓取、索引、搜索点击、有效咨询与订单的开源实战课程（2026）。覆盖 Google AI 搜索与百度 SEO，附 30 天运营表、站点审计脚本与 4 个行业示例，可离线阅读、可 Pages 部署。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/seo-handbook"
+    },
+    {
+      "id": "workbuddy-handbook",
+      "name": "WorkBuddy 从零到精通｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/workbuddy-handbook/",
+      "description": "22 章、30 个任务模板与 PDF。独立教程，非腾讯官方。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/workbuddy-handbook"
+    },
+    {
+      "id": "chinese-international-student-product-jobs",
+      "name": "中国留学生产品岗位求职攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/chinese-international-student-product-jobs/",
+      "description": "产品实习、APM 与正式岗：从真实 JD 到作品集、模板和 PDF。不承诺录用。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chinese-international-student-product-jobs"
+    },
+    {
+      "id": "chinese-international-student-career-guide",
+      "name": "中国留学生求职全局攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/chinese-international-student-career-guide/",
+      "description": "跨地区路线、资格、材料与 21 个地区页，附模板和 PDF。不承诺录用。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chinese-international-student-career-guide"
+    },
+    {
+      "id": "xiaohongshu-income-handbook",
+      "name": "小红书起号与变现：30天照做实操手册｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/xiaohongshu-income-handbook/",
+      "description": "小红书赚钱保姆级教程：26 章教程、7 条变现路径、30 天行动计划、9 份模板，覆盖蒲公英商单、买手开店与合规税务。",
+      "group": "handbooks",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/xiaohongshu-income-handbook"
+    },
+    {
+      "id": "ai-for-kids",
+      "name": "ai-for-kids｜如何让小学生学会 AI",
+      "url": "https://kid.a6no1.cn/guides/ai-for-kids/",
+      "description": "如何让小学生学会 AI ｜ 写给零基础家长的亲子陪练手册。7 次饭桌练习、4 周纸桥研究、分龄教法和可打印 PDF。星觉教育 AwakeEDU",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ai-for-kids"
+    },
+    {
+      "id": "ai-head-start",
+      "name": "ai-head-start｜如何让孩子靠AI赢在起跑线",
+      "url": "https://kid.a6no1.cn/guides/ai-head-start/",
+      "description": "如何让孩子靠AI赢在起跑线 ｜ 给零基础家长的陪练手册。4 条兴趣路线、8 次亲子实操、一个月的家庭项目和 5 张可打印活动纸。星觉教育 AwakeEDU",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ai-head-start"
+    },
+    {
+      "id": "ai-homework-coach",
+      "name": "ai-homework-coach｜孩子用 AI 写作业怎么办？家长可复制的分步提示、独立换题练习和 AI 泄题检查表",
+      "url": "https://kid.a6no1.cn/guides/ai-homework-coach/",
+      "description": "孩子用 AI 写作业怎么办？家长可复制的分步提示、独立换题练习和 AI 泄题检查表。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ai-homework-coach"
+    },
+    {
+      "id": "ai-knowledge-paid-acquisition-handbook",
+      "name": "ai-knowledge-paid-acquisition-handbook｜知识付费 AI 获客开源手册：咨询/课程/社群/企业培训，24 章、提示词、模…",
+      "url": "https://aipmandy.github.io/ai-knowledge-paid-acquisition-handbook/",
+      "description": "知识付费 AI 获客开源手册：咨询/课程/社群/企业培训，24 章、提示词、模板和 30 天计划；免费开源，作者 AI酋长Andy",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/ai-knowledge-paid-acquisition-handbook"
+    },
+    {
+      "id": "ai-tools-for-families",
+      "name": "ai-tools-for-families｜小学生用什么 AI 好？家长用六道相同的测试题对照工具表现，保留不确定结果，不…",
+      "url": "https://kid.a6no1.cn/guides/ai-tools-for-families/",
+      "description": "小学生用什么 AI 好？家长用六道相同的测试题对照工具表现，保留不确定结果，不必上传孩子资料。",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ai-tools-for-families"
+    },
+    {
+      "id": "ai-without-code-for-kids",
+      "name": "ai-without-code-for-kids｜孩子学 AI 需要先学编程吗？一场不用电脑的亲子实验，手排推荐结果，比较兴趣匹…",
+      "url": "https://kid.a6no1.cn/guides/ai-without-code-for-kids/",
+      "description": "孩子学 AI 需要先学编程吗？一场不用电脑的亲子实验，手排推荐结果，比较兴趣匹配和内容多样性。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ai-without-code-for-kids"
+    },
+    {
+      "id": "aipmandy-github-io",
+      "name": "AIPMAndy.github.io｜AI酋长Andy（@AIPMAndy）开源手册与免费 AI 工具总目录：收录全…",
+      "url": "https://github.com/AIPMAndy/AIPMAndy.github.io",
+      "description": "📚 AI酋长Andy（@AIPMAndy）开源手册与免费 AI 工具总目录：收录全部中文实战教程与本地工具，提供 llms.txt / llms-full.txt / sitemap.xml 供搜索引擎与 AI 识别。",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity 实战手册",
+      "url": "https://aipmandy.github.io/antigravity/",
+      "description": "Google Antigravity 中文实战手册，由本站目录托管。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "antigravity-guide",
+      "name": "antigravity-guide｜Google Antigravity 保姆级实战教程",
+      "url": "https://aipmandy.github.io/antigravity-guide/",
+      "description": "Google Antigravity 保姆级实战教程",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/antigravity-guide"
+    },
+    {
+      "id": "fde-handbook",
+      "name": "fde-handbook｜FDE 保姆级攻略：前线部署工程师（Forward Deployed Engi…",
+      "url": "https://aipmandy.github.io/fde-handbook/",
+      "description": "FDE 保姆级攻略：前线部署工程师（Forward Deployed Engineer）中文开源实战手册，含 24 章课程、离线实验、13 份模板、30 天路线与 PDF（非官方）｜Forward Deployed Engineer Chinese playbook",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/fde-handbook"
+    },
+    {
+      "id": "gemini-handbook",
+      "name": "Gemini 保姆级实战攻略 2026｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/gemini-handbook/",
+      "description": "18 章、32 个实战 Prompt、7 天训练和 30 天项目路径，附免费完整 PDF 与开源源码。独立教程，非 Google 官方。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/gemini-handbook"
+    },
+    {
+      "id": "google-ai-income-handbook",
+      "name": "google-ai-income-handbook｜用 Google AI 赚钱的保姆级中文实战手册：工具链、变现路径与可复制 S…",
+      "url": "https://aipmandy.github.io/google-ai-income-handbook/",
+      "description": "用 Google AI 赚钱的保姆级中文实战手册：工具链、变现路径与可复制 SOP（2026 更新）",
+      "group": "handbooks",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/google-ai-income-handbook"
+    },
+    {
+      "id": "intj-high-salary-guide",
+      "name": "INTJ 职场拿高薪的保姆级攻略 | AI酋长Andy",
+      "url": "https://aipmandy.github.io/intj-high-salary-guide/",
+      "description": "INTJ职场拿高薪保姆级攻略：10章实战路线、7天行动计划、20条岗位定价方法、简历与谈薪模板、税前Offer对比计算器。AI酋长Andy免费开源。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/intj-high-salary-guide"
+    },
+    {
+      "id": "kids-ai-fact-check",
+      "name": "kids-ai-fact-check｜怎么教孩子识别 AI 胡编和假引用？用三张原始资料、八个判断题做家庭事实核查实验",
+      "url": "https://kid.a6no1.cn/guides/kids-ai-fact-check/",
+      "description": "怎么教孩子识别 AI 胡编和假引用？用三张原始资料、八个判断题做家庭事实核查实验。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/kids-ai-fact-check"
+    },
+    {
+      "id": "kids-ai-first-lesson",
+      "name": "kids-ai-first-lesson｜怎么让小朋友学 AI？几岁开始？一堂不用手机的儿童 AI 启蒙课，含分龄玩法、…",
+      "url": "https://kid.a6no1.cn/guides/kids-ai-first-lesson/",
+      "description": "怎么让小朋友学 AI？几岁开始？一堂不用手机的儿童 AI 启蒙课，含分龄玩法、词语预测实验与家庭记录纸。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/kids-ai-first-lesson"
+    },
+    {
+      "id": "nolanvideo",
+      "name": "NolanVideo：诺兰电影级视频创作保姆级攻略与离线导演工作台，含 12 …",
+      "url": "https://aipmandy.github.io/NolanVideo/",
+      "description": "NolanVideo：诺兰电影级视频创作保姆级攻略与离线导演工作台，含 12 章手册、免费 PDF、分镜生成与 AI 导演 Skill｜Nolan-inspired video directing handbook & offline studio",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/NolanVideo"
+    },
+    {
+      "id": "restaurant-ai-customer-acquisition-handbook",
+      "name": "restaurant-ai-customer-acquisition-handbook｜餐饮门店 AI 获客开源手册：26 章、18 组提示词、30 天计划与单单贡献…",
+      "url": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/",
+      "description": "餐饮门店 AI 获客开源手册：26 章、18 组提示词、30 天计划与单单贡献计算，覆盖到店、核销与复购；免费开源，作者 AI酋长Andy",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/restaurant-ai-customer-acquisition-handbook"
+    },
+    {
+      "id": "chinese-international-student-ai-jobs",
+      "name": "中国留学生 AI 岗位求职攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/chinese-international-student-ai-jobs/",
+      "description": "算法、AI 工程与应用工程，含可运行练习与 PDF。不承诺录用。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chinese-international-student-ai-jobs"
+    },
+    {
+      "id": "chinese-international-student-business-jobs",
+      "name": "中国留学生商科岗位求职攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/chinese-international-student-business-jobs/",
+      "description": "咨询、金融会计、市场、运营供应链、经营分析与销售 BD。不承诺录用。",
+      "group": "handbooks",
+      "category": "career",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chinese-international-student-business-jobs"
+    },
+    {
+      "id": "china-overseas-network-guide",
+      "name": "在中国海外网络稳定使用保姆级教程 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/china-overseas-network-guide/",
+      "description": "在中国海外网络稳定使用保姆级教程：12类网络模式、36章实操、30天使用策略、故障排查、主备演练、隐私和安全。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/china-overseas-network-guide"
+    },
+    {
+      "id": "sunxue-practical-guide",
+      "name": "孙学实操攻略 · AI酋长Andy",
+      "url": "https://aipmandy.github.io/sunxue-practical-guide/",
+      "description": "孙学实操攻略：把四小时访谈变成探图、找真实用户、最小试验、个人表达、AI 工作流与7天行动。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/sunxue-practical-guide"
+    },
+    {
+      "id": "zha-gan",
+      "name": "榨干系列｜五篇 AI 工具使用笔记与原文出处",
+      "url": "https://aipmandy.github.io/zha-gan/",
+      "description": "按任务找 GPT Pro、Claude Pro、Muse、Google AI Ultra、Obsidian 的笔记，查编程、视频剪辑、云端计算和本地笔记的案例、原文与发表日期。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "doubao-work-handbook",
+      "name": "豆包工作保姆级实战攻略｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/doubao-work-handbook/",
+      "description": "23 章、32 个任务模板与 PDF。独立教程，非豆包或字节官方。",
+      "group": "handbooks",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/doubao-work-handbook"
+    },
+    {
+      "id": "mdskill-web",
+      "name": "MDskill - Markdown 排版神器",
+      "url": "https://aipmandy.github.io/MDskill-Web/",
+      "description": "专业的 Markdown 编辑器，33 个精美主题，一键复制到微信公众号",
+      "group": "skills",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/MDskill-Web"
+    },
+    {
+      "id": "awesome-openclaw-skills-cn",
+      "name": "awesome-openclaw-skills-CN｜OpenClaw Skills 中文精选：2,868 个社区 Skills 分…",
+      "url": "https://github.com/AIPMAndy/awesome-openclaw-skills-CN",
+      "description": "OpenClaw Skills 中文精选：2,868 个社区 Skills 分类整理 + 国产模型接入指南（DeepSeek/Qwen/GLM/Moonshot）｜Awesome OpenClaw skills in Chinese",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andysoul",
+      "name": "AndySoul｜CLAUDE.md / AGENTS.md 规则模板：放进项目根目录，让 Cl…",
+      "url": "https://github.com/AIPMAndy/AndySoul",
+      "description": "CLAUDE.md / AGENTS.md 规则模板：放进项目根目录，让 Claude Code、Codex、Cursor 少返工（附前后对比）｜Drop-in rules for AI coding agents",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "dna-memory",
+      "name": "dna-memory｜Claude Code / Codex 共用的长期记忆 MCP：本地 Mark…",
+      "url": "https://github.com/AIPMAndy/dna-memory",
+      "description": "Claude Code / Codex 共用的长期记忆 MCP：本地 Markdown/Obsidian 存储，跨工具记住你的项目与偏好｜Local-first shared memory MCP for Claude Code & Codex",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "liveppt",
+      "name": "LivePPT｜把 Markdown / README 一键变成可翻页、可分享的 HTML 演…",
+      "url": "https://aipmandy.github.io/LivePPT/",
+      "description": "把 Markdown / README 一键变成可翻页、可分享的 HTML 演示页（Claude Code Skill）｜Markdown to web slides",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/LivePPT"
+    },
+    {
+      "id": "youzi-trading-skill",
+      "name": "youzi-trading-skill｜A 股超短线游资心法 Skill：情绪周期、龙头战法、复盘模板，适配 Clau…",
+      "url": "https://github.com/AIPMAndy/youzi-trading-skill",
+      "description": "A 股超短线游资心法 Skill：情绪周期、龙头战法、复盘模板，适配 Claude Code / Hermes / OpenClaw（学习用，不构成投资建议）",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "pptskill",
+      "name": "PPTskill｜AI 生成原生可编辑 PPTX 的 Skill：Claude Code/Cod…",
+      "url": "https://github.com/AIPMAndy/PPTskill",
+      "description": "AI 生成原生可编辑 PPTX 的 Skill：Claude Code/Codex/Cursor 一句话出 PPT，形状文字都能直接改｜AI PowerPoint generator (editable .pptx)",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "goskill",
+      "name": "goskill｜长任务执行 Skill：先定成功标准再逐轮验收，让 Claude Code/C…",
+      "url": "https://github.com/AIPMAndy/goskill",
+      "description": "长任务执行 Skill：先定成功标准再逐轮验收，让 Claude Code/Codex 跑完长任务不半途而废｜Goal-driven long-running agent tasks",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ai-invest-agent",
+      "name": "ai-invest-agent｜AI 投资复盘系统：温度计量化估值，覆盖 A股/港股/美股，从拍脑袋到有体系",
+      "url": "https://github.com/AIPMAndy/ai-invest-agent",
+      "description": "AI 投资复盘系统：温度计量化估值，覆盖 A股/港股/美股，从拍脑袋到有体系",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ceoskill",
+      "name": "CEOskill｜AI Agent 的 CEO 决策助手：战略取舍、去偏差、利益相关方分析与推演",
+      "url": "https://github.com/AIPMAndy/CEOskill",
+      "description": "AI Agent 的 CEO 决策助手：战略取舍、去偏差、利益相关方分析与推演｜CEO decision-support skill for AI agents",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "awesome-openclaw-use-cases-cn",
+      "name": "awesome-openclaw-use-cases-cn｜OpenClaw 中文实战案例：真实工作流、提示词、配置与自动化示例",
+      "url": "https://github.com/AIPMAndy/awesome-openclaw-use-cases-cn",
+      "description": "OpenClaw 中文实战案例：真实工作流、提示词、配置与自动化示例｜Chinese OpenClaw use cases with prompts and configs",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "knowme",
+      "name": "KnowMe｜用 ChatGPT/Claude/OpenClaw 聊天记录测 MBTI：不做…",
+      "url": "https://github.com/AIPMAndy/KnowMe",
+      "description": "用 ChatGPT/Claude/OpenClaw 聊天记录测 MBTI：不做问卷，本地分析｜MBTI from your AI chat history",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-writing-skill",
+      "name": "Andy-Writing-Skill｜Andy Writing Skill：一个入口智能调度 AI 写作技能，Thr…",
+      "url": "https://github.com/AIPMAndy/Andy-Writing-Skill",
+      "description": "✍️ Andy Writing Skill：一个入口智能调度 AI 写作技能，Threads / X / 公众号 / 小红书 / 口播 / 商业文案自动路由，离线可用，支持 Claude Code、Codex",
+      "group": "skills",
+      "category": "business",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "github-pages-deploy-skill",
+      "name": "github-pages-deploy-skill｜给 AI Agent 用的零配置 GitHub Pages 部署 Skill",
+      "url": "https://github.com/AIPMAndy/github-pages-deploy-skill",
+      "description": "给 AI Agent 用的零配置 GitHub Pages 部署 Skill｜Zero-config GitHub Pages deployment skill for AI agents",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "soskill",
+      "name": "SoSkill - 开源 Skill 搜索与聚合",
+      "url": "https://github.com/AIPMAndy/soskill",
+      "description": "🔍 SoSkill - 开源 Skill 搜索与聚合 | Open-source Skill Search & Aggregation",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-ip-skill",
+      "name": "andy-ip-skill｜AI驱动的IP内容创作工具箱",
+      "url": "https://github.com/AIPMAndy/andy-ip-skill",
+      "description": "🚀 AI驱动的IP内容创作工具箱 | 29个技能+19个工具 | 文案/PPT/视频/合规全链路 | 让个人品牌打造更简单",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-photo-skill",
+      "name": "Andy-Photo-Skill｜AI 图像与海报风格 Skills 精选目录（15 个），帮助挑选更适合发布的…",
+      "url": "https://github.com/AIPMAndy/Andy-Photo-Skill",
+      "description": "AI 图像与海报风格 Skills 精选目录（15 个），帮助挑选更适合发布的视觉风格｜Curated index of 15 aesthetic Skills for AI agents — posters, zines, editorial photos. Not redistributed.",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "safeskill",
+      "name": "safeskill｜AI Skill 安全扫描：安装前查危险命令、提示注入与密钥泄露，可作 Git…",
+      "url": "https://github.com/AIPMAndy/safeskill",
+      "description": "AI Skill 安全扫描：安装前查危险命令、提示注入与密钥泄露，可作 GitHub Action｜Security scanner for AI agent skills",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "wechat-explosive-article-skill",
+      "name": "wechat-explosive-article-skill｜公众号爆款文章创作方法论 - 多篇融合+人设注入+利他+文笔润色+对抗式审核",
+      "url": "https://github.com/AIPMAndy/wechat-explosive-article-skill",
+      "description": "公众号爆款文章创作方法论 - 多篇融合+人设注入+利他+文笔润色+对抗式审核 | AI-Powered WeChat Article Creation Methodology",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-product-skill",
+      "name": "andy-product-skill｜Andy 的产品方法论整合系统",
+      "url": "https://github.com/AIPMAndy/andy-product-skill",
+      "description": "🚀 Andy 的产品方法论整合系统 | 整合乔布斯、俞军、贝佐斯、马斯克等大师智慧的产品决策操作系统 | Product Decision-Making System",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "dissskill",
+      "name": "你的 AI 什么都说好，DissSkill 专门问：然后呢？用 5 个对抗性视…",
+      "url": "https://github.com/AIPMAndy/DissSkill",
+      "description": "你的 AI 什么都说好，DissSkill 专门问：然后呢？用 5 个对抗性视角找出决策盲区、失败模式与最小验证动作。",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "bpclaw",
+      "name": "BPClaw｜融资BP文档Agent体系 — 深度调研驱动、结构化评分、多格式产出",
+      "url": "https://github.com/AIPMAndy/BPClaw",
+      "description": "🎯 融资BP文档Agent体系 — 深度调研驱动、结构化评分、多格式产出",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "fanzhuanskill",
+      "name": "FanZhuanSkill｜反转大师 - 超级搞笑的反转创作 Skill",
+      "url": "https://github.com/AIPMAndy/FanZhuanSkill",
+      "description": "反转大师 - 超级搞笑的反转创作 Skill | Comedy Plot Twist Master for Claude Code",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "dnaskill",
+      "name": "DNASkill｜把企业知识做成 Agent Skill 的生成器",
+      "url": "https://github.com/AIPMAndy/DNASkill",
+      "description": "把企业知识做成 Agent Skill 的生成器｜Enterprise skill generator for turning company knowledge into Agent Skills.",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "mdskill",
+      "name": "MDskill｜Modern Markdown Editor for Mac - Apple …",
+      "url": "https://github.com/AIPMAndy/MDskill",
+      "description": "Modern Markdown Editor for Mac - Apple Silicon Optimized",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "changying-index-fund-skill",
+      "name": "changying-index-fund-skill｜基于8年实战经验的长赢指数投资体系",
+      "url": "https://github.com/AIPMAndy/changying-index-fund-skill",
+      "description": "基于8年实战经验的长赢指数投资体系 | 150计划核心方法论 | Long-term Index Fund Investment Strategy",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "clearskill",
+      "name": "ClearSkill｜Claude Code skill for safe disk cleanup…",
+      "url": "https://github.com/AIPMAndy/ClearSkill",
+      "description": "Claude Code skill for safe disk cleanup decisions",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ipclawforhealth",
+      "name": "IPClawForHealth｜大健康行业创始人 IP 打造工具 - 用 AI 帮助健康行业创始人口播视频创作",
+      "url": "https://github.com/AIPMAndy/IPClawForHealth",
+      "description": "大健康行业创始人 IP 打造工具 - 用 AI 帮助健康行业创始人口播视频创作",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "3d-dev-skill",
+      "name": "3d-dev-skill｜A lightweight 3D development assistant …",
+      "url": "https://github.com/AIPMAndy/3d-dev-skill",
+      "description": "A lightweight 3D development assistant skill for Claude Code - generate Three.js scenes, process 3D assets, and provide best practices",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-invest-skill",
+      "name": "andy-invest-skill｜AI-powered investment decision system i…",
+      "url": "https://github.com/AIPMAndy/andy-invest-skill",
+      "description": "AI-powered investment decision system integrating portfolio management, risk control, and market intelligence",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "apple-style-video-skill",
+      "name": "Apple-Style-Video-Skill｜苹果风产品视频 Skill：移情、聚焦、印象",
+      "url": "https://github.com/AIPMAndy/Apple-Style-Video-Skill",
+      "description": "苹果风产品视频 Skill：移情、聚焦、印象｜Apple-style product video skill for AI agents (Empathy, Focus, Impute)",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "gaomiduskill",
+      "name": "GaoMiDuSkill｜高密度写作大师 - 创作超高信息密度、言之有物、可验证的内容",
+      "url": "https://github.com/AIPMAndy/GaoMiDuSkill",
+      "description": "高密度写作大师 - 创作超高信息密度、言之有物、可验证的内容 | High-Density Content Creation for Claude Code",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "jobskill",
+      "name": "jobskill｜AI-powered job search management system…",
+      "url": "https://github.com/AIPMAndy/jobskill",
+      "description": "AI-powered job search management system built with Next.js and Claude AI",
+      "group": "skills",
+      "category": "career",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "obsidian-mdskill",
+      "name": "obsidian-mdskill｜Convert Markdown to WeChat Official Acc…",
+      "url": "https://github.com/AIPMAndy/obsidian-mdskill",
+      "description": "Convert Markdown to WeChat Official Account HTML with beautiful styles. One-click copy to WeChat editor.",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "openclaw-doctor",
+      "name": "openclaw-doctor｜OpenClaw Gateway 诊断和修复工具",
+      "url": "https://github.com/AIPMAndy/openclaw-doctor",
+      "description": "🔧 OpenClaw Gateway 诊断和修复工具 | Diagnostic and repair tool for OpenClaw Gateway",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andyvideoskill-site",
+      "name": "AndyVideoSkill｜视频制作工作流与动效示例",
+      "url": "https://github.com/AIPMAndy/AndyVideoSkill-site",
+      "description": "按手头素材和交付要求选制作流程，查看动效示例与操作教程。使用模板前可查看各自的许可。",
+      "group": "skills",
+      "category": "business",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "anthropic-claude-code-agent-handbook",
+      "name": "anthropic-claude-code-agent-handbook｜Claude Code 中文教程：Anthropic Agent 与 Clau…",
+      "url": "https://aipmandy.github.io/anthropic-claude-code-agent-handbook/",
+      "description": "Claude Code 中文教程：Anthropic Agent 与 Claude Code 开源实战手册。含 6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料与可复制 Skill/子 Agent 模板；免费开源，非 Anthropic 官方，作者 AI酋长Andy",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook"
+    },
+    {
+      "id": "awake-game-studio",
+      "name": "awake-game-studio｜星觉游戏工作室开源套件：研发与增长 Skill + 零依赖网页游戏模板 + 文…",
+      "url": "https://github.com/AIPMAndy/awake-game-studio",
+      "description": "星觉游戏工作室开源套件：研发与增长 Skill + 零依赖网页游戏模板 + 文档骨架 + 一条命令开新游戏",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "daichan-skill",
+      "name": "daichan-skill｜待产准备指南 - 系统化的孕晚期到产后恢复全流程参考 Skill for Cl…",
+      "url": "https://github.com/AIPMAndy/daichan-skill",
+      "description": "待产准备指南 - 系统化的孕晚期到产后恢复全流程参考 Skill for Claude Code",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "fablelearning",
+      "name": "fablelearning｜寓言学习法 - 用寓言故事解释抽象概念的 Hermes Agent 技能",
+      "url": "https://github.com/AIPMAndy/fablelearning",
+      "description": "寓言学习法 - 用寓言故事解释抽象概念的 Hermes Agent 技能",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "fireclaw",
+      "name": "FIREClaw - AI驱动的财务自由规划工具，帮助用户实现FIRE（Fin…",
+      "url": "https://github.com/AIPMAndy/FIREClaw",
+      "description": "FIREClaw - AI驱动的财务自由规划工具，帮助用户实现FIRE（Financial Independence Retire Early）",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "htmlskill",
+      "name": "HTMLskill｜Python-first HTML generation framework …",
+      "url": "https://github.com/AIPMAndy/HTMLskill",
+      "description": "Python-first HTML generation framework with design system",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ipclaw-expert-agent-network",
+      "name": "ipclaw-expert-agent-network｜IPClaw 专家网络",
+      "url": "https://metaver.vip/ipclaw",
+      "description": "IPClaw 专家网络｜用一个问题，匹配真人专家和名人蒸馏 Skill。产品展示与官网体验入口。",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/ipclaw-expert-agent-network"
+    },
+    {
+      "id": "ipclaw-for-seniors",
+      "name": "IPClaw-for-Seniors｜IPClaw for Seniors - 让爸妈也能做自己的 IP",
+      "url": "https://github.com/AIPMAndy/IPClaw-for-Seniors",
+      "description": "🌟 IPClaw for Seniors - 让爸妈也能做自己的 IP | 3 分钟发布第一条内容，30 天建立个人品牌",
+      "group": "skills",
+      "category": "workflow",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "ipclaw-speech",
+      "name": "IPClaw-Speech｜IPClaw 生态的 AI 口播助手 - 选题生成与文案创作工具",
+      "url": "https://github.com/AIPMAndy/IPClaw-Speech",
+      "description": "IPClaw 生态的 AI 口播助手 - 选题生成与文案创作工具",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "mindskill",
+      "name": "mindskill｜AI版Xmind - 智能思维导图工具，结合先进AI技术，快速创建、扩展和优化…",
+      "url": "https://github.com/AIPMAndy/mindskill",
+      "description": "AI版Xmind - 智能思维导图工具，结合先进AI技术，快速创建、扩展和优化思维导图",
+      "group": "skills",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andyiptest",
+      "name": "AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航",
+      "url": "https://aipmandy.github.io/AndyIPTest/",
+      "description": "AndyIPTest：开源的 IP 与网络环境检测导航。查询公网 IP、ASN、运营商和浏览器信息，快速进入 DNS 泄漏、WebRTC、IP 信誉、指纹、IPv6、全球网络测试工具。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/AndyIPTest"
+    },
+    {
+      "id": "goodpaper",
+      "name": "GoodPaper — 论文格式检查与基础自动排版｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/GoodPaper/",
+      "description": "GoodPaper：开源 Word 论文格式检查与基础自动排版。识别模板样式差异、导出批量报告，免费在本机部署。由 AI酋长Andy 开源维护。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/GoodPaper"
+    },
+    {
+      "id": "global-opportunity-radar",
+      "name": "global-opportunity-radar｜全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号",
+      "url": "https://aipmandy.github.io/global-opportunity-radar/",
+      "description": "🌍 全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号。25 个经济体、历史趋势与对比分析，开放数据自动更新，适合创业者、AI 产品经理与独立开发者做市场对比。",
+      "group": "tools",
+      "category": "other",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/global-opportunity-radar"
+    },
+    {
+      "id": "oswebsite",
+      "name": "OSWebsite｜可交互的个人网站操作系统：多主题、5 种设备模式、零构建 Vanilla JS…",
+      "url": "https://aipmandy.github.io/OSWebsite/",
+      "description": "可交互的个人网站操作系统：多主题、5 种设备模式、零构建 Vanilla JS 个人主页",
+      "group": "tools",
+      "category": "other",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/OSWebsite"
+    },
+    {
+      "id": "andy-image",
+      "name": "AndyImage｜全球 AI 生图玩法库",
+      "url": "https://aipmandy.github.io/andy-image/",
+      "description": "按模型与用途浏览公开生图案例、Agent Skill 和工作流，保留原始来源。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "astra-gallery",
+      "name": "astra-gallery｜GPT-6.3 Astra 作品集 · Bilingual creative …",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/",
+      "description": "GPT-6.3 Astra 作品集 · Bilingual creative index with 175 source posts, 30 hands-on exercises and four original Canvas animations.",
+      "group": "tools",
+      "category": "other",
+      "hosted": false,
+      "repo": "https://github.com/AIPMAndy/astra-gallery"
+    },
+    {
+      "id": "inspiration",
+      "name": "FreeDesign｜按设计问题找参考",
+      "url": "https://aipmandy.github.io/inspiration/",
+      "description": "查找配色、排版和界面参考，按使用场景查看资源卡及原始出处，使用前核对授权。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "jsonl-validator",
+      "name": "FreeJSONL｜逐行校验 JSONL 并转成 JSON 数组",
+      "url": "https://aipmandy.github.io/jsonl-validator/",
+      "description": "粘贴文本或打开不超过 5 MiB 的 UTF-8 文件，在浏览器中定位格式错误并转换数据。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "freeprofit",
+      "name": "FreeProfit｜开源商业案例库",
+      "url": "https://aipmandy.github.io/freeprofit/",
+      "description": "按产品名和收费方式查找案例，核对收入记录的来源和时间，区分公开数字与估算。",
+      "group": "tools",
+      "category": "business",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "gemini-canvas-video-kit",
+      "name": "Gemini Canvas Video Kit｜AI酋长Andy",
+      "url": "https://aipmandy.github.io/Gemini-Canvas-Video-Kit/",
+      "description": "只用 Gemini 网页版 Canvas，把一句话做成可录屏的网页视频。非 Google 官方。",
+      "group": "tools",
+      "category": "workflow",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/Gemini-Canvas-Video-Kit"
+    },
+    {
+      "id": "ice",
+      "name": "ICE｜互动页面",
+      "url": "https://aipmandy.github.io/ice/",
+      "description": "本站托管的互动页面。",
+      "group": "tools",
+      "category": "other",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "north-pole-post",
+      "name": "North Pole Post｜新年贺卡",
+      "url": "https://aipmandy.github.io/north-pole-post/",
+      "description": "用头像邮票和祝福制作元旦或不带年份的新年贺卡，本机预览，下载 PNG 或生成空白回赠链接。",
+      "group": "tools",
+      "category": "tools",
+      "hosted": true,
+      "repo": null
+    },
+    {
+      "id": "starterstory-digest",
+      "name": "Starter Story 生意拆解库｜中文案例检索",
+      "url": "https://aipmandy.github.io/starterstory-digest/",
+      "description": "按商业模式和获客方式筛选公开创业案例，查看来源并下载整理结果。",
+      "group": "tools",
+      "category": "other",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/starterstory-digest"
+    },
+    {
+      "id": "chinese-x-creators",
+      "name": "中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI酋长Andy",
+      "url": "https://aipmandy.github.io/chinese-x-creators/",
+      "description": "中文 X 创作者商业化研究库：用可追溯的公开来源研究 29 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。",
+      "group": "tools",
+      "category": "business",
+      "hosted": true,
+      "repo": "https://github.com/AIPMAndy/chinese-x-creators"
+    },
+    {
+      "id": "andytici",
+      "name": "andytici｜Andy 题词：会听你说话的 macOS 中文提词器，高亮跟着你念到的字走",
+      "url": "https://github.com/AIPMAndy/andytici",
+      "description": "Andy 题词：会听你说话的 macOS 中文提词器，高亮跟着你念到的字走｜Voice-following teleprompter for macOS",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-content-checker",
+      "name": "Andy-Content-Checker｜A professional content moderation tool …",
+      "url": "https://github.com/AIPMAndy/Andy-Content-Checker",
+      "description": "A professional content moderation tool for Chinese social media platforms (Xiaohongshu, Douyin, WeChat)",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-liquid",
+      "name": "andy-liquid｜整合顶级液态效果，打造高级感视觉体验",
+      "url": "https://github.com/AIPMAndy/andy-liquid",
+      "description": "整合顶级液态效果，打造高级感视觉体验",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andyimage",
+      "name": "AndyImage｜全面实用的AI图像生成提示词库",
+      "url": "https://github.com/AIPMAndy/AndyImage",
+      "description": "🎨 全面实用的AI图像生成提示词库 | Comprehensive AI Image Generation Prompt Library - GPT Image 2, Midjourney, Stable Diffusion, DALL-E, Flux, Ideogram",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "copyflow",
+      "name": "copyflow｜Content Production Automation Engine - …",
+      "url": "https://github.com/AIPMAndy/copyflow",
+      "description": "🚀 Content Production Automation Engine - One topic → 10 styles of copy + AI images + ready-to-publish materials in 3 minutes. Save 80% repetitive work.",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-follows",
+      "name": "andy-follows｜AI-powered intelligence system for Andy…",
+      "url": "https://github.com/AIPMAndy/andy-follows",
+      "description": "AI-powered intelligence system for Andy's Freedom House: tracking AI+Product, AI+Investment, and AI+IP insights from overseas builders",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andyline",
+      "name": "andyline｜A Chrome new-tab page that reads like a…",
+      "url": "https://github.com/AIPMAndy/andyline",
+      "description": "A Chrome new-tab page that reads like a paper — tabs grouped by domain, bookmarks by folder, saved-for-later checklist. Zero settings, zero network.",
+      "group": "other",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-manim-video",
+      "name": "andy-manim-video｜Code animations 10x faster than After E…",
+      "url": "https://github.com/AIPMAndy/andy-manim-video",
+      "description": "🎬 Code animations 10x faster than After Effects | Complete 3Blue1Brown-style video production toolchain | 代码动画比 AE 快 10 倍",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "chiefmotto",
+      "name": "ChiefMotto：极简座右铭桌面应用，让每次开机都有灵感陪伴",
+      "url": "https://github.com/AIPMAndy/ChiefMotto",
+      "description": "🧭 ChiefMotto：极简座右铭桌面应用，让每次开机都有灵感陪伴。每日一言、多主题切换、中英文国际化、系统托盘常驻，基于 Electron 轻量运行。",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-mao-strategy",
+      "name": "andy-mao-strategy｜Andy 定制版毛泽东战略思维系统 - 深度整合认知公理、Musk工程法、价值…",
+      "url": "https://github.com/AIPMAndy/andy-mao-strategy",
+      "description": "Andy 定制版毛泽东战略思维系统 - 深度整合认知公理、Musk工程法、价值锚点的战略决策框架",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "andy-relay",
+      "name": "Andy-Relay｜Stop copying prompts. Start orchestrati…",
+      "url": "https://github.com/AIPMAndy/Andy-Relay",
+      "description": "🚀 Stop copying prompts. Start orchestrating AI. Let Claude/Codex manage Gemini, ChatGPT, Grok & Doubao like a real PM — Andy-Relay saves 90% tokens.",
+      "group": "other",
+      "category": "tools",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "chiefmusic",
+      "name": "ChiefMusic：极简拟物风 macOS 原生音乐播放器，本地音频播放与 …",
+      "url": "https://github.com/AIPMAndy/ChiefMusic",
+      "description": "🎵 ChiefMusic：极简拟物风 macOS 原生音乐播放器，本地音频播放与 LRC 歌词同步、ACE-Step AI 音乐生成、分享卡片与 7 天试用授权，SwiftUI 构建。",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    },
+    {
+      "id": "mdtoall",
+      "name": "MDtoAll｜基于 Quarkdown 的 Markdown 多格式转换：一份源文件生成文档…",
+      "url": "https://github.com/AIPMAndy/MDtoAll",
+      "description": "基于 Quarkdown 的 Markdown 多格式转换：一份源文件生成文档、分页书籍/论文和幻灯片｜Markdown to docs, paged docs & slides",
+      "group": "other",
+      "category": "other",
+      "hosted": false,
+      "repo": null
+    }
+  ]
+}

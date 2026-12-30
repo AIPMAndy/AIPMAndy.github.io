@@ -1,0 +1,59 @@
+{
+  "name": "aipmandy.github.io directory",
+  "serverInfo": {
+    "name": "aipmandy-directory",
+    "version": "1.0.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "description": "AI酋长Andy（AIPMAndy）GitHub Pages 开源手册与免费工具目录的只读资源卡。本站是静态站点：没有远程 MCP 服务器或 RPC 端点，以下 resources 都是可直接 GET 的静态文件。",
+  "transport": {
+    "type": "static-http",
+    "endpoint": null,
+    "note": "静态 GitHub Pages；直接 GET resources 里的地址即可，无需握手或鉴权。"
+  },
+  "capabilities": {
+    "resources": true,
+    "tools": false,
+    "prompts": false
+  },
+  "resources": [
+    {
+      "name": "catalog",
+      "uri": "https://aipmandy.github.io/catalog.json",
+      "mimeType": "application/json",
+      "description": "174 个开源手册与免费工具入口（name / url / description / group / category）。"
+    },
+    {
+      "name": "ai-catalog",
+      "uri": "https://aipmandy.github.io/.well-known/ai-catalog.json",
+      "mimeType": "application/json",
+      "description": "本站文档与 88 个本站页面的 AI 资源条目。"
+    },
+    {
+      "name": "llms-txt",
+      "uri": "https://aipmandy.github.io/llms.txt",
+      "mimeType": "text/plain",
+      "description": "精选索引：按任务找入口、代表项目、官方账号。"
+    },
+    {
+      "name": "llms-full-txt",
+      "uri": "https://aipmandy.github.io/llms-full.txt",
+      "mimeType": "text/plain",
+      "description": "完整文本目录：全部公开仓库与本站页面。"
+    },
+    {
+      "name": "agents-md",
+      "uri": "https://aipmandy.github.io/AGENTS.md",
+      "mimeType": "text/markdown",
+      "description": "给 AI Agent 的使用指南、事实与引用规则。"
+    },
+    {
+      "name": "openapi",
+      "uri": "https://aipmandy.github.io/openapi.json",
+      "mimeType": "application/json",
+      "description": "静态目录数据的 OpenAPI 3.1 说明。"
+    }
+  ],
+  "tools": [],
+  "documentation": "https://aipmandy.github.io/AGENTS.md"
+}
