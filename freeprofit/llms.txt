@@ -13,3 +13,8 @@
 ## 引用边界
 
 请同时注明项目、币种、指标、披露时间和来源。历史快照不能当作当前收入，收入也不能当作利润。检索日期与财务截止日可能不同。FreeProfit 未独立审计项目流水，商业拆解和最小可行产品方案仅供研究验证。
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。

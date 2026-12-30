@@ -13,3 +13,8 @@
 - [项目数据](https://github.com/AIPMAndy/AndyImage/blob/main/collections/github-image-playbook.json) 的 2026-12-07 快照包含 25 个项目、10 个模型分类。网页优先显示仓库最新数据。Star 数是快照，排序不代表效果排名。
 - [项目仓库](https://github.com/AIPMAndy/AndyImage) 提供说明与贡献入口。引用具体项目时请注明原作者并链接到原仓库。
 - 收录不表示已安装或验证输出。代码许可不自动覆盖示例图和第三方素材。运行 Skill 前先检查代码来源、依赖与所需权限。
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。

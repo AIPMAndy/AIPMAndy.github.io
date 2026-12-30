@@ -12,3 +12,8 @@ Version: 1.0.0, verified 2026-11-23
 Official references and limitations are included in course data and each module.
 No user data collection on the site. Checkboxes store progress in browser localStorage only.
 Credits: AI酋长Andy · 星觉科技. Contact WeChat AIPMAndy. Websites: https://metaver.vip/ and https://www.a6no1.cn/.
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。

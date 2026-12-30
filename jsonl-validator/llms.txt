@@ -48,3 +48,8 @@ FreeJSONL checks each line, trims outer whitespace and joins the original text i
 - 每次最多显示 100 条错误。先修完这一批再重新校验。
 
 [使用说明](https://aipmandy.github.io/jsonl-validator/#guide)介绍语法校验的范围。重复键、业务字段约束和训练数据是否满足特定模型要求，需要单独检查。
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。
