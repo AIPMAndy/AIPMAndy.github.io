@@ -217,4 +217,12 @@ async function copyLink(feedback,hash=''){
     </ul>
     <p lang="en"><strong>English:</strong> This page is written in Chinese. For a machine-readable index in English and Chinese, see <a href="https://aipmandy.github.io/llms.txt">aipmandy.github.io/llms.txt</a>.</p>
   </section>
+<section style="max-width:760px;margin:32px auto 48px;padding:0 20px;line-height:1.85">
+<h2>使用说明</h2>
+<p>FreeJSONL 在浏览器本地逐行检查 JSON Lines 与 NDJSON 文件，遇到错误会精确跳到出错的行并提示原因，也可以一键把校验通过的内容导出为标准 JSON 数组，全程不会上传你的数据，手机和电脑都能直接打开使用。</p>
+<h3>为什么能保留大整数和原始键名？</h3>
+<p>工具使用逐行解析与原文保留策略，不经普通浮点数转换，因此像订单号、雪花 ID 这类超过 JavaScript 安全整数范围的数字不会丢精度，键名大小写与顺序也会保持不变。导出数组时同样保留原始字符串，不会悄悄改写你的数据。</p>
+<h3>适合处理什么文件？</h3>
+<p>适合处理模型微调数据、日志导出、数据库批处理、埋点事件等按行存储的 JSON 文件。把文件拖进页面即可开始校验，错误行号与原因会显示在列表里；文件只在本机浏览器中处理，关闭页面即清除，无需注册或安装任何软件。</p>
+</section>
 </body></html>
